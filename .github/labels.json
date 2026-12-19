@@ -1,0 +1,77 @@
+[
+  {
+    "name": "bug",
+    "color": "d73a4a",
+    "description": "Something in Larchcast does not work as expected."
+  },
+  {
+    "name": "enhancement",
+    "color": "a2eeef",
+    "description": "A new feature or improvement to an existing one."
+  },
+  {
+    "name": "documentation",
+    "color": "0075ca",
+    "description": "Docs, guides, templates or repository metadata."
+  },
+  {
+    "name": "governance",
+    "color": "6c757d",
+    "description": "Contribution rules, maintainers, labels, CODEOWNERS or repository settings."
+  },
+  {
+    "name": "runtime",
+    "color": "1d76db",
+    "description": "Raycast JavaScriptCore runtime or extension host behavior."
+  },
+  {
+    "name": "compatibility",
+    "color": "c2e0c6",
+    "description": "Raycast extension compatibility, missing APIs and corpus results."
+  },
+  {
+    "name": "workflows",
+    "color": "5319e7",
+    "description": "GitHub Actions workflows and repository automation."
+  },
+  {
+    "name": "release",
+    "color": "b60205",
+    "description": "Signing, notarization, update feed, Homebrew casks and releases."
+  },
+  {
+    "name": "migration",
+    "color": "fbca04",
+    "description": "Automatic migration from Tinycast, Raycast, Alfred, Pipcast and backups."
+  },
+  {
+    "name": "ported",
+    "color": "e4e669",
+    "description": "Ported or evaluated from an upstream or side-branch PR, with credit in docs/PROVENANCE.md."
+  },
+  {
+    "name": "needs-triage",
+    "color": "d876e3",
+    "description": "A new issue that a maintainer has not triaged yet."
+  },
+  {
+    "name": "needs-info",
+    "color": "fbca04",
+    "description": "More information is needed from the reporter; the issue stays open."
+  },
+  {
+    "name": "good first issue",
+    "color": "7057ff",
+    "description": "A small, well-scoped task for a new contributor."
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "Work the maintainers would like help with."
+  },
+  {
+    "name": "dependencies",
+    "color": "0366d6",
+    "description": "Dependency or toolchain updates."
+  }
+]

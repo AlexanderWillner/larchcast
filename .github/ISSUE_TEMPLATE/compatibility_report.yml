@@ -1,0 +1,71 @@
+name: Raycast compatibility report
+description: A Raycast extension fails, looks different or misses an API in Larchcast.
+title: "compat: "
+labels: ["compatibility", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Raycast extension support is kept in Larchcast, and a failing or incomplete extension is a
+        valid report. Anyone may open this without a prior issue or approval. Read
+        [Compatibility](https://github.com/AlexanderWillner/larchcast/blob/main/docs/COMPATIBILITY.md)
+        for known unsupported APIs first.
+  - type: input
+    id: extension
+    attributes:
+      label: Extension name and version
+      placeholder: "Example Extension 1.2.3"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where the extension came from
+      description: GitHub repository or URL, a local folder, or the Raycast Store.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and what happened
+      placeholder: |
+        Command: ...
+        What I did, what I expected, what happened instead.
+        Include any error toast or message and the extension's error output if it shows one.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Missing or failing API (if known)
+      description: For example an unsupported Raycast API, Node module, network or socket call.
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recording
+      description: Drag and drop images or a screen recording here. Optional.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Larchcast version and channel
+      placeholder: 0.23.0-beta.1 beta
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+      placeholder: "macOS 26.0, Apple silicon"
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledge
+    attributes:
+      label: Community rules
+      options:
+        - label: I wrote this in my own words. If I used AI help, I checked and edited the text myself ([AI help](https://github.com/AlexanderWillner/larchcast/blob/main/CONTRIBUTING.md#ai-help)).
+          required: true

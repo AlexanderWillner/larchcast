@@ -12,7 +12,12 @@ contradicts the code is a defect, so fix it in the commit that made it wrong.
 | [standards.md](standards.md)       | How code here is written: posture, naming, style, concurrency, performance budgets, comments            | a convention changes, or a check is added       |
 | [testing.md](testing.md)           | How to verify a change: the definition of done, the test suite, purity checks, budgets, the manual sweep | a suite moves, or a budget changes             |
 | [development.md](development.md)   | The local loop: setup, build, dev channel, editor, format/lint, generated data                          | the local toolchain changes                     |
+| [install.md](INSTALL.md)           | How a user installs Larchcast: requirements, release and Homebrew paths, source build, first launch  | an install path changes                          |
+| [migration.md](MIGRATION.md)       | Automatic and manual migration from Tinycast, Raycast, Alfred and Pipcast; merge rules and limits       | migration sources or behavior change             |
+| [compatibility.md](COMPATIBILITY.md) | Raycast extension compatibility: measured matrix status, targets, known unsupported APIs, test layers | a compatibility wave or measurement changes      |
+| [governance.md](GOVERNANCE.md)     | Open participation rules, review and merge policy, roles, decisions, repository settings and work queue | a governance or repository rule changes          |
 | [release.md](release.md)           | How a build reaches a user: packaging, PR review, releases, the Homebrew casks                          | the pipeline changes                            |
+| [provenance.md](PROVENANCE.md)     | Upstream attribution, AGPL notices, ported PR authors and credit, captain branches and porting rules    | a port or credit changes                         |
 | [signing.md](signing.md)           | The local self-signed identity, the release Developer ID and notary secrets                             | the signing setup changes                       |
 | [ui.md](ui.md)                     | The design system: tokens, panel chrome, row grammar, glass, dialogs and HUDs                           | a token or a presentation rule changes          |
 
@@ -55,7 +60,11 @@ open with an `## Invariants` section; read it before changing anything in that a
 [updates](features/updates.md) ·
 [support](features/support.md)
 
-## Contributing
+## Contributing and community
 
-[`CONTRIBUTING.md`](../CONTRIBUTING.md) covers the workflow: what to open, what to test, what a PR needs.
-[`SECURITY.md`](../SECURITY.md) covers vulnerability reports.
+[`CONTRIBUTING.md`](../CONTRIBUTING.md) covers the DCO sign-off, AGPL-3.0-or-later inbound terms, tests
+and AI help disclosure. [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) is Contributor Covenant 2.1.
+[`SECURITY.md`](../SECURITY.md) covers private vulnerability reports; [`SUPPORT.md`](../SUPPORT.md)
+lists the support channels and [`MAINTAINERS.md`](../MAINTAINERS.md) lists the maintainers.
+[`PRIVACY.md`](../PRIVACY.md) describes what the app stores and which network features contact which
+services.

@@ -47,6 +47,7 @@ system-wide chord, and HIToolbox's TIS APIs remain the public input-source mecha
 | `Larchcast/Migrations/`   | one-shot repairs of state an older release left behind, each deleted after one release |
 | `Tests/LarchcastTests/`   | the `LarchcastTests` target: Swift Testing suites, one per file, mirroring `Larchcast/`  |
 | `Scripts/`               | every executable script: data generators, packaging, linting, editor setup             |
+| `.github/`               | issue forms, discussion templates, PR template, labels, CODEOWNERS, settings, seeds, workflows |
 
 | Read it before you                                         | Doc                                                          |
 | ---------------------------------------------------------- | ------------------------------------------------------------ |
@@ -58,6 +59,26 @@ system-wide chord, and HIToolbox's TIS APIs remain the public input-source mecha
 | touch one feature's internals                              | [features/](docs/features/) (each opens with its invariants) |
 | remove or rename anything persisted                        | [migrations.md](docs/migrations.md)                          |
 | package or ship a build                                    | [release.md](docs/release.md)                                |
+| open an issue or pull request as an outside contributor    | [CONTRIBUTING.md](CONTRIBUTING.md)                           |
+| review, merge or change repository rules                   | [GOVERNANCE.md](docs/GOVERNANCE.md)                          |
+| install or migrate a user                                  | [INSTALL.md](docs/INSTALL.md), [MIGRATION.md](docs/MIGRATION.md) |
+| quote compatibility results                                | [COMPATIBILITY.md](docs/COMPATIBILITY.md)                    |
+| credit upstream or ported work                             | [PROVENANCE.md](docs/PROVENANCE.md)                          |
+| answer a privacy or support question                       | [PRIVACY.md](PRIVACY.md), [SUPPORT.md](SUPPORT.md)            |
+
+## Open contribution rules
+
+- Anyone may open an issue, start a discussion or open a pull request from any fork. There is no
+  vouch, no approved-issue gate, no ask-before-you-start step and no auto-close.
+- Every commit needs a DCO sign-off (`git commit -s`); contributions are inbound as outbound under
+  AGPL-3.0-or-later. There is no CLA; the upstream Tinycast agreement does not apply.
+- AI help is disclosed in the PR template, and a human understands every line. AI co-author
+  trailers are allowed and no workflow rejects them.
+- Maintainers decide every merge: one review normally, two for runtime, workflows, release and
+  migrations. See [MAINTAINERS.md](MAINTAINERS.md), [CODEOWNERS](.github/CODEOWNERS) and
+  [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
+- Do not add a workflow or template that gates PRs on a prior issue, auto-closes, or rejects AI
+  co-authors. `Scripts/check-governance.sh` fails if one reappears.
 
 ## Non-negotiables
 
@@ -160,6 +181,9 @@ Follow the [definition of done](docs/testing.md#definition-of-done) for the file
 
 - For app and test changes, run the full suite and `./Scripts/lint.sh` once on the final inputs.
   The test action builds Debug. Check its output for **no new warnings**.
+- For docs, templates, labels, CODEOWNERS, issue seeds or repository settings changes, run
+  `./Scripts/check-governance.sh` and `./Scripts/check-branding.sh`, check changed links, commands
+  and `git diff --check`.
 - Keep `build/DerivedData` for normal builds. Use `test-without-building` only with matching test
   products. Reuse passing results when the inputs are unchanged.
 - Check documentation and tooling changes directly. Fix any docs made inaccurate in the same commit.

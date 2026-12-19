@@ -1,0 +1,45 @@
+# Owners are asked for review automatically. Risky paths need both maintainers' review; see
+# MAINTAINERS.md and docs/GOVERNANCE.md. Both owners are listed in MAINTAINERS.md.
+
+# Default owners for everything in the repository.
+* @AlexanderWillner @mSarheed
+
+# Raycast runtime, extension host and compatibility code.
+/Scripts/raycast-runtime/ @AlexanderWillner @mSarheed
+/Larchcast/Features/Extensions/ @AlexanderWillner @mSarheed
+/Larchcast/Platform/ExtensionSocketBridge.swift @AlexanderWillner @mSarheed
+
+# Workflows, automation and repository governance files.
+/.github/ @AlexanderWillner @mSarheed
+/.github/workflows/ @AlexanderWillner @mSarheed
+
+# Release, signing, notarization, update feed and Homebrew casks.
+/.github/workflows/release.yml @AlexanderWillner @mSarheed
+/Scripts/release-notes.sh @AlexanderWillner @mSarheed
+/Scripts/package-release.sh @AlexanderWillner @mSarheed
+/Scripts/make-dmg.sh @AlexanderWillner @mSarheed
+/Scripts/build-dmg.sh @AlexanderWillner @mSarheed
+/Scripts/sign-update.swift @AlexanderWillner @mSarheed
+/Scripts/verify-signature.sh @AlexanderWillner @mSarheed
+/Scripts/check-update-path.sh @AlexanderWillner @mSarheed
+/Scripts/import-signing-identity.sh @AlexanderWillner @mSarheed
+/Scripts/install-provisioning-profile.sh @AlexanderWillner @mSarheed
+/Scripts/select-xcode.sh @AlexanderWillner @mSarheed
+/Config/ @AlexanderWillner @mSarheed
+/Larchcast/Info.plist @AlexanderWillner @mSarheed
+/Larchcast/Features/Updates/ @AlexanderWillner @mSarheed
+/docs/release.md @AlexanderWillner @mSarheed
+/docs/signing.md @AlexanderWillner @mSarheed
+
+# Migrations and backup/import paths that migrate user data.
+/Larchcast/Migrations/ @AlexanderWillner @mSarheed
+/Larchcast/Features/Backup/ @AlexanderWillner @mSarheed
+/Larchcast/Platform/LegacyDataLocations.swift @AlexanderWillner @mSarheed
+/Scripts/check-migrations.sh @AlexanderWillner @mSarheed
+/docs/migrations.md @AlexanderWillner @mSarheed
+/docs/MIGRATION.md @AlexanderWillner @mSarheed
+
+# Branding and open-governance guards.
+/Scripts/check-branding.sh @AlexanderWillner @mSarheed
+/Scripts/check-governance.sh @AlexanderWillner @mSarheed
+/Scripts/repo-settings.sh @AlexanderWillner @mSarheed

@@ -8,7 +8,8 @@ This fork is distributed outside the Mac App Store. There is no Mac App Store ta
 
 - Website and docs: <https://larchcast.netcee.de>
 - Source, issues and discussions: <https://github.com/AlexanderWillner/larchcast>
-- Support: <https://larchcast.netcee.de/support>
+- Support: <https://larchcast.netcee.de/support> and [`SUPPORT.md`](SUPPORT.md)
+- Privacy: [`PRIVACY.md`](PRIVACY.md)
 - Email: <info@netcee.de>
 
 ## What the fork changes
@@ -17,6 +18,13 @@ This fork is distributed outside the Mac App Store. There is no Mac App Store ta
 - Tinycast, Raycast, Alfred and Pipcast data stays where it is; nothing is changed or deleted. `Larchcast/Platform/LegacyDataLocations.swift` lists the read-only source locations. Automatic first-launch migration is planned and not built yet; today a Raycast export can be imported under Backup in Settings and built Raycast extensions under Extensions in Settings. macOS permissions and Keychain items must be granted once in Larchcast because they cannot cross bundle IDs.
 - Services that depended on the upstream author's servers are off until the fork owns them: currency conversion and crypto rates, the flight tracker, and iCloud sync/CloudKit. Weather stays on MET Norway with Larchcast's own User-Agent and MET Norway credit (CC BY 4.0).
 - Links and release metadata point to the fork's own `larchcast.netcee.de` site, GitHub repository and release feed. The upstream provisioning profiles and upstream website are not part of this repository.
+
+## Install
+
+Install steps, requirements and release channels are in [`docs/INSTALL.md`](docs/INSTALL.md). Signed releases
+and the Homebrew tap (`larchcast` and `larchcast@beta`) are planned in the release part and are not
+published yet; the source build below is the current path. There is no Mac App Store version,
+StoreKit or in-app purchase.
 
 ## Requirements
 
@@ -41,9 +49,24 @@ xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
   -derivedDataPath build/DerivedData test
 ```
 
-## Migration and legacy data
+## Migration and compatibility
 
-Larchcast never deletes Tinycast, Raycast, Alfred or Pipcast data. `Larchcast/Platform/LegacyDataLocations.swift` lists the read-only source locations for a planned automatic first-launch migration; that migration is not built yet, and launching Larchcast copies nothing. Today you can import a Raycast export under Backup in Settings and built Raycast extensions under Extensions in Settings. The upstream Raycast-extension removal notice was replaced with this fork guidance.
+Larchcast never deletes Tinycast, Raycast, Alfred or Pipcast data. Automatic first-launch migration for
+those sources is planned and not built yet; launching Larchcast copies nothing today. See
+[`docs/MIGRATION.md`](docs/MIGRATION.md) for the planned sources, merge rules, conflicts, Keychain and
+permission limits, and the manual Raycast import available today. Raycast extension support and its
+known gaps are in [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
+
+## Contributing and governance
+
+Larchcast is open to everyone: anyone may open an issue, start a discussion or open a pull request,
+with no vouch, no approved-issue gate, no auto-close and no ban on AI co-authors. Contributions use the
+Developer Certificate of Origin (DCO) sign-off and are licensed inbound as outbound under
+AGPL-3.0-or-later; there is no CLA. AI help is disclosed in the pull request. Read
+[`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md),
+[`SECURITY.md`](SECURITY.md), [`SUPPORT.md`](SUPPORT.md), [`MAINTAINERS.md`](MAINTAINERS.md) and
+[`docs/GOVERNANCE.md`](docs/GOVERNANCE.md). Upstream attribution and ported PR credit are in
+[`docs/PROVENANCE.md`](docs/PROVENANCE.md).
 
 ## Notices and license
 
@@ -51,4 +74,7 @@ Larchcast never deletes Tinycast, Raycast, Alfred or Pipcast data. `Larchcast/Pl
 - [NOTICE.md](NOTICE.md): third-party notices, including MET Norway weather data (CC BY 4.0) and bundled assets.
 - [MODIFICATIONS.md](MODIFICATIONS.md): changes made in this fork, as required by the AGPL.
 
-The AGPL files are bundled with the app and are not removed from source distributions. Contributions are welcome via issues and pull requests; upstream maintainers do not control this fork.
+The AGPL files are bundled with the app and are not removed from source distributions. Upstream
+maintainers do not control this fork and do not endorse it. More docs: [install](docs/INSTALL.md),
+[migration](docs/MIGRATION.md), [compatibility](docs/COMPATIBILITY.md), [governance](docs/GOVERNANCE.md),
+[release](docs/release.md), [privacy](PRIVACY.md), [support](SUPPORT.md), [provenance](docs/PROVENANCE.md).

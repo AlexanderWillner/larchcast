@@ -49,8 +49,16 @@ Removing that line would reintroduce exactly those three problems. See
 
 ## Pull request review
 
-There is no CI workflow and no automated reviewer, so the whole bar in
-[testing.md](testing.md#definition-of-done) is run locally before a PR is opened.
+Larchcast is open to every contributor: anyone can open an issue or a PR, with no vouch, no
+approved-issue gate and no auto-close. The review and merge rules are in
+[governance.md](GOVERNANCE.md): one maintainer review normally, two maintainer reviews for the
+Raycast runtime, workflows, release tooling and migrations, and squash merge only. Contributors run
+the whole bar in [testing.md](testing.md#definition-of-done) locally before opening a PR and sign
+every commit with the DCO (`git commit -s`). Once the CI part is enabled, every PR also runs the
+lint, fixture, test, guard, preflight and DCO checks, and a pinned open-source AI reviewer comments
+advisories without approving or merging. Until then there is no CI workflow in this repository.
+Both maintainers are listed in [MAINTAINERS.md](../MAINTAINERS.md) and
+[CODEOWNERS](../.github/CODEOWNERS).
 
 ## Releasing
 
@@ -142,4 +150,7 @@ The fork's release notes script writes only the GitHub release body; it has no D
 ### Homebrew casks
 
 The fork's casks are named `larchcast` and `larchcast@beta` in its release metadata. They are not
-published in upstream `homebrew/cask`; the fork's own tap and cask setup are separate release work.
+published in upstream `homebrew/cask`; the fork's own tap `AlexanderWillner/homebrew-larchcast` and cask
+setup are separate release work, and no cask is published yet. The install commands and user-facing
+steps are in [install.md](INSTALL.md). Releases publish the signed DMG, updater ZIP, signature and the
+AGPL source archive described in [provenance.md](PROVENANCE.md).

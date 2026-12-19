@@ -87,17 +87,73 @@ The complete path list relative to `v0.22.0` is at the end of this file.
 - No Mac App Store target, StoreKit, in-app purchase or payment code was added. The fork stays
   AGPL-3.0-or-later; corresponding source is this repository and its published source archives.
 
+## Open contribution governance, docs and repository setup
+
+- Opened contributions to everyone: removed the maintainer-only issue form and the vouch-request
+  discussion template, kept blank issues, issues, Discussions and PRs open to any contributor, and
+  removed every vouch, approved-issue and auto-close gate. AI tools may be credited with
+  `Co-authored-by:` trailers; AI help is disclosed instead of banned.
+- Rewrote `CONTRIBUTING.md` for DCO sign-off, inbound = outbound AGPL-3.0-or-later (no CLA; upstream
+  agreement not applicable), tests, AI help disclosure and open PRs. Replaced the project code of
+  conduct with Contributor Covenant 2.1 (`CODE_OF_CONDUCT.md`), and added `SECURITY.md`,
+  `SUPPORT.md`, `MAINTAINERS.md` (two maintainers), `PRIVACY.md` and `AGENTS.md` open-rule guidance.
+- Added issue forms (`bug_report.yml`, `feature_request.yml`, `compatibility_report.yml`) and open
+  `config.yml`, updated the PR template and discussion templates, `.github/labels.json`,
+  `.github/CODEOWNERS` for runtime, workflows, release and migration paths, and
+  `.github/repository-settings.json` for the open repository settings.
+- Added docs: `docs/INSTALL.md`, `docs/MIGRATION.md`, `docs/COMPATIBILITY.md`, `docs/GOVERNANCE.md` and
+  `docs/PROVENANCE.md`; updated `docs/README.md`, `docs/release.md`, `README.md` and `AGENTS.md`.
+- Added `.github/issue-seeds/` with 25 work-queue issues from `mSarheed/pipcast` issue #55, PRs #53
+  and #58, the upstream PRs and the captain's branches, plus `Scripts/seed-issues.js`.
+  Recorded upstream attribution and ported PR authors, branches and credit in `docs/PROVENANCE.md`.
+- Added `Scripts/check-governance.js` (local open-governance gate), `Scripts/repo-settings.js`
+  (GitHub API verify/apply for settings, branch protection, labels and discussion categories) and
+  `Scripts/test-fork-pr.sh` (local unsolicited-fork-PR simulation).
+
 ## Changed files from upstream v0.22.0
 
 `git diff --name-status v0.22.0..HEAD`:
 
 ```text
+A	.github/CODEOWNERS
 M	.github/DISCUSSION_TEMPLATE/feature-requests-ideas.yml
 M	.github/DISCUSSION_TEMPLATE/issue-triage.yml
-M	.github/DISCUSSION_TEMPLATE/vouch-request.yml
+D	.github/DISCUSSION_TEMPLATE/vouch-request.yml
 M	.github/FUNDING.yml
+A	.github/ISSUE_TEMPLATE/bug_report.yml
+A	.github/ISSUE_TEMPLATE/compatibility_report.yml
 M	.github/ISSUE_TEMPLATE/config.yml
-M	.github/ISSUE_TEMPLATE/issue.yml
+A	.github/ISSUE_TEMPLATE/feature_request.yml
+D	.github/ISSUE_TEMPLATE/issue.yml
+M	.github/PULL_REQUEST_TEMPLATE.md
+A	.github/issue-seeds/README.md
+A	.github/issue-seeds/ai-api-routes-pr-1464.md
+A	.github/issue-seeds/alfred-import-pr-1372.md
+A	.github/issue-seeds/currency-country-dollar-pr-1429.md
+A	.github/issue-seeds/dictation-sounds-pr-1668.md
+A	.github/issue-seeds/digup-file-search-pr-1525.md
+A	.github/issue-seeds/docs-agents-contributing.md
+A	.github/issue-seeds/evaluate-voice-to-ai.md
+A	.github/issue-seeds/got-node-semantics-gaps.md
+A	.github/issue-seeds/homebrew-cask-depends-on-reference.md
+A	.github/issue-seeds/mcp-fixes-pr-1465.md
+A	.github/issue-seeds/open-graph-previews-pr-1331.md
+A	.github/issue-seeds/palette-number-slots.md
+A	.github/issue-seeds/port-homebrew-relaunch-pr-1534.md
+A	.github/issue-seeds/port-pr-53-tcp-net-shim.md
+A	.github/issue-seeds/port-pr-58-notes-nested-numbering.md
+A	.github/issue-seeds/quicklink-keyword-pr-1371.md
+A	.github/issue-seeds/scheduled-hud-pr-1486.md
+A	.github/issue-seeds/settings-search-scope.md
+A	.github/issue-seeds/snippet-tags-pr-1538.md
+A	.github/issue-seeds/tinycast-switch-migration.md
+A	.github/issue-seeds/verify-ai-custom-headers-pr-1660.md
+A	.github/issue-seeds/verify-already-present-branches.md
+A	.github/issue-seeds/verify-extension-store-pr-1396.md
+A	.github/issue-seeds/verify-icloud-sync-pr-1255.md
+A	.github/issue-seeds/verify-palette-memory-retention.md
+A	.github/labels.json
+A	.github/repository-settings.json
 D	.github/workflows/coauthors.yml
 D	.github/workflows/gitlab-mirror.yml
 M	.github/workflows/macos-fallback.yml
@@ -1176,13 +1232,17 @@ R100	Tinycast/Windows/HUD/VolumeHUDView.swift	Larchcast/Windows/HUD/VolumeHUDVie
 R100	Tinycast/Windows/WindowChrome.swift	Larchcast/Windows/WindowChrome.swift
 R100	Tinycast/tinycast.icon/Assets/thunder.svg	Larchcast/larchcast.icon/Assets/thunder.svg
 R100	Tinycast/tinycast.icon/icon.json	Larchcast/larchcast.icon/icon.json
+A	MAINTAINERS.md
 A	MODIFICATIONS.md
 M	NOTICE.md
+A	PRIVACY.md
 M	README.md
 M	SECURITY.md
+A	SUPPORT.md
 M	Scripts/build-dmg.sh
 A	Scripts/check-branding.sh
 M	Scripts/check-cloudkit-schema.sh
+A	Scripts/check-governance.js
 M	Scripts/check-localizations.js
 M	Scripts/check-migrations.sh
 M	Scripts/check-settings-search.js
@@ -1209,9 +1269,12 @@ M	Scripts/raycast-runtime/src/reconciler.js
 M	Scripts/raycast-runtime/src/url.js
 M	Scripts/raycast-runtime/test.mjs
 M	Scripts/release-notes.sh
+A	Scripts/repo-settings.js
+A	Scripts/seed-issues.js
 M	Scripts/sign-update.swift
 M	Scripts/sync-lsp.sh
 M	Scripts/sync-strings.sh
+A	Scripts/test-fork-pr.sh
 D	Scripts/upload-website-media.sh
 M	Scripts/verify-signature.sh
 R099	Tests/TinycastTests/AI/AIChatTests+Attachments.swift	Tests/LarchcastTests/AI/AIChatTests+Attachments.swift
@@ -1407,6 +1470,11 @@ D	Tinycast/Features/CloudSync/Settings/CloudSyncStatusLine.swift
 D	Tinycast/Platform/AppURLScheme.swift
 D	Tinycast/Resources/InfoPlist.xcstrings
 D	Tinycast/TinycastCloud.entitlements
+A	docs/COMPATIBILITY.md
+A	docs/GOVERNANCE.md
+A	docs/INSTALL.md
+A	docs/MIGRATION.md
+A	docs/PROVENANCE.md
 M	docs/README.md
 M	docs/architecture.md
 M	docs/development.md

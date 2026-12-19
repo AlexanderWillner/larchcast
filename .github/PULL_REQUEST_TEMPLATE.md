@@ -18,10 +18,20 @@ A busy maintainer reads it. Write so they understand the change in one pass.
 
 ## Related issue
 
-<!-- Link the approved issue this PR closes. A docs-only PR may write "None".
-     Never invent an issue number. -->
+<!-- Optional. Anyone may open a PR without an issue and without a maintainer's prior approval.
+     If an issue exists, link it with "Closes #<number>" only when this PR really closes it.
+     Otherwise write "None". Never invent an issue number. -->
 
 Closes #
+
+## Checklist
+
+<!-- Every commit needs a DCO sign-off (`git commit -s`). AI co-authors are welcome and may use a
+     `Co-authored-by:` trailer; disclose AI help below. See CONTRIBUTING.md. -->
+
+- [ ] Every commit carries `Signed-off-by:` (DCO), and I license this change under AGPL-3.0-or-later.
+- [ ] I disclosed AI help under "AI usage" and understand every line of this change.
+- [ ] The applicable checks below ran and their results are written down.
 
 ## What changed
 
@@ -127,8 +137,11 @@ Leak-tested: <!-- How you checked, how many times you repeated the open-use-clos
 
 ## AI usage
 
-<!-- Required. "None" is a valid answer. See CODE_OF_CONDUCT.md § AI usage. -->
+<!-- Required. "None" is a valid answer. Name the tool, the model and what it did: wrote the code,
+     wrote the tests, helped debug, or only autocomplete. AI co-author trailers are allowed; add one
+     if you want. You must understand every line and answer review comments yourself.
+     See CONTRIBUTING.md#ai-help. -->
 
 Tool:
 Model:
-What it did: <!-- wrote the code, wrote the tests, helped debug, or only autocomplete -->
+What it did:

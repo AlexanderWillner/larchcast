@@ -1,85 +1,132 @@
-# Code of Conduct
+# Contributor Covenant Code of Conduct
 
-Larchcast gets a lot of posts, comments and pull requests. Each one lands in someone's inbox, and each
-one takes time to read. This page keeps the noise out, so real reports and good code get the
-attention they deserve.
+## Our Pledge
 
-## The short version
+We as members, contributors, and leaders pledge to make participation in our
+community a harassment-free experience for everyone, regardless of age, body
+size, visible or invisible disability, ethnicity, sex characteristics, gender
+identity and expression, level of experience, education, socio-economic status,
+nationality, personal appearance, race, caste, color, religion, or sexual
+identity and orientation.
 
-**Don't create noise, and don't send work you don't understand.** Noise gets removed. Repeat
-offenders get blocked.
+We pledge to act and interact in ways that contribute to an open, welcoming,
+diverse, inclusive, and healthy community.
 
-## Notifications
+## Our Standards
 
-Every comment, mention and cross-reference emails everyone who follows the post. Keep them for things
-that matter.
+Examples of behavior that contributes to a positive environment for our
+community include:
 
-- **No "+1", "me too" or "any update?" comments.** Click **"upvote"** or react with an emoji instead.
-- **No needless @mentions.** Don't tag maintainers or other users to get attention, ask for a review
-  or push for a reply. Every discussion and pull request is read.
-- **Keep Larchcast's issue and PR numbers out of your fork.** A commit message, PR title or PR
-  description on your fork with `#123`, `Fixes #123` or an @mention posts a "mentioned this" note on
-  Larchcast's thread, **every time that commit lands in a branch, including each rebase, amend and
-  force-push**. Put the reference only in the description of the pull request you open on Larchcast.
-- **Don't push to an open pull request over and over.** Each push notifies everyone who follows it.
-  Finish locally, then push.
-- **Don't revive old or solved posts.** Start a new one and link the old one.
+* Demonstrating empathy and kindness toward other people
+* Being respectful of differing opinions, viewpoints, and experiences
+* Giving and gracefully accepting constructive feedback
+* Accepting responsibility and apologizing to those affected by our mistakes,
+  and learning from the experience
+* Focusing on what is best not just for us as individuals, but for the overall
+  community
 
-## Spam
+Examples of unacceptable behavior include:
 
-- **Duplicates.** The same post again, or in more than one place. Search first.
-- **Off-topic posts.** Anything not about Larchcast.
-- **Self-promotion.** Links to your own app, product, channel or service.
-- **Bots and mass posting.** Automated accounts, or the same content pushed across many posts.
-- **Pressure.** Demanding features, deadlines or replies. Larchcast is free, and nobody owes anyone
-  their time.
+* The use of sexualized language or imagery, and sexual attention or advances of
+  any kind
+* Trolling, insulting or derogatory comments, and personal or political attacks
+* Public or private harassment
+* Publishing others' private information, such as a physical or email address,
+  without their explicit permission
+* Other conduct which could reasonably be considered inappropriate in a
+  professional setting
 
-## AI usage
+## Enforcement Responsibilities
 
-AI tools are welcome. Unchecked AI output is not. The problem is never the tool, it's sending work
-that a human did not understand, check or stand behind.
+Community leaders are responsible for clarifying and enforcing our standards of
+acceptable behavior and will take appropriate and fair corrective action in
+response to any behavior that they deem inappropriate, threatening, offensive,
+or harmful.
 
-- **Say when you used AI.** In a pull request, name the tool, the model and how much of the work it
-  did: wrote the code, wrote the tests, helped debug, or only autocomplete. "None" is a valid answer.
-- **You must understand your code.** You must be able to explain every change, and how it fits the
-  rest of the app, without help from AI. If you can't, don't send it.
-- **Posts are written in your own words.** Issues, discussions, reviews and comments may use AI for
-  research, but a human reads, checks and **edits** the text before posting. AI writing is wordy;
-  trim it. Using a translator because English isn't your first language is fine.
-- **No AI-generated media.** Images, icons, videos and audio come from a human or a real screen
-  recording.
-- **Check AI findings before you report them.** AI tools often invent bugs and security problems that
-  don't exist. A made-up report, bug or vulnerability gets an instant **block**.
-- **Answer review comments yourself.** Don't paste a reviewer's comment into an AI tool and paste the
-  reply back.
+Community leaders have the right and responsibility to remove, edit, or reject
+comments, commits, code, wiki edits, issues, and other contributions that are
+not aligned to this Code of Conduct, and will communicate reasons for moderation
+decisions when appropriate.
 
-## Code quality
+## Scope
 
-- **Start with a discussion.** A pull request is not the place to design a feature. Ask first through
-  a [Vouch Request](https://github.com/AlexanderWillner/larchcast/discussions/new?category=vouch-request), and
-  wait for a yes.
-- **Meet the bar in [CONTRIBUTING.md](CONTRIBUTING.md).** Tests, lint and a clean build pass locally.
-  Memory stays under budget. No leaks.
-- **Use the app with your change in it.** Code that compiles but was never run is not ready.
-- **No throwaway pull requests.** Typo-only PRs made just to show up as a contributor, PRs nobody
-  asked for, or code the author didn't test.
-- **Read your own diff before you open the PR.** Most review comments are things a second pass would
-  have caught.
+This Code of Conduct applies within all community spaces, and also applies when
+an individual is officially representing the community in public spaces.
+Examples of representing our community include using an official email address,
+posting via an official social media account, or acting as an appointed
+representative at an online or offline event.
 
-## Where this applies
+## Enforcement
 
-**Issues, discussions, pull requests, reviews, and commits that reference Larchcast**, including
-commits on forks.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be
+reported to the community leaders responsible for enforcement at
+<info@netcee.de>. All complaints will be reviewed and investigated promptly and
+fairly.
 
-## What happens
+All community leaders are obligated to respect the privacy and security of the
+reporter of any incident.
 
-1. **The post gets marked as spam, hidden or deleted. The pull request gets closed.**
-2. **A warning**, when it looks like an honest mistake.
-3. **A block** from the repository.
+## Enforcement Guidelines
 
-Bots, self-promotion, mass posting, made-up reports and repeated AI slop skip straight to a
-**block**.
+Community leaders will follow these Community Impact Guidelines in determining
+the consequences for any action they deem in violation of this Code of Conduct:
 
-## How to report
+### 1. Correction
 
-Use GitHub's **Report content** option on the post.
+**Community Impact**: Use of inappropriate language or other behavior deemed
+unprofessional or unwelcome in the community.
+
+**Consequence**: A private, written warning from community leaders, providing
+clarity around the nature of the violation and an explanation of why the
+behavior was inappropriate. A public apology may be requested.
+
+### 2. Warning
+
+**Community Impact**: A violation through a single incident or series of
+actions.
+
+**Consequence**: A warning with consequences for continued behavior. No
+interaction with the people involved, including unsolicited interaction with
+those enforcing the Code of Conduct, for a specified period of time. This
+includes avoiding interactions in community spaces as well as external channels
+like social media. Violating these terms may lead to a temporary or permanent
+ban.
+
+### 3. Temporary Ban
+
+**Community Impact**: A serious violation of community standards, including
+sustained inappropriate behavior.
+
+**Consequence**: A temporary ban from any sort of interaction or public
+communication with the community for a specified period of time. No public or
+private interaction with the people involved, including unsolicited interaction
+with those enforcing the Code of Conduct, is allowed during this period.
+Violating these terms may lead to a permanent ban.
+
+### 4. Permanent Ban
+
+**Community Impact**: Demonstrating a pattern of violation of community
+standards, including sustained inappropriate behavior, harassment of an
+individual, or aggression toward or disparagement of classes of individuals.
+
+**Consequence**: A permanent ban from any sort of public interaction within the
+community.
+
+## Attribution
+
+This Code of Conduct is adapted from the [Contributor Covenant][homepage],
+version 2.1, available at
+[https://www.contributor-covenant.org/version/2/1/code_of_conduct.html][v2.1].
+
+Community Impact Guidelines were inspired by
+[Mozilla's code of conduct enforcement ladder][Mozilla CoC].
+
+For answers to common questions about this code of conduct, see the FAQ at
+[https://www.contributor-covenant.org/faq][FAQ]. Translations are available at
+[https://www.contributor-covenant.org/translations][translations].
+
+[homepage]: https://www.contributor-covenant.org
+[v2.1]: https://www.contributor-covenant.org/version/2/1/code_of_conduct.html
+[Mozilla CoC]: https://github.com/mozilla/diversity
+[FAQ]: https://www.contributor-covenant.org/faq
+[translations]: https://www.contributor-covenant.org/translations

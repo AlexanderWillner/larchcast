@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest a feature or improvement for Larchcast.
+title: "feat: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anyone may suggest an idea here or in Discussions. No vouch, no prior approval and no
+        permission step is needed. You can also open a pull request directly; link an issue if one
+        exists, or none.
+        Some ideas were declined on purpose: read [What Larchcast Won't Do](https://github.com/AlexanderWillner/larchcast/blob/main/docs/not-planned.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it belong in Larchcast?
+      description: >
+        Larchcast stays minimal on purpose: quality over quantity. "Another app has it" is not a
+        reason on its own. Tell us why this is worth its weight.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: acknowledge
+    attributes:
+      label: Community rules
+      options:
+        - label: I wrote this in my own words. If I used AI help, I checked and edited the text myself ([AI help](https://github.com/AlexanderWillner/larchcast/blob/main/CONTRIBUTING.md#ai-help)).
+          required: true

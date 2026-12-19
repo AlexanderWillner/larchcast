@@ -1,0 +1,72 @@
+name: Bug report
+description: Something in Larchcast doesn't work as expected.
+title: "bug: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Anyone may open an issue here; no prior discussion or maintainer
+        approval is needed. Read [What Larchcast Won't Do](https://github.com/AlexanderWillner/larchcast/blob/main/docs/not-planned.md)
+        first so a deliberate choice is not reported as a bug.
+  - type: checkboxes
+    id: existing-search
+    attributes:
+      label: Existing issues
+      options:
+        - label: I searched existing issues and discussions and didn't find this already reported
+          required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      placeholder: |
+        What you did, what you expected, and what you got instead.
+        A short recording beats a paragraph.
+    validations:
+      required: true
+  - type: textarea
+    id: repro-steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recording
+      description: Drag and drop images or a screen recording here. Optional.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Larchcast version and channel
+      placeholder: 0.23.0-beta.1 beta
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+      placeholder: "macOS 26.0, Apple silicon"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or additional context
+      description: Remove API keys, tokens, passwords and personal data before posting.
+    validations:
+      required: false
+  - type: checkboxes
+    id: acknowledge
+    attributes:
+      label: Community rules
+      options:
+        - label: I wrote this in my own words. If I used AI help, I checked and edited the text myself ([AI help](https://github.com/AlexanderWillner/larchcast/blob/main/CONTRIBUTING.md#ai-help)).
+          required: true
