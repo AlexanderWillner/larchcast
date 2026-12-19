@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installieren – Larchcast</title>
+  <meta name="description" content="Larchcast ist noch nicht veröffentlicht. Geplante Homebrew-Casks, Direktdownload und der heutige Quellcode-Build mit macOS 26, Xcode 27 und XcodeGen.">
+  <meta name="theme-color" content="#faf9fd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0b13" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://larchcast.netcee.de/install/">
+  <link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/install/">
+  <link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/install/">
+  <link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/install/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Larchcast">
+  <meta property="og:title" content="Installieren – Larchcast">
+  <meta property="og:description" content="Larchcast ist noch nicht veröffentlicht. Geplante Homebrew-Casks, Direktdownload und der heutige Quellcode-Build mit macOS 26, Xcode 27 und XcodeGen.">
+  <meta property="og:url" content="https://larchcast.netcee.de/install/">
+  <meta property="og:image" content="https://larchcast.netcee.de/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Larchcast – drei Äste bilden eine Lärche über einem Stamm, umgeben von Signalringen.">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Installieren – Larchcast">
+  <meta name="twitter:description" content="Larchcast ist noch nicht veröffentlicht. Geplante Homebrew-Casks, Direktdownload und der heutige Quellcode-Build mit macOS 26, Xcode 27 und XcodeGen.">
+  <meta name="twitter:image" content="https://larchcast.netcee.de/og.png">
+  <meta name="twitter:image:alt" content="Larchcast – drei Äste bilden eine Lärche über einem Stamm, umgeben von Signalringen.">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Larchcast Startseite">
+        <img src="/assets/mark.svg" width="30" height="30" alt="">
+        <span>Larchcast</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="/features/">Funktionen</a></li>
+          <li><a href="/install/" aria-current="page">Installieren</a></li>
+          <li><a href="/compatibility/">Kompatibilität</a></li>
+          <li><a href="/docs/">Dokumentation</a></li>
+          <li><a href="/changelog/">Änderungen</a></li>
+          <li><a href="/support/">Support</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <div class="lang-switch" role="group" aria-label="Sprache">
+        <a href="/install/" lang="de" hreflang="de" aria-current="true">DE</a>
+        <a href="/en/install/" lang="en" hreflang="en" aria-current="false">EN</a>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5 8.5 8.5 0 1 0 20.5 14.1Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-header wrap">
+      <span class="eyebrow">Installation</span>
+      <h1>Installieren</h1>
+      <p class="lead">Larchcast ist noch nicht veröffentlicht. Sobald die erste signierte Beta erscheint, gibt es zwei Wege: Homebrew oder das DMG von GitHub Releases. Bis dahin lässt sich der Fork aus dem Quellcode bauen.</p>
+    </header>
+    <div class="prose narrow">
+      <div class="note warn">
+        <h3>Noch kein Download verfügbar</h3>
+        <p>Es gibt derzeit keine signierte Beta, kein DMG und keinen veröffentlichten Homebrew-Tap. Die folgenden Angaben beschreiben den vorgesehenen Weg und den heute möglichen Quellcode-Build.</p>
+      </div>
+
+      <h2 id="homebrew">Homebrew (geplant)</h2>
+      <p>Vorgesehen sind zwei Casks in einem eigenen Tap: <code>larchcast</code> für stabile Versionen und <code>larchcast@beta</code> für Vorabversionen. Beide Casks sollen <code>auto_updates true</code> tragen, damit Homebrew und die integrierte Aktualisierung sich nicht gegenseitig überschreiben. Sobald der Tap veröffentlicht ist, lautet der Aufruf:</p>
+      <div class="code-block">
+        <span class="code-label">Für macOS mit Homebrew</span>
+        <pre><code>brew install --cask larchcast
+# oder für die Beta:
+brew install --cask larchcast@beta</code></pre>
+      </div>
+      <p class="small muted">Die Casks erscheinen nicht im offiziellen Homebrew-Cask-Repository. Der Tap-Name wird mit der ersten Beta bekanntgegeben. Versionen werden als <code>Larchcast-&lt;version&gt;.dmg</code> veröffentlicht; die App aktualisiert sich innerhalb ihres eigenen Kanals.</p>
+
+      <h2 id="direct">Direktdownload (geplant)</h2>
+      <p>Jede Veröffentlichung soll ein signiertes und notarisiertes DMG, ein Update-ZIP mit Ed25519-Signatur und ein Quellarchiv unter <a href="https://github.com/AlexanderWillner/larchcast/releases">GitHub Releases</a> enthalten. Der In-App-Updater prüft die Signatur und die Bundle-ID, bevor eine neue Version installiert wird. Beta- und stabile Kanäle haben getrennte Bundle-IDs und aktualisieren sich nicht gegenseitig.</p>
+
+      <h2 id="source">Aus dem Quellcode bauen (heute)</h2>
+      <p>Voraussetzungen: ein Apple-silicon-Mac mit macOS 26 oder neuer, Xcode 27, <a href="https://github.com/yonaskolb/XcodeGen">XcodeGen</a> und Git. Der lokale Build ist selbstsigniert und nicht für die Weitergabe bestimmt.</p>
+      <div class="code-block">
+        <span class="code-label">Terminal</span>
+        <pre><code>git clone https://github.com/AlexanderWillner/larchcast.git
+cd larchcast
+brew install xcodegen
+./Scripts/check-branding.sh
+xcodegen generate
+xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
+  -derivedDataPath build/DerivedData build</code></pre>
+      </div>
+      <p>Der Debug-Build erzeugt <code>Larchcast Dev.app</code> unter <code>build/DerivedData/Build/Products/Debug/</code> mit der Bundle-ID <code>de.netcee.larchcast.app.dev</code>. Er läuft als eigener Kanal neben einer späteren Installation und verwendet eigene Einstellungen. Die einmalige Einrichtung der selbstsignierten Identität steht in <a href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/signing.md">docs/signing.md</a>.</p>
+
+      <h2 id="channels">Kanäle und Voraussetzungen</h2>
+      <div class="table-wrap" tabindex="0" aria-label="Kanäle von Larchcast">
+        <table>
+          <thead><tr><th scope="col">Kanal</th><th scope="col">App</th><th scope="col">Bundle-ID</th><th scope="col">Updates</th></tr></thead>
+          <tbody>
+            <tr><td>Stabil</td><td>Larchcast</td><td><code>de.netcee.larchcast.app</code></td><td>Stabile Releases</td></tr>
+            <tr><td>Beta</td><td>Larchcast Beta</td><td><code>de.netcee.larchcast.app.beta</code></td><td>Vorabversionen</td></tr>
+            <tr><td>Entwicklung</td><td>Larchcast Dev</td><td><code>de.netcee.larchcast.app.dev</code></td><td>Keine automatischen Updates</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>System:</strong> macOS 26 oder neuer, Apple silicon (arm64).</li>
+        <li><strong>Bauen:</strong> Xcode 27 und XcodeGen; Node wird nur für Generator- und Prüfskripte gebraucht, nicht für die App selbst.</li>
+        <li><strong>Kein Mac App Store:</strong> Larchcast wird direkt und über Homebrew verteilt; es gibt kein StoreKit und keine In-App-Käufe.</li>
+        <li><strong>Migration:</strong> Vorhandene Tinycast-, Raycast-, Alfred- und Pipcast-Daten werden nicht verändert. Automatische Migration ist geplant, aber noch nicht gebaut; macOS-Berechtigungen und Schlüsselbund-Einträge müssen wegen der neuen Bundle-ID einmal neu erteilt werden. <a href="/docs/">Mehr in der Dokumentation</a></li>
+      </ul>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Larchcast Startseite">
+            <img src="/assets/mark.svg" width="30" height="30" alt="">
+            <span>Larchcast</span>
+          </a>
+          <p>Ein freier, nativer macOS-Launcher mit Raycast-Erweiterungen. Unabhängiger Fork von Tinycast v0.22.0, ohne Telemetrie und ohne Mac App Store.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Produkt</h2>
+          <ul>
+          <li><a href="/features/">Funktionen</a></li>
+          <li><a href="/install/">Installieren</a></li>
+          <li><a href="/compatibility/">Kompatibilität</a></li>
+          <li><a href="/changelog/">Änderungen</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Ressourcen</h2>
+          <ul>
+          <li><a href="/docs/">Dokumentation</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/contributing/">Mitwirken</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/releases">GitHub-Releases</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/discussions">GitHub Discussions</a></li>
+            <li><a href="mailto:info@netcee.de">info@netcee.de</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Rechtliches</h2>
+          <ul>
+          <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href="https://netcee.de/datenschutz">Datenschutz bei Netcee</a></li>
+        <li><a href="/impressum/">Impressum</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/LICENSE">AGPL-3.0-or-later</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/NOTICE.md">Third-party notices</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Netcee · Alexander Willner und Mitwirkende</p>
+        <div class="footer-legal">
+          <a href="https://github.com/AlexanderWillner/larchcast">Quellcode</a>
+          <a href="https://github.com/AlexanderWillner/larchcast/blob/main/README.md">README</a>
+          <a href="/datenschutz/">Datenschutz</a>
+          <a href="/impressum/">Impressum</a>
+        </div>
+      </div>
+      <p class="attribution">Basiert auf Tinycast von Abue Ammar; Larchcast-Änderungen von Alexander Willner und Mitwirkenden. AGPL-3.0-or-later. Keine Verbindung zu Raycast; Raycast ist eine Marke ihres jeweiligen Inhabers.</p>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

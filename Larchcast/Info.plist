@@ -78,6 +78,6 @@
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Larchcast uses Bluetooth access only when you run the Toggle Bluetooth action.</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>Larchcast</string>
+	<string>Copyright © 2026 Alexander Willner and contributors. Based on Tinycast by Abue Ammar. AGPL-3.0-or-later.</string>
 </dict>
 </plist>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Copyright (C) 2026 Alexander Willner and contributors. AGPL-3.0-or-later. -->
+  <!-- Larchcast mark on transparent ground: three larch boughs and a trunk inside two broadcast rings. -->
+  <defs>
+    <linearGradient id="mark" x1="0.28" y1="0.08" x2="0.78" y2="0.96">
+      <stop offset="0" stop-color="#D7C2FF"/>
+      <stop offset="0.48" stop-color="#A878FF"/>
+      <stop offset="1" stop-color="#7A3EE0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#mark)" stroke-width="84" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M414 378 L512 244 L610 378"/>
+    <path d="M354 558 L512 388 L670 558"/>
+    <path d="M296 736 L512 574 L728 736"/>
+  </g>
+  <path d="M512 736 L512 842" fill="none" stroke="url(#mark)" stroke-width="76" stroke-linecap="round"/>
+</svg>

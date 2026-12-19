@@ -32,9 +32,8 @@ The complete path list relative to `v0.22.0` is at the end of this file.
   asset directory and config from Tinycast to Larchcast:
   `Larchcast/`, `LarchcastApp.swift`, `Larchcast/Larchcast.entitlements`,
   `Larchcast/larchcast.icon`, `Config/Larchcast.xcconfig`, `Tests/LarchcastTests/` and the
-  `Larchcast` scheme. Deferral: the app icon, menu-bar mark and onboarding/Support brand mark keep
-  the upstream thunder artwork until the separate brand task creates original artwork; this part
-  does not claim the artwork is isolated.
+  `Larchcast` scheme. The original app icon, menu-bar mark and Settings previews replace the
+  upstream artwork; see “Original brand and static website” below.
 - Replaced bundle IDs with `de.netcee.larchcast.app` (stable), `de.netcee.larchcast.app.beta`
   (beta), `de.netcee.larchcast.app.dev` (Debug/Dev) and the `.dictation` helper suffix. Replaced URL
   schemes with `larchcast` and `larchcast-dev`; the Raycast URL schemes (`raycast`, `com.raycast`)
@@ -72,6 +71,39 @@ The complete path list relative to `v0.22.0` is at the end of this file.
 - **Weather:** kept MET Norway forecasts with the fork's User-Agent
   `Larchcast/<version> https://larchcast.netcee.de` and a visible MET Norway (CC BY 4.0) credit in
   Weather settings and docs.
+
+## Original brand and static website
+
+- Designed the original Larchcast mark (three larch boughs and a trunk inside two broadcast rings)
+  and the 1024 px full-bleed app icon master with opaque RGB background and no baked mask. The
+  Icon Composer bundle `Larchcast/larchcast.icon/` now references `larchcast-icon.svg`; the app
+  menu-bar template is `Larchcast/Assets.xcassets/MenuBarIcon.imageset/larchcast-menubar.svg` and
+  `Brand/source/` holds every vector source. `Brand/app-icon/` adds the standard `.iconset`,
+  `Larchcast.icns`, and dark and tinted 1024 renditions; `Brand/menu-bar/` holds raster proofs.
+  `Scripts/gen-brand-assets.sh` regenerates all assets locally from `Brand/source/` and
+  `docs/brand.md` records the concept, palette, typography, sources, generation and checks.
+- Replaced the remaining upstream product artwork: `docs/images/icon.png` is now the original
+  rounded icon, the two `WindowModeCompact`/`WindowModeExpanded` previews are original schematic
+  illustrations, and the unused upstream `docs/screenshot.jpg` was deleted. Third-party provider
+  icons in `Assets.xcassets/AIBrand*` and social-brand icons remain third-party marks, not upstream
+  Tinycast art.
+- Rebuilt `website/` as a hand-written, no-build static German/English site for
+  <https://larchcast.netcee.de>: German at `/`, English at `/en/`, covering product, features,
+  install and planned Homebrew casks, measured compatibility (pending Larchcast run; recorded
+  upstream baseline and target labelled separately), changelog, docs, privacy, imprint, support
+  and contributing, plus a bilingual 404 page. It has local system fonts, no CDNs, analytics,
+  cookies or external assets, light/dark themes with a local-storage-only toggle, keyboard and
+  reduced-motion support, responsive layouts at 390/768/1440 px, canonical, hreflang, Open Graph,
+  sitemap, robots, self-only CSP in `_headers` and Cloudflare Pages `_redirects`.
+- Added `website/favicon.*`, `apple-touch-icon.png`, `og.png`, `og-en.png`, `website/assets/mark.svg`
+  and `website/assets/app-icon.png`. Added `website/scripts/check_site.py` and
+  `Scripts/check_brand_assets.py` and the read-only `Scripts/preflight.sh` for branding, notices,
+  brand assets, copyright year and the site; updated `Scripts/check-branding.sh` to reject any
+  upstream artwork hash.
+- Updated `Larchcast/Info.plist` `NSHumanReadableCopyright` to the 2026 fork notice with Tinycast
+  attribution and AGPL-3.0-or-later. Documented the site’s local preview and Cloudflare Pages
+  Direct Upload path in `website/README.md`; no deployment, DNS change, account action or
+  credential was performed.
 
 ## Notices, release metadata and tooling
 
@@ -179,6 +211,31 @@ M	.swiftlint.yml
 M	.vscode/launch.json
 M	.vscode/tasks.json
 M	AGENTS.md
+A	Brand/app-icon/Larchcast.icns
+A	Brand/app-icon/larchcast-icon-1024.png
+A	Brand/app-icon/larchcast-icon-dark-1024.png
+A	Brand/app-icon/larchcast-icon-tinted-1024.png
+A	Brand/app-icon/larchcast.iconset/icon_128x128.png
+A	Brand/app-icon/larchcast.iconset/icon_128x128@2x.png
+A	Brand/app-icon/larchcast.iconset/icon_16x16.png
+A	Brand/app-icon/larchcast.iconset/icon_16x16@2x.png
+A	Brand/app-icon/larchcast.iconset/icon_256x256.png
+A	Brand/app-icon/larchcast.iconset/icon_256x256@2x.png
+A	Brand/app-icon/larchcast.iconset/icon_32x32.png
+A	Brand/app-icon/larchcast.iconset/icon_32x32@2x.png
+A	Brand/app-icon/larchcast.iconset/icon_512x512.png
+A	Brand/app-icon/larchcast.iconset/icon_512x512@2x.png
+A	Brand/menu-bar/larchcast-menubar-18.png
+A	Brand/menu-bar/larchcast-menubar-36.png
+A	Brand/menu-bar/larchcast-menubar.svg
+A	Brand/source/larchcast-favicon.svg
+A	Brand/source/larchcast-icon.svg
+A	Brand/source/larchcast-mark.svg
+A	Brand/source/larchcast-menubar.svg
+A	Brand/source/og-de.svg
+A	Brand/source/og-en.svg
+A	Brand/source/window-mode-compact.svg
+A	Brand/source/window-mode-expanded.svg
 M	CODE_OF_CONDUCT.md
 M	CONTRIBUTING.md
 M	CONTRIBUTOR_LICENSE_AND_FEEDBACK_AGREEMENT.md
@@ -237,12 +294,12 @@ R100	Tinycast/Assets.xcassets/BrandGitHub.imageset/github.svg	Larchcast/Assets.x
 R100	Tinycast/Assets.xcassets/BrandX.imageset/Contents.json	Larchcast/Assets.xcassets/BrandX.imageset/Contents.json
 R100	Tinycast/Assets.xcassets/BrandX.imageset/x.svg	Larchcast/Assets.xcassets/BrandX.imageset/x.svg
 R100	Tinycast/Assets.xcassets/Contents.json	Larchcast/Assets.xcassets/Contents.json
-R100	Tinycast/Assets.xcassets/MenuBarIcon.imageset/Contents.json	Larchcast/Assets.xcassets/MenuBarIcon.imageset/Contents.json
-R100	Tinycast/Assets.xcassets/MenuBarIcon.imageset/thunder.svg	Larchcast/Assets.xcassets/MenuBarIcon.imageset/thunder.svg
+R084	Tinycast/Assets.xcassets/MenuBarIcon.imageset/Contents.json	Larchcast/Assets.xcassets/MenuBarIcon.imageset/Contents.json
+A	Larchcast/Assets.xcassets/MenuBarIcon.imageset/larchcast-menubar.svg
 R100	Tinycast/Assets.xcassets/WindowModeCompact.imageset/Contents.json	Larchcast/Assets.xcassets/WindowModeCompact.imageset/Contents.json
-R100	Tinycast/Assets.xcassets/WindowModeCompact.imageset/compact.jpg	Larchcast/Assets.xcassets/WindowModeCompact.imageset/compact.jpg
+A	Larchcast/Assets.xcassets/WindowModeCompact.imageset/compact.jpg
 R100	Tinycast/Assets.xcassets/WindowModeExpanded.imageset/Contents.json	Larchcast/Assets.xcassets/WindowModeExpanded.imageset/Contents.json
-R100	Tinycast/Assets.xcassets/WindowModeExpanded.imageset/expanded.jpg	Larchcast/Assets.xcassets/WindowModeExpanded.imageset/expanded.jpg
+A	Larchcast/Assets.xcassets/WindowModeExpanded.imageset/expanded.jpg
 R100	Tinycast/Assets.xcassets/bluetooth.imageset/Contents.json	Larchcast/Assets.xcassets/bluetooth.imageset/Contents.json
 R100	Tinycast/Assets.xcassets/bluetooth.imageset/bluetooth.svg	Larchcast/Assets.xcassets/bluetooth.imageset/bluetooth.svg
 R100	Tinycast/DesignSystem/BarButton.swift	Larchcast/DesignSystem/BarButton.swift
@@ -1143,7 +1200,7 @@ R100	Tinycast/Features/WindowSwitcher/Service/WindowZOrder.swift	Larchcast/Featu
 R100	Tinycast/Features/WindowSwitcher/UI/WindowSwitchCoordinator.swift	Larchcast/Features/WindowSwitcher/UI/WindowSwitchCoordinator.swift
 R100	Tinycast/Features/WindowSwitcher/UI/WindowSwitchList.swift	Larchcast/Features/WindowSwitcher/UI/WindowSwitchList.swift
 R100	Tinycast/Features/WindowSwitcher/UI/WindowSwitchScreen.swift	Larchcast/Features/WindowSwitcher/UI/WindowSwitchScreen.swift
-R065	Tinycast/Info.plist	Larchcast/Info.plist
+R064	Tinycast/Info.plist	Larchcast/Info.plist
 R088	Tinycast/Tinycast.entitlements	Larchcast/Larchcast.entitlements
 R100	Tinycast/Palette/ActionMenuSearchQuery.swift	Larchcast/Palette/ActionMenuSearchQuery.swift
 R100	Tinycast/Palette/ArmedHover.swift	Larchcast/Palette/ArmedHover.swift
@@ -1246,8 +1303,8 @@ R100	Tinycast/Windows/HUD/MessageHUDView.swift	Larchcast/Windows/HUD/MessageHUDV
 R100	Tinycast/Windows/HUD/VolumeHUDController.swift	Larchcast/Windows/HUD/VolumeHUDController.swift
 R100	Tinycast/Windows/HUD/VolumeHUDView.swift	Larchcast/Windows/HUD/VolumeHUDView.swift
 R100	Tinycast/Windows/WindowChrome.swift	Larchcast/Windows/WindowChrome.swift
-R100	Tinycast/tinycast.icon/Assets/thunder.svg	Larchcast/larchcast.icon/Assets/thunder.svg
-R100	Tinycast/tinycast.icon/icon.json	Larchcast/larchcast.icon/icon.json
+A	Larchcast/larchcast.icon/Assets/larchcast-icon.svg
+R082	Tinycast/tinycast.icon/icon.json	Larchcast/larchcast.icon/icon.json
 A	MAINTAINERS.md
 A	MODIFICATIONS.md
 M	NOTICE.md
@@ -1263,11 +1320,14 @@ M	Scripts/check-localizations.js
 M	Scripts/check-migrations.sh
 M	Scripts/check-settings-search.js
 M	Scripts/check-update-path.sh
+A	Scripts/check_brand_assets.py
 M	Scripts/deploy-cloudkit-schema.sh
 M	Scripts/format.sh
+A	Scripts/gen-brand-assets.sh
 M	Scripts/gen-countries.js
 M	Scripts/gen-currencies.js
 M	Scripts/gen-emoji.js
+A	Scripts/preflight.sh
 M	Scripts/raycast-runtime/build.mjs
 M	Scripts/raycast-runtime/fixtures.mjs
 M	Scripts/raycast-runtime/modules-fixtures.mjs
@@ -1479,6 +1539,9 @@ R099	Tests/TinycastTests/WindowManagement/WindowRoomTests+Stores.swift	Tests/Lar
 R099	Tests/TinycastTests/WindowManagement/WindowRoomTests.swift	Tests/LarchcastTests/WindowManagement/WindowRoomTests.swift
 R099	Tests/TinycastTests/WindowSwitcher/WindowSwitchTests.swift	Tests/LarchcastTests/WindowSwitcher/WindowSwitchTests.swift
 D	Tinycast.xcodeproj/project.pbxproj
+D	Tinycast/Assets.xcassets/MenuBarIcon.imageset/thunder.svg
+D	Tinycast/Assets.xcassets/WindowModeCompact.imageset/compact.jpg
+D	Tinycast/Assets.xcassets/WindowModeExpanded.imageset/expanded.jpg
 D	Tinycast/Features/Calculator/Service/CurrencyRateStore.swift
 D	Tinycast/Features/CloudSync/Settings/CloudSyncCategoryList.swift
 D	Tinycast/Features/CloudSync/Settings/CloudSyncCategoryRow.swift
@@ -1489,6 +1552,7 @@ D	Tinycast/Platform/AppURLScheme.swift
 D	Tinycast/Resources/InfoPlist.xcstrings
 D	Tinycast/Resources/RaycastRuntime.generated.js
 D	Tinycast/TinycastCloud.entitlements
+D	Tinycast/tinycast.icon/Assets/thunder.svg
 A	docs/COMPATIBILITY.md
 A	docs/GOVERNANCE.md
 A	docs/INSTALL.md
@@ -1496,6 +1560,7 @@ A	docs/MIGRATION.md
 A	docs/PROVENANCE.md
 M	docs/README.md
 M	docs/architecture.md
+A	docs/brand.md
 M	docs/development.md
 M	docs/features/ai.md
 M	docs/features/apple-shortcuts.md
@@ -1527,16 +1592,29 @@ M	docs/features/updates.md
 M	docs/features/widgets.md
 M	docs/features/window-layouts.md
 M	docs/features/window-management.md
+M	docs/images/icon.png
 M	docs/migrations.md
 M	docs/not-planned.md
 M	docs/release.md
+D	docs/screenshot.jpg
 M	docs/signing.md
 M	docs/standards.md
 M	docs/testing.md
 M	docs/ui.md
 M	project.yml
 D	website/.gitignore
-D	website/README.md
+A	website/404.html
+M	website/README.md
+A	website/_headers
+A	website/_redirects
+A	website/apple-touch-icon.png
+A	website/assets/app-icon.png
+A	website/assets/mark.svg
+A	website/assets/site.css
+A	website/assets/site.js
+A	website/assets/theme-init.js
+A	website/changelog/index.html
+A	website/compatibility/index.html
 D	website/content/docs/ai/index.md
 D	website/content/docs/ai/mcp.md
 D	website/content/docs/ai/meta.json
@@ -1587,8 +1665,31 @@ D	website/content/docs/reference/meta.json
 D	website/content/docs/reference/settings.md
 D	website/content/docs/reference/shortcuts.md
 D	website/content/docs/reference/updates.md
+A	website/contributing/index.html
+A	website/datenschutz/index.html
+A	website/docs/index.html
+A	website/en/changelog/index.html
+A	website/en/compatibility/index.html
+A	website/en/contributing/index.html
+A	website/en/docs/index.html
+A	website/en/features/index.html
+A	website/en/imprint/index.html
+A	website/en/index.html
+A	website/en/install/index.html
+A	website/en/privacy/index.html
+A	website/en/support/index.html
 D	website/eslint.config.mjs
+A	website/favicon-16x16.png
+A	website/favicon-32x32.png
+A	website/favicon.ico
+A	website/favicon.svg
+A	website/features/index.html
+A	website/impressum/index.html
+A	website/index.html
+A	website/install/index.html
 D	website/next.config.mjs
+A	website/og-en.png
+A	website/og.png
 D	website/package-lock.json
 D	website/package.json
 D	website/postcss.config.mjs
@@ -1633,6 +1734,9 @@ D	website/public/wallets/ethereum.svg
 D	website/public/wallets/solana-qr.svg
 D	website/public/wallets/solana.svg
 D	website/redirect/CNAME
+A	website/robots.txt
+A	website/scripts/check_site.py
+A	website/sitemap.xml
 D	website/source.config.ts
 D	website/src/app/api/search/route.ts
 D	website/src/app/changelog/page.tsx
@@ -1710,6 +1814,7 @@ D	website/src/lib/source.ts
 D	website/src/lib/stars.ts
 D	website/src/lib/version.ts
 D	website/src/mdx-components.tsx
+A	website/support/index.html
 D	website/tsconfig.json
 D	website/wrangler.jsonc
 ```

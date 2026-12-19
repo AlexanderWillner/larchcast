@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funktionen – Larchcast</title>
+  <meta name="description" content="Launcher, Hotkeys, Clipboard-Verlauf, Snippets, Rechner, Fenster, Notizen, Dateisuche, Raycast-Erweiterungen und KI in Larchcast – mit klaren Grenzen der ersten Beta.">
+  <meta name="theme-color" content="#faf9fd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0b13" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://larchcast.netcee.de/features/">
+  <link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/features/">
+  <link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/features/">
+  <link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/features/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Larchcast">
+  <meta property="og:title" content="Funktionen – Larchcast">
+  <meta property="og:description" content="Launcher, Hotkeys, Clipboard-Verlauf, Snippets, Rechner, Fenster, Notizen, Dateisuche, Raycast-Erweiterungen und KI in Larchcast – mit klaren Grenzen der ersten Beta.">
+  <meta property="og:url" content="https://larchcast.netcee.de/features/">
+  <meta property="og:image" content="https://larchcast.netcee.de/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Larchcast – drei Äste bilden eine Lärche über einem Stamm, umgeben von Signalringen.">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Funktionen – Larchcast">
+  <meta name="twitter:description" content="Launcher, Hotkeys, Clipboard-Verlauf, Snippets, Rechner, Fenster, Notizen, Dateisuche, Raycast-Erweiterungen und KI in Larchcast – mit klaren Grenzen der ersten Beta.">
+  <meta name="twitter:image" content="https://larchcast.netcee.de/og.png">
+  <meta name="twitter:image:alt" content="Larchcast – drei Äste bilden eine Lärche über einem Stamm, umgeben von Signalringen.">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Larchcast Startseite">
+        <img src="/assets/mark.svg" width="30" height="30" alt="">
+        <span>Larchcast</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="/features/" aria-current="page">Funktionen</a></li>
+          <li><a href="/install/">Installieren</a></li>
+          <li><a href="/compatibility/">Kompatibilität</a></li>
+          <li><a href="/docs/">Dokumentation</a></li>
+          <li><a href="/changelog/">Änderungen</a></li>
+          <li><a href="/support/">Support</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <div class="lang-switch" role="group" aria-label="Sprache">
+        <a href="/features/" lang="de" hreflang="de" aria-current="true">DE</a>
+        <a href="/en/features/" lang="en" hreflang="en" aria-current="false">EN</a>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5 8.5 8.5 0 1 0 20.5 14.1Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-header wrap">
+      <span class="eyebrow">Funktionen</span>
+      <h1>Ein Launcher, der mitdenkt.</h1>
+      <p class="lead">Larchcast bündelt Suche, Zwischenablage, Rechnen, Fenster und Erweiterungen in einer schnellen, tastaturfreundlichen Oberfläche. Diese Seite beschreibt, was der Fork aus Tinycast v0.22.0 übernimmt – und was in der ersten Beta bewusst aus ist.</p>
+    </header>
+    <div class="prose narrow">
+      <h2>Launcher und Eingabe</h2>
+      <div class="grid-2">
+        <article class="card"><h3>Launcher und Fuzzy-Suche</h3><p>Apps, Dateien, Favoriten, Verlauf und Befehle an einem Ort. Kopien derselben App bleiben als eigene Einträge erreichbar; Favoriten und Vorschläge zeigen die aktuelle Version.</p></article>
+        <article class="card"><h3>Hotkeys und Hyper Key</h3><p>Globale und app-spezifische Kürzel, Doppeltippen, seitliche Modifikatoren und die Hyper-Taste. Die Carbon-Anbindung bleibt bewusst schmal, damit systemweite Kürzel zuverlässig registriert werden.</p></article>
+        <article class="card"><h3>Menüsuche</h3><p>Menüpunkte der vordersten App nach Namen suchen und direkt auslösen, ohne die Menüs von Hand zu öffnen.</p></article>
+        <article class="card"><h3>Schnellaktionen</h3><p>Text in der vordersten App auswählen und Aktionen wie Grammatik korrigieren, umschreiben, übersetzen oder zusammenfassen ausführen. Eigene Aktionen sind möglich.</p></article>
+        <article class="card"><h3>Diktation</h3><p>Experimental und standardmäßig aus. Ein gewähltes Modell wird bei Bedarf geladen, die Transkription läuft lokal auf dem Mac und fügt das Ergebnis an der Schreibmarke ein.</p></article>
+        <article class="card"><h3>Apple Shortcuts</h3><p>Shortcuts aus Apples Shortcuts-App erscheinen als eigener Bereich und lassen sich per Suche oder Kürzel starten. Das Feature ist standardmäßig aus.</p></article>
+      </div>
+
+      <h2>Werkzeuge für jeden Tag</h2>
+      <div class="grid-2">
+        <article class="card"><h3>Clipboard-Verlauf</h3><p>Text und Bilder landen lokal im Verlauf, lassen sich durchsuchen und erneut einfügen. In der ersten Beta ohne iCloud-Synchronisierung.</p></article>
+        <article class="card"><h3>Snippets</h3><p>Wiederverwendbare Textbausteine als Markdown; per Suche, über den Snippet-Browser oder automatisch beim Tippen eines aktivierten Kürzels in anderen Apps.</p></article>
+        <article class="card"><h3>Quicklinks</h3><p>URLs, Suchen, Dateien, Ordner und Deeplinks als eigene Befehle – mit Platzhaltern für Eingabe, Zwischenablage, Auswahl oder Datum. Standardmäßig aus; in den Einstellungen aktivierbar.</p></article>
+        <article class="card"><h3>Rechner</h3><p>Mathematik, Einheiten, Zeitpunkte und Zeitzonen direkt in der Suche. Währungsumrechnung und Kryptokurse sind in der ersten Beta deaktiviert und melden das klar.</p></article>
+        <article class="card"><h3>Kalender und Meeting-Beitritt</h3><p>Die eigenen Kalender des Macs: kommende Termine, eine Beitrittskarte bei leerem Launcher, „Nächstes Meeting“ als Kürzel und Termine als Suchtreffer.</p></article>
+        <article class="card"><h3>Kamera</h3><p>Kamera-Vorschau öffnen, zwischen Kameras wechseln und ein Foto in die Zwischenablage legen. Nichts läuft, bis das Feature aufgerufen wird.</p></article>
+        <article class="card"><h3>Notizen</h3><p>Unbegrenzte lokale Markdown-Notizen in einem schwebenden Editor mit Suche über den Titeln und Markdown-Darstellung an Ort und Stelle.</p></article>
+        <article class="card"><h3>Emoji und Symbole</h3><p>Durchsuchbares Emoji-Raster als eigene Ansicht im Launcher, mit lokalem Verlauf und Favoriten.</p></article>
+        <article class="card"><h3>Dateisuche</h3><p>Dateien und Ordner über einen eigenen Namenindex finden, der aus den gewählten Bereichen aufgebaut und per Dateisystem-Ereignissen aktuell gehalten wird – ohne Spotlight.</p></article>
+      </div>
+
+      <h2>Fenster und Arbeitsflächen</h2>
+      <div class="grid-2">
+        <article class="card"><h3>Fensterverwaltung</h3><p>Fenster halbieren, vierteln, auf Größe bringen, verschieben, auf Displays legen, in den Vollbildmodus und zwischen Spaces wechseln. Standardmäßig aus.</p></article>
+        <article class="card"><h3>Fensterlayouts</h3><p>Gespeicherte Anordnungen: welche Apps, in welcher Größe, an welcher Position und auf welchem Display – in einem Durchgang geöffnet und platziert.</p></article>
+        <article class="card"><h3>Rooms</h3><p>Ein Projekt als Raum aus Fenstern und Layout: Beim Betreten kommen die Fenster auf das aktuelle Display, andere Apps treten beiseite. Nichts wird geschlossen.</p></article>
+      </div>
+
+      <h2>Erweiterungen und KI</h2>
+      <div class="grid-2">
+        <article class="card"><h3>Raycast-Erweiterungen</h3><p>Gebaute Raycast-Erweiterungen laufen nativ in JavaScriptCore und werden in die Palette gerendert – ohne Electron, Browser oder Node.js. GitHub- und lokale Installationen sind gleichwertig; der Store-Endpunkt ist inoffiziell. <a href="/compatibility/">Kompatibilität und bekannte Lücken</a></p></article>
+        <article class="card"><h3>KI-Chat und Quick AI</h3><p>Chat-Fenster und Quick AI in der Palette mit dem Anbieter und Schlüssel, den du in den Einstellungen hinterlegst. Schlüssel liegen im macOS-Schlüsselbund.</p></article>
+        <article class="card"><h3>Eigene Befehle und MCP</h3><p>Eigene Befehle, Deeplinks, Backup-Import und -Export sowie MCP-Anbindung für Werkzeuge und Datenquellen, die du selbst konfigurierst.</p></article>
+      </div>
+
+      <div class="note warn mt-3">
+        <h2>Bewusst nicht in der ersten Beta</h2>
+        <ul>
+          <li><strong>iCloud-Synchronisierung</strong> ist deaktiviert, bis ein eigener Container existiert.</li>
+          <li><strong>Währungsumrechnung und Kryptokurse</strong> sind deaktiviert; der Rechner meldet „Currency conversion is disabled.“</li>
+          <li><strong>Flug-Tracker</strong> ist aus dem Widget-Katalog und den Einstellungen entfernt.</li>
+          <li><strong>Automatische Erststart-Migration</strong> aus Tinycast, Raycast, Alfred und Pipcast ist geplant, aber noch nicht gebaut. Heute importierst du Raycast-Exporte und gebaute Erweiterungen manuell. <a href="/docs/">Zur Dokumentation</a></li>
+          <li><strong>Kein Mac App Store, kein StoreKit, keine Zahlungen.</strong></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Larchcast Startseite">
+            <img src="/assets/mark.svg" width="30" height="30" alt="">
+            <span>Larchcast</span>
+          </a>
+          <p>Ein freier, nativer macOS-Launcher mit Raycast-Erweiterungen. Unabhängiger Fork von Tinycast v0.22.0, ohne Telemetrie und ohne Mac App Store.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Produkt</h2>
+          <ul>
+          <li><a href="/features/">Funktionen</a></li>
+          <li><a href="/install/">Installieren</a></li>
+          <li><a href="/compatibility/">Kompatibilität</a></li>
+          <li><a href="/changelog/">Änderungen</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Ressourcen</h2>
+          <ul>
+          <li><a href="/docs/">Dokumentation</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/contributing/">Mitwirken</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/releases">GitHub-Releases</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/discussions">GitHub Discussions</a></li>
+            <li><a href="mailto:info@netcee.de">info@netcee.de</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Rechtliches</h2>
+          <ul>
+          <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href="https://netcee.de/datenschutz">Datenschutz bei Netcee</a></li>
+        <li><a href="/impressum/">Impressum</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/LICENSE">AGPL-3.0-or-later</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/NOTICE.md">Third-party notices</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Netcee · Alexander Willner und Mitwirkende</p>
+        <div class="footer-legal">
+          <a href="https://github.com/AlexanderWillner/larchcast">Quellcode</a>
+          <a href="https://github.com/AlexanderWillner/larchcast/blob/main/README.md">README</a>
+          <a href="/datenschutz/">Datenschutz</a>
+          <a href="/impressum/">Impressum</a>
+        </div>
+      </div>
+      <p class="attribution">Basiert auf Tinycast von Abue Ammar; Larchcast-Änderungen von Alexander Willner und Mitwirkenden. AGPL-3.0-or-later. Keine Verbindung zu Raycast; Raycast ist eine Marke ihres jeweiligen Inhabers.</p>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

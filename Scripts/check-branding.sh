@@ -99,35 +99,41 @@ if grep -q 'LarchcastUpdatePublicKey' Larchcast/Info.plist; then
         fail "LarchcastUpdatePublicKey is the upstream Tinycast update key"
 fi
 
-# Icon and menu-bar mark artwork is still upstream until the separate brand part replaces it. Once
-# any of these files changes, every one of them must differ from upstream.
-artwork=(
-    "7b1cdb9dd88bcfb58a555465a5af4ba17127c1cdbc81cdf8318892454ffd64be Larchcast/larchcast.icon/icon.json"
-    "6f2938051d3813d228e85bdc639aa7ee8e3e63127d303ee6e6e5b6e7941a57fe Larchcast/larchcast.icon/Assets/thunder.svg"
-    "e7f0e4d4a9afa3263bc9c0a4bb92148b33888ff835f31690fcefac7b9684d398 Larchcast/Assets.xcassets/MenuBarIcon.imageset/Contents.json"
-    "3ef9c5daa765f92e77d4dbca2893b2d854a2b73bde22c6e37e72a5737f862e7b Larchcast/Assets.xcassets/MenuBarIcon.imageset/thunder.svg"
+# Original Larchcast artwork: upstream artwork hashes must never return, and the fork's own
+# icon, menu-bar template, docs icon and Settings previews must be present.
+upstream_art=(
+    "7b1cdb9dd88bcfb58a555465a5af4ba17127c1cdbc81cdf8318892454ffd64be upstream icon.json"
+    "6f2938051d3813d228e85bdc639aa7ee8e3e63127d303ee6e6e5b6e7941a57fe upstream icon thunder.svg"
+    "e7f0e4d4a9afa3263bc9c0a4bb92148b33888ff835f31690fcefac7b9684d398 upstream menu-bar Contents.json"
+    "3ef9c5daa765f92e77d4dbca2893b2d854a2b73bde22c6e37e72a5737f862e7b upstream menu-bar thunder.svg"
+    "a083551061cb5be5c4b27410e7bb21ba4ce975fcf6a824e76da18881c1dc5dc4 upstream docs icon.png"
+    "ed4613da88cedaa7c3f7a9b1c0d764fee2047833a9b3b99e1b87f700635c01c2 upstream docs screenshot.jpg"
+    "70937483ce6d0ec401c7bf39683693e8d2bf0e33ce6752cb155badc5981f4042 upstream window mode compact.jpg"
+    "f3a364158639188bdee1adddb97e131acdf0f7496ff1b709c206c5eb81a01bd4 upstream window mode expanded.jpg"
 )
-artwork_changed=0
-for entry in "${artwork[@]}"; do
-    expected="${entry%% *}"
-    file="${entry#* }"
-    if [ ! -f "$file" ]; then
-        fail "missing icon or mark artwork: $file"
-        continue
-    fi
+while IFS= read -r file; do
+    [ -n "$file" ] || continue
+    [ -f "$file" ] || continue
     actual="$(shasum -a 256 "$file" | awk '{print $1}')"
-    [ "$actual" = "$expected" ] || artwork_changed=1
-done
-if [ "$artwork_changed" -eq 1 ]; then
-    for entry in "${artwork[@]}"; do
+    for entry in "${upstream_art[@]}"; do
         expected="${entry%% *}"
-        file="${entry#* }"
-        [ -f "$file" ] || continue
-        actual="$(shasum -a 256 "$file" | awk '{print $1}')"
-        [ "$actual" != "$expected" ] ||
-            fail "upstream icon or mark artwork remains after fork artwork replacement: $file"
+        label="${entry#* }"
+        if [ "$actual" = "$expected" ]; then
+            fail "upstream artwork remains ($label): $file"
+        fi
     done
-fi
+done < <(files Larchcast docs website Brand | grep -E '\.(png|jpe?g|webp|svg|json|icns|ico)$' || true)
+for required in \
+    Larchcast/larchcast.icon/icon.json \
+    Larchcast/larchcast.icon/Assets/larchcast-icon.svg \
+    Larchcast/Assets.xcassets/MenuBarIcon.imageset/Contents.json \
+    Larchcast/Assets.xcassets/MenuBarIcon.imageset/larchcast-menubar.svg \
+    Larchcast/Assets.xcassets/WindowModeCompact.imageset/compact.jpg \
+    Larchcast/Assets.xcassets/WindowModeExpanded.imageset/expanded.jpg \
+    Brand/source/larchcast-icon.svg \
+    docs/images/icon.png; do
+    [ -s "$required" ] || fail "missing original Larchcast artwork: $required"
+done
 
 # Fork switches stay off until the owned services exist.
 grep -q 'cloudSyncEnabled = false' Larchcast/Platform/ForkFeatures.swift ||

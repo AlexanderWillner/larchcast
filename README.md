@@ -18,6 +18,7 @@ This fork is distributed outside the Mac App Store. There is no Mac App Store ta
 - Tinycast, Raycast, Alfred and Pipcast data stays where it is; nothing is changed or deleted. `Larchcast/Platform/LegacyDataLocations.swift` lists the read-only source locations. Automatic first-launch migration is planned and not built yet; today a Raycast export can be imported under Backup in Settings and built Raycast extensions under Extensions in Settings. macOS permissions and Keychain items must be granted once in Larchcast because they cannot cross bundle IDs.
 - Services that depended on the upstream author's servers are off until the fork owns them: currency conversion and crypto rates, the flight tracker, and iCloud sync/CloudKit. Weather stays on MET Norway with Larchcast's own User-Agent and MET Norway credit (CC BY 4.0).
 - Links and release metadata point to the fork's own `larchcast.netcee.de` site, GitHub repository and release feed. The upstream provisioning profiles and upstream website are not part of this repository.
+- Original Larchcast artwork replaces all upstream product art: the 1024 master app icon (Icon Composer bundle, `.iconset`/`.icns`, dark and tinted renditions), the one-colour menu-bar template, Settings window-mode previews and documentation/site images. Sources, palette, channels and generation are in [`docs/brand.md`](docs/brand.md); `./Scripts/gen-brand-assets.sh` regenerates them locally and `./Scripts/preflight.sh` checks brand assets, notices and the bilingual static site in [`website/`](website/README.md).
 
 ## Install
 
@@ -78,3 +79,7 @@ The AGPL files are bundled with the app and are not removed from source distribu
 maintainers do not control this fork and do not endorse it. More docs: [install](docs/INSTALL.md),
 [migration](docs/MIGRATION.md), [compatibility](docs/COMPATIBILITY.md), [governance](docs/GOVERNANCE.md),
 [release](docs/release.md), [privacy](PRIVACY.md), [support](SUPPORT.md), [provenance](docs/PROVENANCE.md).
+
+---
+
+Copyright (C) 2026 Alexander Willner and contributors. Based on Tinycast, Copyright (C) 2026 Abue Ammar. AGPL-3.0-or-later.

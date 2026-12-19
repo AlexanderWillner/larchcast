@@ -58,7 +58,9 @@ Read the [Code of Conduct](CODE_OF_CONDUCT.md) too. Read
 - **Run the local checks.** Complete the [definition of done](docs/testing.md#definition-of-done)
   for your change. Bug fixes and features come with a new or updated test that fails without the
   change. Changes in `Model/`, services, stores or other engine code get new cases. Docs-only
-  changes check links, commands and `git diff --check`.
+  changes check links, commands and `git diff --check`. Brand artwork, notices or website changes
+  also run `./Scripts/preflight.sh` (see [`docs/brand.md`](docs/brand.md) and
+  [`website/README.md`](website/README.md)).
 - **Leak-test and measure memory** when the change can hold memory. Put the numbers in the PR.
 - **Actually use the app** with your change in it, on your path and the ones next to it.
 - **Rebase on `main`** and keep your commits coherent. PRs merge with a squash merge, so the PR

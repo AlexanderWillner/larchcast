@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <!-- Copyright (C) 2026 Alexander Willner and contributors. AGPL-3.0-or-later. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#211739"/>
+      <stop offset="0.6" stop-color="#110D1C"/>
+      <stop offset="1" stop-color="#08060D"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.22" cy="0.46" r="0.55">
+      <stop offset="0" stop-color="#8C55FF" stop-opacity="0.4"/>
+      <stop offset="0.6" stop-color="#6D39D8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#6D39D8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="0.28" y1="0.08" x2="0.78" y2="0.96">
+      <stop offset="0" stop-color="#F2EBFF"/>
+      <stop offset="0.42" stop-color="#C7A4FF"/>
+      <stop offset="1" stop-color="#8C55FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#halo)"/>
+  <g transform="translate(82 113) scale(0.395)" fill="none" stroke="url(#mark)" stroke-width="84" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M414 378 L512 244 L610 378"/>
+    <path d="M354 558 L512 388 L670 558"/>
+    <path d="M296 736 L512 574 L728 736"/>
+    <path d="M512 736 L512 842" stroke-width="76"/>
+  </g>
+  <line x1="512" y1="126" x2="512" y2="504" stroke="#B99CFF" stroke-opacity="0.25" stroke-width="2"/>
+  <text x="566" y="278" fill="#F7F3FF" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="104" font-weight="700" letter-spacing="-4">Larchcast</text>
+  <text x="568" y="356" fill="#D9CCF3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="38" font-weight="500">Raycast extensions.</text>
+  <text x="568" y="408" fill="#D9CCF3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="38" font-weight="500">Native. Free. No telemetry.</text>
+  <text x="1118" y="102" text-anchor="end" fill="#B9A9D8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="500">macOS 26+ · Apple silicon</text>
+  <line x1="568" y1="478" x2="1118" y2="478" stroke="#B99CFF" stroke-opacity="0.25" stroke-width="2"/>
+  <text x="568" y="526" fill="#B9A9D8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="25" font-weight="500">larchcast.netcee.de</text>
+  <text x="1118" y="526" text-anchor="end" fill="#B9A9D8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="500">AGPL-3.0-or-later</text>
+</svg>
