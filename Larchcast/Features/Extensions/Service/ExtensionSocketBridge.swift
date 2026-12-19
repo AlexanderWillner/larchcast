@@ -72,6 +72,7 @@ final class ExtensionSocketBridge: Sendable {
             return ["error": SocketError.badPort.localizedDescription, "code": "ERR_SOCKET_BAD_PORT"]
         }
         let family = whole(fields["family"])
+        let epoch = generation.withLock { $0 }
         let id = nextID.withLock { value -> Int in
             defer { value += 1 }
             return value
@@ -79,6 +80,7 @@ final class ExtensionSocketBridge: Sendable {
         let resolved = await Task.detached(priority: .userInitiated) {
             Self.resolve(host: host, family: family)
         }.value
+        guard epoch == generation.withLock({ $0 }) else { throw SocketError.cancelled }
         guard !resolved.isEmpty else {
             return [
                 "error": "getaddrinfo ENOTFOUND \(host)", "code": "ENOTFOUND",
@@ -88,7 +90,6 @@ final class ExtensionSocketBridge: Sendable {
         // Every resolved address gets a try, like Node's happy-eyeballs fallback in sequence.
         var lastFailure = Failure(
             code: "ECONNREFUSED", syscall: "connect", message: "connect ECONNREFUSED \(host):\(port)")
-        let epoch = generation.withLock { $0 }
         for target in resolved {
             // A newer session started mid-loop: stop trying addresses for the dead one.
             if epoch != generation.withLock({ $0 }) { throw SocketError.cancelled }

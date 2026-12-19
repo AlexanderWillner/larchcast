@@ -810,12 +810,29 @@ export default function Command() {
   block.addSubnet("10.0.0.0", 8, "ipv4");
   block.addRange("192.168.0.1", "192.168.0.10", "ipv4");
   block.addAddress("::1", "ipv6");
-  let addr, v6addr, invalidAddrError, familyError, prefixError;
+  let addr, v6addr, defaultAddr, v6Default, invalidAddrError, familyError, invalidFamily, prefixError;
   try {
     const parsed = new SocketAddress({ address: "127.0.0.1", port: 80 });
     addr = parsed.address + "/" + parsed.family + "/" + parsed.port;
   } catch (error) {
     invalidAddrError = error.code;
+  }
+  try {
+    const parsed = new SocketAddress();
+    defaultAddr = parsed.address + "/" + parsed.family;
+  } catch (error) {
+    defaultAddr = error.code;
+  }
+  try {
+    const parsed = new SocketAddress({ family: "ipv6" });
+    v6Default = parsed.address + "/" + parsed.family;
+  } catch (error) {
+    v6Default = error.code;
+  }
+  try {
+    new SocketAddress({ family: "bogus" });
+  } catch (error) {
+    invalidFamily = error.code;
   }
   try {
     new SocketAddress({ address: "999.1.1.1", port: 80 });
@@ -844,8 +861,11 @@ export default function Command() {
     ip: [isIP("127.0.0.1"), isIP("::1"), isIP("bogus")],
     addr,
     v6addr,
+    defaultAddr,
+    v6Default,
     invalidAddrError,
     familyError,
+    invalidFamily,
     prefixError,
     blocked: [
       block.check("127.0.0.1"),
@@ -872,6 +892,16 @@ async function runNetSocketFixtures(run, check) {
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const port = server.address().port;
+  let finSeen = false;
+  const finServer = createServer((peer) => {
+    peer.on("end", () => {
+      finSeen = true;
+      peer.end();
+    });
+    peer.resume();
+  });
+  await new Promise((resolve) => finServer.listen(0, "127.0.0.1", resolve));
+  const finPort = finServer.address().port;
   try {
     const source = `
 import { Socket, createConnection } from "net";
@@ -983,6 +1013,62 @@ export default async function Command() {
     socket.on("error", (error) => resolve("error:" + error.code));
     socket.connect(${port}, "127.0.0.1");
   });
+  const earlyEnd = await new Promise((resolve) => {
+    const socket = createConnection({ host: "127.0.0.1", port: ${finPort} });
+    let settled = false;
+    const settle = (value) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+    socket.setTimeout(400, () => {
+      settle("timeout");
+      socket.destroy();
+    });
+    socket.on("error", (error) => settle("error:" + error.code));
+    socket.on("end", () => settle("ended"));
+    socket.on("close", () => settle("closed"));
+    socket.end();
+  });
+  const autoEnd = await new Promise((resolve) => {
+    const socket = createConnection({ host: "127.0.0.1", port: ${port} }, () => socket.write("auto"));
+    let closes = 0;
+    let timeoutAfterClose = false;
+    socket.setTimeout(100);
+    socket.on("data", () => {});
+    socket.on("error", () => {});
+    socket.on("timeout", () => {
+      timeoutAfterClose = true;
+    });
+    socket.on("close", () => {
+      closes++;
+      if (closes !== 1) return;
+      setTimeout(() => {
+        socket.destroy();
+        resolve({ closes, timeoutAfterClose, destroyed: socket.destroyed });
+      }, 200);
+    });
+  });
+  const writeAfterDestroy = await new Promise((resolve) => {
+    const socket = new Socket();
+    socket.on("error", () => {});
+    socket.connect(${port}, "127.0.0.1", () => {
+      socket.destroy();
+      socket.write("late", (error) => resolve(error?.code ?? "none"));
+    });
+  });
+  const writeAfterEnd = await new Promise((resolve) => {
+    const socket = createConnection({ host: "127.0.0.1", port: ${port} }, () => {
+      socket.end();
+      socket.write("late", (error) => resolve(error?.code ?? "none"));
+    });
+    socket.on("error", () => {});
+  });
+  const unhandled = await new Promise((resolve) => {
+    const socket = new Socket();
+    socket.connect(1, "127.0.0.1");
+    setTimeout(() => resolve("settled"), 200);
+  });
   const unconnectedWrite = await new Promise((resolve) => {
     const socket = new Socket();
     socket.on("error", (error) => resolve(error.code));
@@ -1000,6 +1086,11 @@ export default async function Command() {
     buffered,
     halfClose,
     timeout,
+    earlyEnd,
+    autoEnd,
+    writeAfterDestroy,
+    writeAfterEnd,
+    unhandled,
     unconnectedWrite,
   };
 }
@@ -1041,13 +1132,113 @@ export default async function Command() {
       );
       check("an idle connected socket times out", result?.timeout === "timeout", JSON.stringify(result?.timeout));
       check(
+        "end before connect still delivers the peer FIN",
+        (result?.earlyEnd === "ended" || result?.earlyEnd === "closed") && finSeen,
+        JSON.stringify({ earlyEnd: result?.earlyEnd, finSeen }),
+      );
+      check(
+        "a peer FIN auto-ends and releases native state and timer",
+        result?.autoEnd?.closes === 1
+          && result?.autoEnd?.timeoutAfterClose === false
+          && result?.autoEnd?.destroyed === true,
+        JSON.stringify(result?.autoEnd),
+      );
+      check(
+        "writing after destroy carries ERR_STREAM_DESTROYED",
+        result?.writeAfterDestroy === "ERR_STREAM_DESTROYED",
+        String(result?.writeAfterDestroy),
+      );
+      check(
+        "writing after end carries ERR_STREAM_WRITE_AFTER_END",
+        result?.writeAfterEnd === "ERR_STREAM_WRITE_AFTER_END",
+        String(result?.writeAfterEnd),
+      );
+      check(
+        "an unhandled socket error reaches the session",
+        result?.unhandled === "settled"
+          && harness.state.failures.some((message) => message.includes("ECONNREFUSED")),
+        JSON.stringify({ unhandled: result?.unhandled, failures: harness.state.failures }),
+      );
+      check(
         "writing to an unconnected socket reports a closed error",
         result?.unconnectedWrite === "ERR_SOCKET_CLOSED",
         JSON.stringify(result?.unconnectedWrite),
       );
-    }, { settle: 1500 });
+    }, { settle: 1800 });
+
+    let staleSocketId = 1;
+    const staleClosed = [];
+    await run(
+      "a stale open or pump never touches a reconnected socket",
+      `
+import { Socket } from "net";
+
+export default function Command() {
+  const socket = new Socket();
+  const events = [];
+  socket.on("error", (error) => events.push("error:" + error.code));
+  socket.on("close", () => events.push("close"));
+  socket.on("connect", () => events.push("connect:" + socket.remoteAddress));
+  socket.connect(1111, "first.test");
+  socket.destroy();
+  socket.connect(2222, "second.test");
+  setTimeout(() => {
+    socket.destroy();
+    socket.connect(3333, "third.test");
+  }, 60);
+  setTimeout(() => {
+    globalThis.__staleReconnect = {
+      events,
+      destroyed: socket.destroyed,
+      remote: socket.remoteAddress,
+    };
+  }, 160);
+}
+`,
+      "no-view",
+      async (harness) => {
+        const result = harness.call("globalThis.__staleReconnect");
+        check("a destroyed first open is ignored and closed", staleClosed.includes(1), JSON.stringify(staleClosed));
+        check(
+          "only the live connection emits connect",
+          JSON.stringify(result?.events)
+            === JSON.stringify(["close", "connect:10.0.0.2", "close", "connect:10.0.0.3"]),
+          JSON.stringify(result?.events),
+        );
+        check(
+          "a stale pump close does not destroy the live socket",
+          result?.destroyed === false && result?.remote === "10.0.0.3",
+          JSON.stringify(result),
+        );
+      },
+      {
+        settle: 260,
+        stubs: {
+          "socket.open": (args) => new Promise((resolve) => {
+            const spec = args[0];
+            const id = staleSocketId++;
+            const delay = spec.host === "first.test" ? 110 : spec.host === "second.test" ? 10 : 20;
+            const address = spec.host === "first.test"
+              ? "10.0.0.1"
+              : spec.host === "second.test" ? "10.0.0.2" : "10.0.0.3";
+            setTimeout(() => resolve({ id, address, family: "IPv4", port: spec.port }), delay);
+          }),
+          "socket.receive": (args) => new Promise((resolve) => {
+            if (args[0] === 2) setTimeout(() => resolve({ type: "close" }), 130);
+          }),
+          "socket.send": () => null,
+          "socket.close": (args) => {
+            staleClosed.push(args[0].id);
+            return null;
+          },
+        },
+      },
+    );
   } finally {
-    await new Promise((resolve) => server.close(resolve));
+    await Promise.all([
+      new Promise((resolve) => server.close(resolve)),
+      new Promise((resolve) => finServer.close(resolve)),
+    ]);
   }
 }
 
@@ -1681,11 +1872,14 @@ export async function runFixtures() {
     check("isIPv6 takes compressed groups and zones", JSON.stringify(result?.v6) === JSON.stringify([true, false, true, false]), JSON.stringify(result?.v6));
     check("isIP reports the family", JSON.stringify(result?.ip) === JSON.stringify([4, 6, 0]), JSON.stringify(result?.ip));
     check(
-      "SocketAddress validates like Node",
+      "SocketAddress validates and defaults like Node",
       result?.addr === "127.0.0.1/ipv4/80"
         && result?.v6addr === "::1/ipv6/80"
+        && result?.defaultAddr === "127.0.0.1/ipv4"
+        && result?.v6Default === "::/ipv6"
         && result?.invalidAddrError === "ERR_INVALID_ADDRESS"
         && result?.familyError === "ERR_INVALID_ADDRESS"
+        && result?.invalidFamily === "ERR_INVALID_ARG_VALUE"
         && result?.prefixError === "ERR_OUT_OF_RANGE",
       JSON.stringify(result),
     );

@@ -95,14 +95,21 @@ export class SocketAddress {
         { code: "ERR_SOCKET_BAD_PORT" },
       );
     }
-    const detected = familyOf(address)?.toLowerCase();
-    const explicit = options?.family !== undefined ? String(options.family).toLowerCase() : undefined;
+    const explicit = options?.family === undefined ? undefined : String(options.family).toLowerCase();
+    if (explicit !== undefined && explicit !== "ipv4" && explicit !== "ipv6") {
+      throw Object.assign(
+        new Error(`The property 'options.family' is invalid. Received '${options.family}'`),
+        { code: "ERR_INVALID_ARG_VALUE" },
+      );
+    }
+    const value = address ?? (explicit === "ipv6" ? "::" : "127.0.0.1");
+    const detected = familyOf(value)?.toLowerCase();
     // Node only auto-detects IPv4; an IPv6 literal needs an explicit family.
-    const family = explicit ?? (detected === "ipv4" ? detected : undefined);
-    if ((family !== "ipv4" && family !== "ipv6") || detected !== family) {
+    const family = explicit ?? (detected === "ipv4" ? "ipv4" : undefined);
+    if (family === undefined || detected !== family) {
       throw Object.assign(new Error("Invalid socket address"), { code: "ERR_INVALID_ADDRESS" });
     }
-    this.address = address;
+    this.address = value;
     this.family = family;
     this.port = port;
     this.flowlabel = family === "ipv6" ? options?.flowlabel ?? 0 : 0;
@@ -250,11 +257,13 @@ export class Socket extends Duplex {
     this.localPort = undefined;
     this.timeoutMs = 0;
     this._nativeId = 0;
+    this._attempt = 0;
     this._writeEnded = false;
+    this._finalSent = false;
     this._readEnded = false;
     this._closeEmitted = false;
     this._sendTail = Promise.resolve();
-    this.once("close", () => {
+    this.on("close", () => {
       this._closeEmitted = true;
     });
   }
@@ -284,13 +293,20 @@ export class Socket extends Duplex {
     if (this._usedBefore) this._resetForReconnect();
     this._usedBefore = true;
     this._connectCalled = true;
+    this._attempt += 1;
+    const attempt = this._attempt;
     this._openGate = null;
     this._sendTail = Promise.resolve();
+    this._finalSent = false;
     this.connecting = true;
     this.pending = true;
     this.readyState = "opening";
     if (options?.timeout !== undefined) this.setTimeout(options.timeout);
-    this._open(host, port, options?.family).catch(() => {});
+    this._open(host, port, options?.family, attempt).catch((error) => {
+      setTimeout(() => {
+        throw error;
+      }, 0);
+    });
     return this;
   }
 
@@ -314,10 +330,11 @@ export class Socket extends Duplex {
     writable.needDrain = false;
     this._closeEmitted = false;
     this._writeEnded = false;
+    this._finalSent = false;
     this._readEnded = false;
   }
 
-  async _open(host, port, family) {
+  async _open(host, port, family, attempt) {
     // The async seam drops error codes, so refused connections arrive as values, not throws.
     let opened;
     try {
@@ -325,21 +342,23 @@ export class Socket extends Duplex {
         { host: String(host), port, family: family ?? 0 },
       ]);
     } catch (error) {
-      this._gate().reject(error);
-      return void this._fail(error);
+      if (attempt !== this._attempt || this.destroyed) return;
+      this._fail(error);
+      return;
+    }
+    if (attempt !== this._attempt || this.destroyed) {
+      if (opened?.id !== undefined && !opened?.error) {
+        hostCall("socket", "close", [{ id: opened.id }]).catch(() => {});
+      }
+      return;
     }
     if (opened?.error) {
       const coded = socketError(opened.code ?? "ECONNREFUSED", opened.syscall ?? "connect", String(host), port, opened.error);
-      this._gate().reject(coded);
-      return void this._fail(coded);
-    }
-    this._gate().resolve();
-    // A `destroy()` while connecting wins over the connection that lands after it.
-    if (this.destroyed) {
-      hostCall("socket", "close", [{ id: opened.id }]).catch(() => {});
+      this._fail(coded);
       return;
     }
     this._nativeId = opened.id;
+    this._gate().resolve();
     this.connecting = false;
     this.pending = false;
     this.readyState = "open";
@@ -349,7 +368,7 @@ export class Socket extends Duplex {
     this.emit("lookup", null, opened.address, opened.family === "IPv6" ? 6 : 4, String(host));
     this._noteActivity();
     this.emit("connect");
-    this._pumpReads();
+    this._pumpReads(attempt);
   }
 
   _fail(error) {
@@ -370,12 +389,18 @@ export class Socket extends Duplex {
 
   _write(chunk, encoding, callback) {
     if (this.destroyed || this._writeEnded) {
-      callback(socketError("ERR_STREAM_DESTROYED", "write", undefined, undefined, "Cannot call write after a stream was destroyed"));
+      const code = this.destroyed ? "ERR_STREAM_DESTROYED" : "ERR_STREAM_WRITE_AFTER_END";
+      const message = this.destroyed
+        ? "Cannot call write after a stream was destroyed"
+        : "write after end";
+      callback(socketError(code, "write", undefined, undefined, message));
       return;
     }
     const data = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, encoding);
-    this._sendTail = this._sendTail.then(() => this._transmit(data, false));
-    this._sendTail.then(
+    const attempt = this._attempt;
+    const send = this._sendTail.then(() => this._transmit(data, false, attempt));
+    this._sendTail = send;
+    send.then(
       () => {
         this.bytesWritten += data.length;
         this._noteActivity();
@@ -385,15 +410,51 @@ export class Socket extends Duplex {
     );
   }
 
+  write(chunk, encoding, callback) {
+    if (typeof encoding === "function") {
+      callback = encoding;
+      encoding = null;
+    }
+    if (this.destroyed) {
+      const error = socketError(
+        "ERR_STREAM_DESTROYED", "write", undefined, undefined,
+        "Cannot call write after a stream was destroyed",
+      );
+      if (callback) queueMicrotask(() => callback(error));
+      return false;
+    }
+    if (this._writableState.ending) {
+      const error = socketError("ERR_STREAM_WRITE_AFTER_END", "write", undefined, undefined, "write after end");
+      queueMicrotask(() => {
+        callback?.(error);
+        this.emit("error", error);
+      });
+      return false;
+    }
+    return super.write(chunk, encoding, callback);
+  }
+
   _final(callback) {
     this._writeEnded = true;
     if (this.readyState === "open") this.readyState = "readOnly";
-    if (this._nativeId === 0) return void callback(null);
-    this._sendTail = this._sendTail.then(() => this._transmit(Buffer.alloc(0), true));
-    this._sendTail.then(
-      () => callback(null),
+    if (!this._connectCalled) return void callback(null);
+    const attempt = this._attempt;
+    const send = this._sendTail.then(() => this._transmit(Buffer.alloc(0), true, attempt));
+    this._sendTail = send;
+    send.then(
+      () => {
+        if (attempt === this._attempt) {
+          this._finalSent = true;
+          this._closeIfBothEnded();
+        }
+        callback(null);
+      },
       (error) => callback(error),
     );
+  }
+
+  _closeIfBothEnded() {
+    if (this._readEnded && this._finalSent) this._closeNative();
   }
 
   _destroy(error, callback) {
@@ -402,12 +463,27 @@ export class Socket extends Duplex {
   }
 
   /// `destroy()` after the readable side already ended must still release the native
-  /// connection, without emitting a second `close` on top of the one `push(null)` sent.
+  /// connection and mark the stream destroyed, without emitting a second `close`.
   destroy(error) {
     this._closeNative();
     this.pending = false;
-    if (this._closeEmitted) return this;
-    super.destroy(error);
+    if (!this._closeEmitted) {
+      super.destroy(error);
+      return this;
+    }
+    const readable = this._readableState;
+    if (!readable.destroyed) {
+      readable.destroyed = true;
+      readable.readable = false;
+      readable.buffer.length = 0;
+      readable.length = 0;
+      this._wake();
+    }
+    const writable = this._writableState;
+    writable.destroyed = true;
+    writable.writable = false;
+    writable.buffer.length = 0;
+    writable.length = 0;
     return this;
   }
 
@@ -467,30 +543,40 @@ export class Socket extends Duplex {
     return this._openGate;
   }
 
-  async _transmit(data, end) {
+  async _transmit(data, end, attempt) {
     if (!this._connectCalled) throw socketError("ERR_SOCKET_CLOSED", "send", undefined, undefined, "Socket is closed");
-    await this._gate().promise;
-    if (this._nativeId === 0 || this.destroyed) {
+    if (attempt !== this._attempt) throw socketError("ERR_SOCKET_CLOSED", "send", undefined, undefined, "Socket is closed");
+    const gate = this._gate();
+    await gate.promise;
+    if (attempt !== this._attempt || this._nativeId === 0 || this.destroyed) {
       throw socketError("ERR_SOCKET_CLOSED", "send", undefined, undefined, "Socket is closed");
     }
+    const id = this._nativeId;
     const failed = await hostCall("socket", "send", [
-      { id: this._nativeId, base64: data.toString("base64"), end },
+      { id, base64: data.toString("base64"), end },
     ]);
+    if (attempt !== this._attempt || this.destroyed) {
+      throw socketError("ERR_SOCKET_CLOSED", "send", undefined, undefined, "Socket is closed");
+    }
     if (failed?.error) {
       throw socketError(failed.code ?? "EIO", failed.syscall ?? "write", this.remoteAddress, this.remotePort, failed.error);
     }
   }
 
-  async _pumpReads() {
+  async _pumpReads(attempt) {
     for (;;) {
+      if (attempt !== this._attempt || this.destroyed) return;
+      const id = this._nativeId;
+      if (id === 0) return;
       let event;
       try {
-        event = await hostCall("socket", "receive", [this._nativeId]);
+        event = await hostCall("socket", "receive", [id]);
       } catch (error) {
+        if (attempt !== this._attempt || id !== this._nativeId || this.destroyed) return;
         this._remoteClosed(socketError("ECONNRESET", "read", this.remoteAddress, this.remotePort));
         return;
       }
-      if (this.destroyed) return;
+      if (attempt !== this._attempt || id !== this._nativeId || this.destroyed) return;
       if (event.type === "close") {
         const failure = event.error
           ? socketError(event.code ?? "ECONNRESET", event.syscall ?? "read", this.remoteAddress, this.remotePort, String(event.error))
@@ -508,7 +594,7 @@ export class Socket extends Duplex {
         this.push(null);
         // With no half-open, the readable end closing finishes the connection.
         if (!this.allowHalfOpen && !this._writeEnded) this.end();
-        else if (this._writeEnded) this._closeNative();
+        else this._closeIfBothEnded();
         return;
       }
     }
@@ -525,6 +611,7 @@ export class Socket extends Duplex {
   }
 
   _closeNative() {
+    this._attempt += 1;
     this.connecting = false;
     if (this._timeout) {
       clearTimeout(this._timeout);
