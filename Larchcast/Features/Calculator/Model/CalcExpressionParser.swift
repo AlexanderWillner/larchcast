@@ -720,7 +720,7 @@ struct CalcExpressionParser {
         recordCurrency(to.code)
         if from.code == to.code { return amount }
         guard let rates else {
-            issue = String(localized: "Exchange rates unavailable — check your connection.")
+            issue = String(localized: "Currency conversion is disabled.")
             return nil
         }
         guard rates.rate(for: from.code) != nil else {

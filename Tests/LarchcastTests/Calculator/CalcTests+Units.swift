@@ -289,7 +289,7 @@ extension CalcTests {
     @Test(
         arguments: [
             .display("25 USD/hr / 23 EUR/hr", "1"),
-            .error("25 USD/hr to EUR/hr", "Exchange rates unavailable — check your connection.").offline,
+            .error("25 USD/hr to EUR/hr", "Currency conversion is disabled.").offline,
             .error("2 celsius * 3m", "Multiplication of these unit values is not supported."),
             .display("1 / 1kg", "1 kg^-1"),
             .display("(2m)^2", "4 m²"),

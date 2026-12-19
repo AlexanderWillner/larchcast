@@ -17,8 +17,9 @@ The complete path list relative to `v0.22.0` is at the end of this file.
   asset directory and config from Tinycast to Larchcast:
   `Larchcast/`, `LarchcastApp.swift`, `Larchcast/Larchcast.entitlements`,
   `Larchcast/larchcast.icon`, `Config/Larchcast.xcconfig`, `Tests/LarchcastTests/` and the
-  `Larchcast` scheme. The icon artwork itself stays upstream until the separate brand part replaces
-  it.
+  `Larchcast` scheme. Deferral: the app icon, menu-bar mark and onboarding/Support brand mark keep
+  the upstream thunder artwork until the separate brand task creates original artwork; this part
+  does not claim the artwork is isolated.
 - Replaced bundle IDs with `de.netcee.larchcast.app` (stable), `de.netcee.larchcast.app.beta`
   (beta), `de.netcee.larchcast.app.dev` (Debug/Dev) and the `.dictation` helper suffix. Replaced URL
   schemes with `larchcast` and `larchcast-dev`; the Raycast URL schemes (`raycast`, `com.raycast`)
@@ -47,8 +48,9 @@ The complete path list relative to `v0.22.0` is at the end of this file.
   dormant CloudSync source and `Config/CloudKit/schema.ckdb` remain for a future own container.
 - **Currency conversion and crypto rates:** `ForkFeatures.currencyConversionEnabled` is `false`.
   `CurrencyRateStore` never calls the upstream currency feed or refreshes; it only loads a cached
-  snapshot when conversion is enabled. The calculator's conversion engine is unchanged for a later
-  own rate service.
+  snapshot when conversion is enabled. Currency queries report "Currency conversion is disabled."
+  instead of blaming the network. The calculator's conversion engine is unchanged for a later own
+  rate service.
 - **Flight tracker:** `ForkFeatures.flightTrackerEnabled` is `false`. `FlightService.url(for:)`
   builds no request, `FlightService.lookup` returns `.unavailable`, the flight widget is left out of
   the gallery and its settings section and active flight lookup are gated.
@@ -365,8 +367,8 @@ R100	Tinycast/Features/Calculator/Model/CalcDateFacts.swift	Larchcast/Features/C
 R100	Tinycast/Features/Calculator/Model/CalcDateFormatters.swift	Larchcast/Features/Calculator/Model/CalcDateFormatters.swift
 R100	Tinycast/Features/Calculator/Model/CalcDateTime.swift	Larchcast/Features/Calculator/Model/CalcDateTime.swift
 R100	Tinycast/Features/Calculator/Model/CalcDimension.swift	Larchcast/Features/Calculator/Model/CalcDimension.swift
-R100	Tinycast/Features/Calculator/Model/CalcEngine.swift	Larchcast/Features/Calculator/Model/CalcEngine.swift
-R100	Tinycast/Features/Calculator/Model/CalcExpressionParser.swift	Larchcast/Features/Calculator/Model/CalcExpressionParser.swift
+R099	Tinycast/Features/Calculator/Model/CalcEngine.swift	Larchcast/Features/Calculator/Model/CalcEngine.swift
+R099	Tinycast/Features/Calculator/Model/CalcExpressionParser.swift	Larchcast/Features/Calculator/Model/CalcExpressionParser.swift
 R100	Tinycast/Features/Calculator/Model/CalcFinance.swift	Larchcast/Features/Calculator/Model/CalcFinance.swift
 R100	Tinycast/Features/Calculator/Model/CalcFormatter.swift	Larchcast/Features/Calculator/Model/CalcFormatter.swift
 R100	Tinycast/Features/Calculator/Model/CalcGrowth.swift	Larchcast/Features/Calculator/Model/CalcGrowth.swift
@@ -380,7 +382,7 @@ R100	Tinycast/Features/Calculator/Model/CalcOperator.swift	Larchcast/Features/Ca
 R100	Tinycast/Features/Calculator/Model/CalcPercent.swift	Larchcast/Features/Calculator/Model/CalcPercent.swift
 R100	Tinycast/Features/Calculator/Model/CalcPitch.swift	Larchcast/Features/Calculator/Model/CalcPitch.swift
 R100	Tinycast/Features/Calculator/Model/CalcPixelDensity.swift	Larchcast/Features/Calculator/Model/CalcPixelDensity.swift
-R100	Tinycast/Features/Calculator/Model/CalcQuantity.swift	Larchcast/Features/Calculator/Model/CalcQuantity.swift
+R099	Tinycast/Features/Calculator/Model/CalcQuantity.swift	Larchcast/Features/Calculator/Model/CalcQuantity.swift
 R100	Tinycast/Features/Calculator/Model/CalcQuestion.swift	Larchcast/Features/Calculator/Model/CalcQuestion.swift
 R100	Tinycast/Features/Calculator/Model/CalcRatePhrases.swift	Larchcast/Features/Calculator/Model/CalcRatePhrases.swift
 R100	Tinycast/Features/Calculator/Model/CalcRounding.swift	Larchcast/Features/Calculator/Model/CalcRounding.swift
@@ -1239,7 +1241,7 @@ R097	Tests/TinycastTests/Backup/BackupArchiveTests.swift	Tests/LarchcastTests/Ba
 R099	Tests/TinycastTests/Backup/RaycastTests+Clipboard.swift	Tests/LarchcastTests/Backup/RaycastTests+Clipboard.swift
 R099	Tests/TinycastTests/Backup/RaycastTests.swift	Tests/LarchcastTests/Backup/RaycastTests.swift
 R099	Tests/TinycastTests/Backup/SettingsBackupTests.swift	Tests/LarchcastTests/Backup/SettingsBackupTests.swift
-R099	Tests/TinycastTests/Calculator/CalcTests+Currency.swift	Tests/LarchcastTests/Calculator/CalcTests+Currency.swift
+R096	Tests/TinycastTests/Calculator/CalcTests+Currency.swift	Tests/LarchcastTests/Calculator/CalcTests+Currency.swift
 R099	Tests/TinycastTests/Calculator/CalcTests+Dates.swift	Tests/LarchcastTests/Calculator/CalcTests+Dates.swift
 R099	Tests/TinycastTests/Calculator/CalcTests+NumberFormat.swift	Tests/LarchcastTests/Calculator/CalcTests+NumberFormat.swift
 R099	Tests/TinycastTests/Calculator/CalcTests+Phrases.swift	Tests/LarchcastTests/Calculator/CalcTests+Phrases.swift

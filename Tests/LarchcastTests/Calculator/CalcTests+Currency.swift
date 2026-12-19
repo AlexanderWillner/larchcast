@@ -44,7 +44,7 @@ extension CalcTests {
             .display("2*50 pounds to euros", "116.46 EUR"),
             .display("-5 pounds to kg", "-2.26796185 kg"),
             .error("100/4 usd to npr", "No exchange rate for NPR."),
-            .error("100/4 usd to eur", "Exchange rates unavailable — check your connection.").offline,
+            .error("100/4 usd to eur", "Currency conversion is disabled.").offline,
             .error("10 kg + 5 usd to eur", "Cannot add Weight and Currency."),
             .display("€20 to GBP", "17.17 GBP"),
             .display("20€ to GBP", "17.17 GBP"),
@@ -64,7 +64,7 @@ extension CalcTests {
             .display("100XRP to usd", "50.00 USD"),
             .display("2 x 100xrp to usd", "100.00 USD"),
             .display("-100 xrp to usd", "-50.00 USD"),
-            .error("400K xof in €", "Exchange rates unavailable — check your connection.").offline,
+            .error("400K xof in €", "Currency conversion is disabled.").offline,
             .noResult("100 xofx to eur")
         ] as [Case])
     func currencyConvertsAgainstTheSnapshot(_ row: Case) throws {
@@ -90,7 +90,7 @@ extension CalcTests {
             .error("10 usd to kg", "Cannot convert Currency to Weight."),
             .error("10 kg to usd", "Cannot convert Weight to Currency."),
             .error("5 usd to npr", "No exchange rate for NPR."),
-            .error("1 eur to usd", "Exchange rates unavailable — check your connection.").offline,
+            .error("1 eur to usd", "Currency conversion is disabled.").offline,
             .noResult("10 usd to nonsense"),
             .noResult("usd"),
             .noResult("btc"),
@@ -256,7 +256,7 @@ extension CalcTests {
             .noResult("100km/h in m/s nonsense / 2"),
             .noResult("100km/h in m/s / (2 +)"),
             .error("1000 usd in npr / 12", "No exchange rate for NPR."),
-            .error("1000 usd in eur / 12", "Exchange rates unavailable — check your connection.").offline,
+            .error("1000 usd in eur / 12", "Currency conversion is disabled.").offline,
             .error("10kg in usd / 2", "Cannot convert Weight to Currency."),
             .error("100km/h in kg/s / 2", "Cannot convert Speed to Compound Units."),
             .display("$10 +", "10.00 USD"),
@@ -265,9 +265,9 @@ extension CalcTests {
             .display("5(2)$", "10.00 USD"),
             .display("$5(2) to eur", "9.20 EUR"),
             .error("$10 + 5kg", "Cannot add Currency and Weight."),
-            .error("$10 + $5", "Exchange rates unavailable — check your connection.").offline,
-            .error("$100 * 3%", "Exchange rates unavailable — check your connection.").offline,
-            .error("10$", "Exchange rates unavailable — check your connection.").offline
+            .error("$10 + $5", "Currency conversion is disabled.").offline,
+            .error("$100 * 3%", "Currency conversion is disabled.").offline,
+            .error("10$", "Currency conversion is disabled.").offline
         ] as [Case])
     func aMidExpressionConversionTakesTheWholeTermBeforeIt(_ row: Case) throws {
         #expect(try row.actual() == row.expected)

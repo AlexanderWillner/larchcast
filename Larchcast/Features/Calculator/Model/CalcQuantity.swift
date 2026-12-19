@@ -42,7 +42,7 @@ enum CalcQuantity {
                 return CalcResult(
                     expression: query,
                     payload: .error(
-                        message: String(localized: "Exchange rates unavailable — check your connection.")))
+                        message: String(localized: "Currency conversion is disabled.")))
             }
             if let code = parser.currencyCodes.first(where: { rates.rate(for: $0) == nil }) {
                 return CalcResult(

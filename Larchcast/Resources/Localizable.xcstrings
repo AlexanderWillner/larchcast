@@ -59587,54 +59587,54 @@
         }
       }
     },
-    "Exchange rates unavailable — check your connection." : {
+    "Currency conversion is disabled." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wechselkurse nicht verfügbar – prüfe deine Verbindung."
+            "value" : "Die Währungsumrechnung ist deaktiviert."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tipos de cambio no disponibles; revisa tu conexión."
+            "value" : "La conversión de divisas está desactivada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taux de change indisponibles ; vérifiez votre connexion."
+            "value" : "La conversion de devises est désactivée."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "為替レートを利用できません。接続を確認してください。"
+            "value" : "通貨換算は無効になっています。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "환율을 사용할 수 없습니다. 연결 상태를 확인하십시오."
+            "value" : "통화 변환이 비활성화되어 있습니다."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taxas de câmbio indisponíveis — verifique sua conexão."
+            "value" : "A conversão de moedas está desativada."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Курсы валют недоступны — проверьте подключение."
+            "value" : "Конвертация валют отключена."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "汇率不可用，请检查你的网络连接。"
+            "value" : "货币转换已禁用。"
           }
         }
       }

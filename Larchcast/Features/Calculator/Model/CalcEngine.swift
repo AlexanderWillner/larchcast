@@ -230,7 +230,7 @@ enum CalcEngine {
                 return CalcResult(
                     expression: query,
                     payload: .error(
-                        message: String(localized: "Exchange rates unavailable — check your connection.")))
+                        message: String(localized: "Currency conversion is disabled.")))
             }
         }
 
