@@ -982,7 +982,7 @@ R094	Tinycast/Features/Widgets/Service/WeatherService.swift	Larchcast/Features/W
 R100	Tinycast/Features/Widgets/Settings/ClockSettings.swift	Larchcast/Features/Widgets/Settings/ClockSettings.swift
 R095	Tinycast/Features/Widgets/Settings/FlightSettings.swift	Larchcast/Features/Widgets/Settings/FlightSettings.swift
 R100	Tinycast/Features/Widgets/Settings/WeatherCitySearch.swift	Larchcast/Features/Widgets/Settings/WeatherCitySearch.swift
-R096	Tinycast/Features/Widgets/Settings/WeatherSettings.swift	Larchcast/Features/Widgets/Settings/WeatherSettings.swift
+R095	Tinycast/Features/Widgets/Settings/WeatherSettings.swift	Larchcast/Features/Widgets/Settings/WeatherSettings.swift
 R100	Tinycast/Features/Widgets/Settings/WidgetSample.swift	Larchcast/Features/Widgets/Settings/WidgetSample.swift
 R092	Tinycast/Features/Widgets/Settings/WidgetsSettingsView.swift	Larchcast/Features/Widgets/Settings/WidgetsSettingsView.swift
 R100	Tinycast/Features/Widgets/UI/FlightCard.swift	Larchcast/Features/Widgets/UI/FlightCard.swift
