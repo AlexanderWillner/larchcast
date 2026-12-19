@@ -1,5 +1,8 @@
-Tinycast
-Copyright (C) 2026 Abue Ammar
+Larchcast
+Copyright (C) 2026 Alexander Willner
+Based on Tinycast, Copyright (C) 2026 Abue Ammar
+
+This is a modified version of Tinycast. See NOTICE.md and MODIFICATIONS.md for attribution and changes.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as published by

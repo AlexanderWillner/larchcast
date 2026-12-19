@@ -29,8 +29,8 @@ trap 'rm -f "$ENTITLEMENTS"' EXIT
 codesign -d --entitlements - --xml "$APP" > "$ENTITLEMENTS" 2>/dev/null
 
 # The helper is signed by its own embed phase, which is where the runtime flag goes missing.
-HELPER="$APP/Contents/Helpers/Tinycast Dictation.app"
-for BIN in "$APP/Contents/MacOS/$NAME" "$APP/Contents/Helpers/ClipboardTextHelper" "$APP/Contents/Helpers/FileIndexHelper" "$HELPER/Contents/MacOS/Tinycast Dictation"; do
+HELPER="$APP/Contents/Helpers/Larchcast Dictation.app"
+for BIN in "$APP/Contents/MacOS/$NAME" "$APP/Contents/Helpers/ClipboardTextHelper" "$APP/Contents/Helpers/FileIndexHelper" "$HELPER/Contents/MacOS/Larchcast Dictation"; do
     INFO="$(codesign -dv --verbose=2 "$BIN" 2>&1)"
     [[ "$INFO" =~ flags=0x[0-9a-f]+\([^\)]*runtime ]] ||
         fail "${BIN##*/}: hardened runtime not enabled"
@@ -59,17 +59,15 @@ for PAIR in "${RESOURCE_ENTITLEMENTS[@]}"; do
         fail "$NAME.app: $USAGE is declared but $ENTITLEMENT is not"
 done
 
-# iCloud Sync: AMFI refuses these entitlements without the profile, and a wrong one syncs nowhere.
-[ -f "$APP/Contents/embedded.provisionprofile" ] || fail "$NAME.app: no embedded provisioning profile"
+# CloudSync is disabled in this fork: a release carries no profile or iCloud/push entitlements.
+[ ! -f "$APP/Contents/embedded.provisionprofile" ] || fail "$NAME.app: unexpected provisioning profile"
 entitlement() { /usr/libexec/PlistBuddy -c "Print :$1" "$ENTITLEMENTS" 2>/dev/null; }
-[ "$(entitlement com.apple.developer.icloud-container-identifiers:0)" = "iCloud.$APP_ID" ] ||
-    fail "$NAME.app: its iCloud container is not iCloud.$APP_ID"
-[ "$(entitlement com.apple.developer.icloud-container-environment)" = Production ] ||
-    fail "$NAME.app: iCloud is not set to Production"
-[ "$(entitlement com.apple.developer.aps-environment)" = production ] ||
-    fail "$NAME.app: push is not set to production"
+[ -z "$(entitlement com.apple.developer.icloud-container-identifiers)" ] ||
+    fail "$NAME.app: iCloud entitlement present while CloudSync is disabled"
+[ -z "$(entitlement com.apple.developer.aps-environment)" ] ||
+    fail "$NAME.app: push entitlement present while CloudSync is disabled"
 
 if [ "$STATUS" -eq 0 ]; then
-    echo "✓ $NAME.app is notarizable, its prompts are entitled and it can reach iCloud"
+    echo "✓ $NAME.app is notarizable and its prompts are entitled"
 fi
 exit "$STATUS"

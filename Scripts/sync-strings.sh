@@ -16,13 +16,13 @@ else
     exit 2
 fi
 
-xcodebuild build -project Tinycast.xcodeproj -scheme Tinycast -configuration Debug \
+xcodebuild build -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
     "${settings[@]}" -derivedDataPath "$DERIVED" -quiet
 
 # A read loop rather than `mapfile`, which is bash 4 — macOS ships bash 3.2.
 args=()
 while IFS= read -r f; do args+=(--stringsdata "$f"); done < <(
-    find "$DERIVED/Build/Intermediates.noindex/Tinycast.build/Debug/Tinycast.build" \
+    find "$DERIVED/Build/Intermediates.noindex/Larchcast.build/Debug/Larchcast.build" \
         -name '*.stringsdata'
 )
 if [[ ${#args[@]} -eq 0 ]]; then
@@ -31,6 +31,6 @@ if [[ ${#args[@]} -eq 0 ]]; then
 fi
 
 # The catalog's file name is its table, so only `Localizable` strings land in it.
-xcrun xcstringstool sync Tinycast/Resources/Localizable.xcstrings "${args[@]}"
+xcrun xcstringstool sync Larchcast/Resources/Localizable.xcstrings "${args[@]}"
 
 node Scripts/check-localizations.js

@@ -1,9 +1,9 @@
 # Support
 
-One window, one checkout link, and a checkbox deciding whether it may ever reopen itself. Every other
-surface (the website's hero and footer, the docs sidebar, the README badge) links to the same URL,
-so `SupportCoordinator.checkout` is the only place the app's destination is written down. The website
-hero shares the checkout page's brief offer copy from `website/src/data/support.ts`.
+One window, one support link, and a checkbox deciding whether it may ever reopen itself. The app's
+destination is written down once in `SupportCoordinator.supportPage`
+(`https://larchcast.netcee.de/support`) and every surface opens that URL. The fork has no checkout or
+payment code; the support page is the fork's own website work.
 
 ## Invariants
 
@@ -26,8 +26,7 @@ hero shares the checkout page's brief offer copy from `website/src/data/support.
 - **The first ask lands one interval after first run, not after launch.** With no `lastAskedAt` the
   anchor is `firstSeenAt`, stamped the first time the store finds no file, so a fresh install is
   never asked on day one.
-- **One button, one link.** `SupportCoordinator.checkout` is the only app destination. The checkout
-  page owns the offer and fulfillment details; the website hero reuses its brief product copy.
+- **One button, one link.** `SupportCoordinator.supportPage` is the only app destination.
   Adding a second button means adding a second thing to keep in sync.
 - **The button is the composition, not its footer.** It sits under the pitch, because this window asks
   rather than reports; an actions row pinned to the bottom edge reads as a utility dialog.
@@ -40,7 +39,7 @@ hero shares the checkout page's brief offer copy from `website/src/data/support.
 | ------------------------------------- | ----------------------------------------------------------- |
 | `Model/SupportReminderSchedule.swift` | pure: the wait until the next ask, and each giving week     |
 | `Service/SupportReminderStore.swift`  | the JSON state, and the one `Task` pump that offers the ask |
-| `UI/SupportCoordinator.swift`         | the window's lifecycle, the checkout link, the anchor write |
+| `UI/SupportCoordinator.swift`         | the window's lifecycle, the support link, the anchor write |
 | `UI/SupportWindowView.swift`          | the window: mark, pitch, the button, the reminder checkbox  |
 
 `SupportReminderStore.advance()` is one turn of the pump: it answers how long to sleep, and calls
@@ -59,7 +58,7 @@ brings the Dock icon in and out on its own, and `⌘W` or the close button dismi
 
 The composition is centred: the 64pt `BrandArtwork.Mark`, the ask in `.largeTitle`, the pitch, the
 button, then the reminder checkbox. `BrandArtwork.Atmosphere` runs under the transparent titlebar.
-Nothing carries a keyboard shortcut: ↵ silently opening a payment page is a surprise rather than a
+Nothing carries a keyboard shortcut: ↵ silently opening a support page is a surprise rather than a
 convenience.
 
 ## Where it is reachable from

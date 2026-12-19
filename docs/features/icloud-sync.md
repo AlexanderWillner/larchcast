@@ -1,9 +1,14 @@
 # iCloud Sync
 
-Tinycast syncs selected content, shortcuts and preferences through CloudKit's private database
-and `CKSyncEngine`. Feature switches and permissions stay on each Mac. Sync is off by default.
-Turn it on in **Settings → iCloud Sync**. Each feature owns the source that reads and writes
-its data. `Features/CloudSync/` owns the session.
+**Disabled in the Larchcast fork.** Sync needs an iCloud container and provisioning profile owned by
+the fork, which do not exist yet. The app ships no iCloud or push entitlements, Settings has no
+iCloud Sync pane, and `ForkFeatures.cloudSyncEnabled` keeps the coordinator off. This page records
+the upstream design for when an own container exists.
+
+When re-enabled, Larchcast syncs selected content, shortcuts and preferences through CloudKit's
+private database and `CKSyncEngine`. Feature switches and permissions stay on each Mac. Sync is off
+by default. Each feature owns the source that reads and writes its data. `Features/CloudSync/` owns
+the session.
 
 ## Setup on a new Mac
 
@@ -60,7 +65,7 @@ or a missing folder with known local notes stays unavailable, so it cannot signa
   Every `stateUpdate` is persisted, and the ledger, not the engine, is the record of what still
   has to upload, so a hard failure is re-queued on the next pass.
 - **A newer format pauses sync.** A record with a higher `schemaVersion` stops this Mac with
-  "update Tinycast" and is never rewritten.
+  "update Larchcast" and is never rewritten.
 - **Deletions from another Mac go to the Trash** for notes and snippets.
 - **The clipboard is opt-in, and only what it captured itself travels.** `isOptIn` categories
   start off and live in `iCloudSyncOptedInCategories`. Text is keyed by a hash of its content, so a
@@ -116,7 +121,7 @@ servers.
 
 ## CloudKit
 
-One zone, `Tinycast`, and one record type, `SyncItem`, for everything, so a new kind of data never
+One zone, `Larchcast`, and one record type, `SyncItem`, for everything, so a new kind of data never
 changes `Config/CloudKit/schema.ckdb`. A record's name is its source plus a hash of its key; the key
 and payload are encrypted fields. Each channel has its own container, `iCloud.<bundle id>`, so
 stable, beta and Dev never share data.

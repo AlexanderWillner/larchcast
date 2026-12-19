@@ -13,7 +13,7 @@ fields() {
     sed -n '/RECORD TYPE SyncItem/,/);/p' | awk '$1 !~ /^(RECORD|GRANT|\)|")/ { sub(/,$/, ""); $1 = $1; print }' | sort
 }
 
-LIVE="$(xcrun cktool export-schema ${TOKEN[@]+"${TOKEN[@]}"} --team-id J656U8XZ93 \
+LIVE="$(xcrun cktool export-schema ${TOKEN[@]+"${TOKEN[@]}"} --team-id ${LARCHCAST_TEAM_ID:?set LARCHCAST_TEAM_ID} \
     --container-id "$CONTAINER" --environment "$ENVIRONMENT")"
 MISSING="$(comm -23 <(fields < "$SCHEMA") <(fields <<< "$LIVE"))"
 if [ -n "$MISSING" ]; then

@@ -1,6 +1,6 @@
 # Search Files
 
-Search Files is a palette screen for opening any file or folder on the disk. It searches Tinycast's own
+Search Files is a palette screen for opening any file or folder on the disk. It searches Larchcast's own
 filename index, built by crawling the search scopes and kept current from FSEvents. Spotlight is not
 involved. Turn on File Search in Settings to use the Search Files command or its global shortcut.
 **Include file results in the launcher** adds the top hits to root search. The
@@ -38,8 +38,8 @@ design follows [fsearch](https://github.com/noahdunnagan/fsearch).
   paths. Disabling File Search hides those too.
 - **A superseded query never publishes.** The session runs one search at a time, keeps only the newest
   pending request, and checks its revision before publishing.
-- **Share is the one system popover, and the palette stays up under it.** `AGENTS.md` keeps Tinycast's
-  own dialogs because a question or a report is Tinycast's to word. A share sheet is neither: it is
+- **Share is the one system popover, and the palette stays up under it.** `AGENTS.md` keeps Larchcast's
+  own dialogs because a question or a report is Larchcast's to word. A share sheet is neither: it is
   AirDrop, Mail and Messages, and re-drawing it would mean re-implementing the transports and losing
   whatever the system adds. So this row hands off, and the two rules it does keep are that the palette
   is never hidden and that the row stays visible beside the sheet, which is what anchoring to
@@ -54,7 +54,7 @@ The current implementation checks `Permissions.hasFullDiskAccess()` before index
 open a protected file without prompting. If that check fails, the pane and the palette explain how
 to grant Full Disk Access. On macOS 27.3 and later the button opens Privacy & Security, where the
 user selects Full Disk Access. Older systems open the pane directly. This check cannot tell which
-individual folders Tinycast can read. Choosing an existing scope again retries the build. Returning
+individual folders Larchcast can read. Choosing an existing scope again retries the build. Returning
 to Settings refreshes the main app's access check. Neither action grants access from a saved path.
 
 The helper builds a fresh snapshot from the roots it can list, including empty folders. If no
@@ -116,7 +116,7 @@ empty. A hit is scored on the first term its name holds, with the bonuses above;
 additions takes its folders from its path.
 
 A `/` separates terms as a space does, since no name holds one, and a leading `~/` or a bare `~` is
-dropped, so `tinycast/Tinycast/App` or `~/.claude/skills` matches through folders like the same words
+dropped, so `larchcast/Larchcast/App` or `~/.claude/skills` matches through folders like the same words
 with spaces.
 A query that reads as a local path (`/`, `/…`, `~`, `~/…` or a local `file://` URL) is also checked on disk.
 With Full Disk Access this works during the first crawl or with an empty scope list. When the type filter
@@ -228,7 +228,7 @@ keep the full-path match.
 draws. The list uses the shared Results header, row metrics, edge dissolve, thin scrollbar and scroll
 intent; its header reads **Recent** on the blank screen and **Results** under a query. A row shows
 a fitted native file icon and the full filename: a folder prefixed by its parent's name, dimmed, since
-half the folder hits on a developer machine are some `src` or `Tinycast`. The path itself is the preview's
+half the folder hits on a developer machine are some `src` or `Larchcast`. The path itself is the preview's
 `Where` row rather than a second column the narrow list has no width for. A click selects and a double
 click opens, both through `onRowClick`, which answers on the press: `.onTapGesture(count: 2)` makes the
 single tap wait out the system's double-click interval first, and that wait _is_ the second a click used
@@ -280,7 +280,7 @@ never what the row means.
 | Copy File                   | ⇧⌘C   | the file itself on the pasteboard through `PasteboardFiles.write`, which declares `.fileURL` and the path as `.string`                                                                                                                                                                                                                            |
 | Copy Name                   | ⌥⌘C   | through `Paster`, palette stays open                                                                                                                                                                                                                                                                                                              |
 | Copy Path                   | ⌃⌘C   | the standardized path, palette stays open                                                                                                                                                                                                                                                                                                         |
-| Paste File to …             | ⇧⌘V   | `Paster.pasteFile` into the recorded Tinycast editor or external app                                                                                                                                                                                                                                                                              |
+| Paste File to …             | ⇧⌘V   | `Paster.pasteFile` into the recorded Larchcast editor or external app                                                                                                                                                                                                                                                                              |
 | Add / Remove from Favorites | ⇧⌘F   | saves the file or folder in the launcher’s shared Favorites order                                                                                                                                                                                                                                                                                 |
 | Move to Trash               | ⌃X    | `FileManager.trashItem` off the main actor, then the row leaves the session                                                                                                                                                                                                                                                                       |
 

@@ -1,65 +1,54 @@
-<h1 align="center">
-  <a href="https://tinycast.dev"><img src="docs/images/icon.png" alt="Tinycast app icon" width="128" height="128"></a><br>
-  Tinycast
-</h1>
+# Larchcast
 
-<p align="center">
-  A native macOS launcher built for productivity. Fast, lightweight, and open source.
-</p>
+Larchcast is a free, open-source macOS launcher forked from [Tinycast](https://github.com/abue-ammar/tinycast) v0.22.0. It is a native SwiftUI and AppKit app: fast, lightweight, with no telemetry, and it keeps the Raycast extension runtime working.
 
-<p align="center">
-  <a href="https://tinycast.dev"><strong>Website</strong></a> ·
-  <a href="#install"><strong>Install</strong></a> ·
-  <a href="https://tinycast.dev/docs/"><strong>Docs</strong></a> ·
-  <a href="https://tinycast.dev/support"><strong>Support</strong></a>
-</p>
+**Based on Tinycast by Abue Ammar. Larchcast modifications by Alexander Willner and contributors. Licensed under AGPL-3.0-or-later.**
 
-<p align="center">
-  <a href="https://github.com/abue-ammar/tinycast/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/release/abue-ammar/tinycast.svg?variant=ghost&amp;font=geist-mono&amp;mode=dark&amp;label=RELEASE&amp;logo=lu:Tag&amp;valueColor=60A5FA" /><img alt="Latest release" src="https://shieldcn.dev/github/release/abue-ammar/tinycast.svg?variant=ghost&amp;font=geist-mono&amp;mode=light&amp;label=RELEASE&amp;logo=lu:Tag&amp;valueColor=2563EB" /></picture></a>
-  <a href="https://github.com/abue-ammar/tinycast/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/downloads/abue-ammar/tinycast.svg?variant=ghost&amp;font=geist-mono&amp;mode=dark&amp;label=DOWNLOADS&amp;logo=lu:CloudDownload&amp;valueColor=A78BFA" /><img alt="Total downloads" src="https://shieldcn.dev/github/downloads/abue-ammar/tinycast.svg?variant=ghost&amp;font=geist-mono&amp;mode=light&amp;label=DOWNLOADS&amp;logo=lu:CloudDownload&amp;valueColor=7C3AED" /></picture></a>
-  <a href="https://github.com/abue-ammar/tinycast/actions/workflows/release.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/abue-ammar/tinycast.svg?variant=ghost&amp;font=geist-mono&amp;mode=dark&amp;workflow=release.yml&amp;label=BUILD&amp;logo=lu:Hammer&amp;valueColor=4ADE80" /><img alt="Release build status" src="https://shieldcn.dev/github/ci/abue-ammar/tinycast.svg?variant=ghost&amp;font=geist-mono&amp;mode=light&amp;workflow=release.yml&amp;label=BUILD&amp;logo=lu:Hammer&amp;valueColor=16A34A" /></picture></a>
-  <a href="https://discord.gg/v2Eeb4QQy3"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/DISCORD-JOIN.svg?variant=ghost&amp;font=geist-mono&amp;mode=dark&amp;logo=discord&amp;valueColor=A5B4FC" /><img alt="Join the Tinycast Discord" src="https://shieldcn.dev/badge/DISCORD-JOIN.svg?variant=ghost&amp;font=geist-mono&amp;mode=light&amp;logo=discord&amp;valueColor=5865F2" /></picture></a>
-  <br>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/MACOS-26%2B.svg?variant=ghost&amp;font=geist-mono&amp;mode=dark&amp;logo=apple" /><img alt="macOS 26 or later" src="https://shieldcn.dev/badge/MACOS-26%2B.svg?variant=ghost&amp;font=geist-mono&amp;mode=light&amp;logo=apple" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/SWIFT-6.svg?variant=ghost&amp;font=geist-mono&amp;mode=dark&amp;logo=swift&amp;valueColor=FB923C" /><img alt="Swift 6" src="https://shieldcn.dev/badge/SWIFT-6.svg?variant=ghost&amp;font=geist-mono&amp;mode=light&amp;logo=swift&amp;valueColor=EA580C" /></picture>
-  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/LICENSE-AGPL--3.0.svg?variant=ghost&amp;font=geist-mono&amp;mode=dark&amp;logo=lu:Scale" /><img alt="License: AGPL-3.0" src="https://shieldcn.dev/badge/LICENSE-AGPL--3.0.svg?variant=ghost&amp;font=geist-mono&amp;mode=light&amp;logo=lu:Scale" /></picture></a>
-</p>
+This fork is distributed outside the Mac App Store. There is no Mac App Store target, no StoreKit and no in-app purchase or payment code.
 
-<p align="center">
-  <img src="docs/screenshot.jpg" alt="Tinycast command palette">
-</p>
+- Website and docs: <https://larchcast.netcee.de>
+- Source, issues and discussions: <https://github.com/AlexanderWillner/larchcast>
+- Support: <https://larchcast.netcee.de/support>
+- Email: <info@netcee.de>
 
-Built with SwiftUI and AppKit. No dependencies, no Electron, no telemetry. It runs your Raycast
-extensions, too.
+## What the fork changes
 
-[Explore all features →](https://tinycast.dev/#features)
+- New identity: product name, source tree, module, targets, tests, bundle IDs (`de.netcee.larchcast.app`, `.app.beta`, `.app.dev`), URL schemes (`larchcast`, `larchcast-dev`) and config paths (`~/.config/larchcast`). The Raycast URL schemes and runtime stay.
+- The first launch copies existing Tinycast, Raycast, Alfred and Pipcast settings and built Raycast extensions into Larchcast without changing or deleting the originals. macOS permissions and Keychain items are granted once in Larchcast because they cannot cross bundle IDs.
+- Services that depended on the upstream author's servers are off until the fork owns them: currency conversion and crypto rates, the flight tracker, and iCloud sync/CloudKit. Weather stays on MET Norway with Larchcast's own User-Agent and MET Norway credit (CC BY 4.0).
+- Links and release metadata point to the fork's own `larchcast.netcee.de` site, GitHub repository and release feed. The upstream provisioning profiles and upstream website are not part of this repository.
 
-For anything private, feel free to email [hello@tinycast.dev](mailto:hello@tinycast.dev).
+## Requirements
 
-## Install
+An Apple silicon Mac running macOS 26 or later, and Xcode 27 with [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
-On an Apple silicon Mac with macOS 26 or newer:
+## Build from source
 
 ```sh
-brew install --cask tinycast
-brew install --cask tinycast@beta
+./Scripts/check-branding.sh
+xcodegen generate
+xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
+  -derivedDataPath build/DerivedData build
 ```
 
-Or download the notarized DMG from [Releases](https://github.com/abue-ammar/tinycast/releases)
-and drag `Tinycast.app` to `/Applications`.
+The Debug build produces `Larchcast Dev.app` with bundle ID `de.netcee.larchcast.app.dev`. It is self-signed with `Larchcast Self-Signed` (see [docs/signing.md](docs/signing.md)); official releases, Homebrew casks and notarization are set up by the fork's own release pipeline.
 
-**Intel Mac?** [View release](https://github.com/abue-ammar/tinycast/releases/tag/v0.19.1)
+## Tests and checks
 
-## Support
+```sh
+./Scripts/lint.sh
+xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
+  -derivedDataPath build/DerivedData test
+```
 
-Tinycast is free and stays free. If it earns a place on your Mac, consider supporting its
-development. Thank you!
+## Migration and legacy data
 
-<p align="center">
-  <a href="https://tinycast.dev/support"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/SUPPORT-CARD.svg?variant=outline&amp;size=lg&amp;font=geist-mono&amp;mode=dark&amp;logo=lu:CircleDollarSign&amp;logoColor=A78BFA&amp;valueColor=A78BFA" /><img alt="Support by card payment" src="https://shieldcn.dev/badge/SUPPORT-CARD.svg?variant=outline&amp;size=lg&amp;font=geist-mono&amp;mode=light&amp;logo=lu:CircleDollarSign&amp;logoColor=7C3AED&amp;valueColor=7C3AED" /></picture></a>
-  <a href="https://tinycast.dev/support?method=crypto"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/SUPPORT-CRYPTO.svg?variant=outline&amp;size=lg&amp;font=geist-mono&amp;mode=dark&amp;logo=lu:Bitcoin&amp;logoColor=FBBF24&amp;valueColor=FBBF24" /><img alt="Support with crypto" src="https://shieldcn.dev/badge/SUPPORT-CRYPTO.svg?variant=outline&amp;size=lg&amp;font=geist-mono&amp;mode=light&amp;logo=lu:Bitcoin&amp;logoColor=B45309&amp;valueColor=B45309" /></picture></a>
-</p>
+Larchcast never deletes Tinycast, Raycast, Alfred or Pipcast data. `Larchcast/Platform/LegacyDataLocations.swift` lists the read-only source locations, and the first-launch migration builds on it. The upstream Raycast-extension removal notice was replaced with migration guidance from the fork.
 
-## License
+## Notices and license
 
-Tinycast is licensed under the [AGPL-3.0 license](LICENSE).
+- [LICENSE](LICENSE): GNU Affero General Public License v3.0 or later, with the upstream copyright preserved.
+- [NOTICE.md](NOTICE.md): third-party notices, including MET Norway weather data (CC BY 4.0) and bundled assets.
+- [MODIFICATIONS.md](MODIFICATIONS.md): changes made in this fork, as required by the AGPL.
+
+The AGPL files are bundled with the app and are not removed from source distributions. Contributions are welcome via issues and pull requests; upstream maintainers do not control this fork.

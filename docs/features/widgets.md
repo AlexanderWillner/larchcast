@@ -53,7 +53,7 @@ Remove a widget explicitly in Settings or Actions. Delete chords never remove a 
 | Card | Data and action |
 | --- | --- |
 | Weather | Type a city in Settings and click a suggestion or use ↑, ↓ and Return. Change City keeps the saved location until you choose a replacement. The city’s hourly forecast uses regional temperature units and the city’s clock. Return advances or retries. |
-| Flight Tracker | Enter one flight number. The card follows the nearest flight. Return opens the [flight details](#flight-tracker). |
+| Flight Tracker | Disabled in the fork: the widget is not offered and no lookup runs until Larchcast has its own flight-data service. |
 | Agenda | The existing calendar agenda omits the occurrence already shown by Join Meeting. Open an event directly, or open My Schedule from a wider card. |
 | World Clocks | Configure up to twelve named time zones. Times use the calculator’s clock format. Click a city to copy its time. The footer identifies the city Return copies. |
 | Notes | Open a recent note or Search Notes. The card shows any loaded summaries while it lists Markdown files off the main actor. It refreshes on each appearance and every 30 seconds while visible, without creating a folder or changing the editor. |
@@ -67,7 +67,7 @@ Remove a widget explicitly in Settings or Actions. Delete chords never remove a 
 Now Playing checks the local session about every three seconds while visible. After a command
 it checks again briefly if the player still reports the previous state. The bundled
 `NowPlaying.js` runs with macOS JavaScript for Automation. It reads MediaRemote, a private system
-framework whose availability can change with macOS. Tinycast publishes the track and its small
+framework whose availability can change with macOS. Larchcast publishes the track and its small
 cover together. If the player supplies an artwork identifier before the first cover arrives,
 the card shows the source icon and retries once on the next poll.
 Play and pause reuse the same cover. If the artwork changes on the same recording, its current
@@ -80,7 +80,7 @@ service or a disk cache.
 
 System transport actions use the same media keys as [System Actions](launcher.md#system-actions) after
 checking the player, item, playback state and supported commands again. If the system has no
-readable session, Tinycast checks running Music and Spotify through Apple events. Only **Connect**
+readable session, Larchcast checks running Music and Spotify through Apple events. Only **Connect**
 requests Automation access. With existing app control access, Music’s mini player can also supply
 a Store preview that has no scriptable track. Preview actions target its own controls.
 
@@ -102,10 +102,15 @@ A failed request retries after five minutes or on demand. Readings expire after 
 
 ### Flight Tracker
 
-In **Settings → Widgets**, enter a number such as `BA282`. Spaces and case are normalized on
-save. An invalid edit leaves the saved number intact. Clear the field to stop tracking.
-The widget sends only the configured number to `https://tinycast.dev/api/v1/flights/{designator}`.
-The opt-in settings file includes the number. Backups and iCloud Sync exclude it.
+**Disabled in the Larchcast fork.** `ForkFeatures.flightTrackerEnabled` is `false`: the widget gallery
+omits Flight Tracker, its settings section is hidden, `FlightService.url(for:)` returns `nil`, and
+`FlightService.lookup` returns `.unavailable`. No flight number is sent to the upstream
+service or anywhere else. The model, decode format, map and tests stay in the tree for
+when the fork owns a flight-data service.
+
+The remaining paragraphs describe that dormant upstream design. The widget sends only the configured
+number to `https://larchcast.netcee.de/api/v1/flights/{designator}` once it is enabled. The opt-in
+settings file includes the number. Backups and iCloud Sync exclude it.
 
 Narrow cards prioritize the route and status. At eight tracks or wider, departure and arrival
 sit at opposite ends of the card. Times follow each airport’s clock, with UTC marked when the

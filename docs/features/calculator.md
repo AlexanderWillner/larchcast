@@ -857,49 +857,15 @@ keeps its currency.
 
 ### Exchange rates
 
-The fetch runs on a private **cacheless** `URLSession` (`.ephemeral`, `urlCache = nil`) rather than
-`URLSession.shared`, so `currency-rates.json` stays the only copy on disk. The feed serves the table
-`Cache-Control: public, max-age=…`, so the shared session would keep a second copy in the on-disk
-`URLCache` that deleting the snapshot doesn't touch.
+**Disabled in the Larchcast fork.** `ForkFeatures.currencyConversionEnabled` is `false`, so
+`CurrencyRateStore` opens no network session, `start()` and `refresh()` do nothing, and the upstream
+rate endpoints are never called. Cached snapshots are ignored while the switch is off.
+The calculator still evaluates its built-in fiat and crypto tables and other units, but snapshot-based
+conversion stays unavailable until the fork owns a rate service.
 
-Tinycast fetches fiat rates from `tinycast.dev/api/v1/currencies` and cryptocurrency prices
-from `tinycast.dev/api/v1/currencies/crypto`. The `symbols` query parameter lists the coin codes
-supported by the calculator.
-
-Rates come from `CurrencyRateStore` (`Calculator/Service/`, owned by `AppCore`), which issues two
-requests concurrently: the fiat table, keyed `<base><code>` with the base's own row omitted, and the
-coin table, which quotes the **inverse**: one coin priced in the base. `CurrencyFeed` folds both
-into the single units-per-base map `CurrencyRates` stores, inverting the coins on the way in and
-merging them last so a symbol both feeds quote takes the coin feed's own price. One flat table means
-`convert(_:from:to:)` cross-rates fiat against crypto with no special case anywhere downstream.
-
-The fiat half is required; the coins are best-effort. A run that misses them still answers for the
-session but is **not** written to disk, and retries in **30 minutes** rather than waiting out the day.
-Both halves of that follow from the store scheduling off the newest _whole_ snapshot rather than off
-whatever `rates` currently holds: a partial one answers without resetting the clock, so it can neither
-park the loop for a day nor be reloaded at launch as though it were complete.
-
-The same rule absorbs a cached snapshot written before crypto existed. It still prices fiat, so it is
-served rather than discarded, but it counts as no age at all, so the store re-fetches immediately
-instead of trusting a `fetchedAt` that says the table is hours fresh. `CurrencyFeed.pricesCoins` is
-that test, and it is sound only because a partial snapshot is never persisted.
-
-The table is cached at `~/Library/Caches/<bundle-id>/currency-rates.json` and refreshed every 24h.
-The feed republishes about once a day, so a tighter interval would cost requests without returning
-newer numbers. Age is measured from the persisted `fetchedAt`, not from launch, so relaunching
-Tinycast never re-fetches a snapshot that is still fresh; a cold start with a same-day cache makes
-zero requests. Offline, the last snapshot keeps answering; with no snapshot at all the card says so
-rather than guessing, and a currency the feed doesn't quote reports `No exchange rate for <CODE>.`
-A money answer sets `CalcResult.isCurrency`, so its card shows when the snapshot was fetched and a
-small refresh button. `CurrencyRateStore.refresh()` fetches at once without touching the pump, which
-re-measures age from `completedAt` whenever it wakes.
-The store hands `CalcEngine.evaluate` a finished `CurrencyRates` value; the engine never fetches,
-which is what keeps it Foundation-only and testable. `CalcMemo` keys its memo on the snapshot's
-`fetchedAt` and the region currency, so either changing re-evaluates without diffing every rate.
-
-Money rounds to two decimals (`CalcFormatter.currency`), widening to four significant digits below a
-cent, in _plain_ notation, deliberately not `%g`, so `1 IDR to USD` reads `0.00005539 USD` rather
-than `5.539e-05`.
+The upstream fetch used a private cacheless `URLSession` (`.ephemeral`, `urlCache = nil`) and a 24-hour
+snapshot at `~/Library/Caches/<bundle-id>/currency-rates.json`; the engine (`CalcCurrency`,
+`CalcEngine`, `CalcMemo`) is unchanged and ready for a fork-owned feed.
 
 ## Result and rendering
 

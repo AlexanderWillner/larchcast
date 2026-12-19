@@ -6,11 +6,11 @@ the signing identity itself is in [signing.md](signing.md).
 ## Packaging a DMG locally
 
 ```sh
-./Scripts/build-dmg.sh            # -> build/Tinycast-<version>.dmg (version from project.yml)
-./Scripts/build-dmg.sh 0.5.7      # -> build/Tinycast-0.5.7.dmg
+./Scripts/build-dmg.sh            # -> build/Larchcast-<version>.dmg (version from project.yml)
+./Scripts/build-dmg.sh 0.5.7      # -> build/Larchcast-0.5.7.dmg
 ```
 
-It builds a Release `Tinycast.app` signed with `Tinycast Self-Signed` and packs it with
+It builds a Release `Larchcast.app` signed with `Larchcast Self-Signed` and packs it with
 `Scripts/make-dmg.sh`, which CI uses too. Official per-channel releases are built by CI, below.
 
 The DMG opens as a styled install window: the Applications folder on the left, the app on the right
@@ -25,25 +25,25 @@ on the staging folder.
 
 CI releases are signed with the team's Developer ID, notarized and stapled, so a downloaded DMG
 opens without a Gatekeeper warning. Local builds, `build-dmg.sh` included, keep signing with
-`Tinycast Self-Signed` and are never notarized. Full details in [signing.md](signing.md).
+`Larchcast Self-Signed` and are never notarized. Full details in [signing.md](signing.md).
 
 ## How the in-app updater consumes a release
 
 Both channels publish three assets from one Apple silicon build. People and Homebrew install
-`Tinycast-<version>.dmg`. The updater downloads `Tinycast-<version>.zip` and checks its signature
-in `Tinycast-<version>.zip.sig`. The workflow uses `ditto -c -k --keepParent --sequesterRsrc` to
+`Larchcast-<version>.dmg`. The updater downloads `Larchcast-<version>.zip` and checks its signature
+in `Larchcast-<version>.zip.sig`. The workflow uses `ditto -c -k --keepParent --sequesterRsrc` to
 preserve the app’s code signature.
 
 The updater checks three things before offering a release.
 
-- **The zip name matches the version.** For example, `v0.3.0-beta.2` needs `Tinycast-0.3.0-beta.2.zip`.
+- **The zip name matches the version.** For example, `v0.3.0-beta.2` needs `Larchcast-0.3.0-beta.2.zip`.
 - **The tag parses as `vMAJOR.MINOR.PATCH` or `vMAJOR.MINOR.PATCH-beta.N`,** and agrees with the
   `prerelease` flag. A tag of any other shape is treated as mis-published and skipped.
 - **It is not a draft.**
 
 **Every cask declares `auto_updates true`.** That is Homebrew's flag for an app that manages its own
 version, and it is what keeps `brew update && brew upgrade` from fighting an app that updated itself:
-brew never reports Tinycast outdated, never re-downloads it, and never rolls a self-updated copy back.
+brew never reports Larchcast outdated, never re-downloads it, and never rolls a self-updated copy back.
 Removing that line would reintroduce exactly those three problems. See
 [features/updates.md](features/updates.md).
 
@@ -57,8 +57,8 @@ There is no CI workflow and no automated reviewer, so the whole bar in
 `.github/workflows/release.yml` builds and publishes the release on GitHub Actions.
 Choose **Actions** → **Release** → **Run workflow** and set the channel and version.
 
-- **channel**: `beta` or `stable`. Each builds a distinct app (`Tinycast Beta.app` / `Tinycast.app`)
-  with its own bundle id, alongside the local `Tinycast Dev.app`. A new beta dispatch adds
+- **channel**: `beta` or `stable`. Each builds a distinct app (`Larchcast Beta.app` / `Larchcast.app`)
+  with its own bundle id, alongside the local `Larchcast Dev.app`. A new beta dispatch adds
   `-beta.N` using the Actions run number. A retry keeps that number. Stable ships the version as-is.
 - **version**: base semver, e.g. `0.2.0`.
 
@@ -68,12 +68,10 @@ so the checkout fetches every commit without blobs.
 
 It requests GitHub's `xcode-27` runner first and selects a released Xcode 27. The workflow checks
 for an existing tag or release before signing. It publishes the DMG, zip and signature under
-`v<full-version>` at the original commit. Beta is marked as a prerelease. On success
-it also announces the release on Discord. A stable run also dispatches the Website workflow, because
-the site reads the latest version and the [changelog](https://tinycast.dev/changelog/) from GitHub at
-build time.
+`v<full-version>` at the original commit. Beta is marked as a prerelease. The fork does not announce
+releases on upstream channels or dispatch the removed upstream website workflow.
 
-The workflow verifies that the app, `ClipboardTextHelper`, `FileIndexHelper` and `Tinycast Dictation`
+The workflow verifies that the app, `ClipboardTextHelper`, `FileIndexHelper` and `Larchcast Dictation`
 each contain only arm64 code and target macOS 26.0. The app’s `LSMinimumSystemVersion` must
 also be `26.0`.
 
@@ -86,15 +84,11 @@ Any status but `Accepted` prints Apple's log and stops the run before anything i
 update key. `Scripts/check-update-path.sh` runs just before notarizing, and fails the run unless the
 last release on the channel would install this build ([signing.md](signing.md#update-trust)).
 
-Before building, the job installs the channel's profile from `Config/Profiles/` and runs
-`Scripts/check-cloudkit-schema.sh`, which stops the run unless the channel's container has every
-field of `Config/CloudKit/schema.ckdb` in Production. A Developer ID build reaches only Production,
-where a missing field fails every save. `cktool` can't write Production, so a schema change ships in
-two steps before the release: `./Scripts/deploy-cloudkit-schema.sh iCloud.<bundle id>` imports it
-into Development, then **Deploy Schema Changes** in the CloudKit Console takes it to Production
-([icloud-sync.md](features/icloud-sync.md#cloudkit)).
+CloudSync is disabled in the fork: the workflow installs no provisioning profile, requires no
+CloudKit schema and passes no iCloud or push entitlements. Builds sign with the fork's Developer ID
+and `Scripts/verify-signature.sh` asserts that no profile or iCloud entitlement is present.
 
-Channel builds override `TINYCAST_BUNDLE_IDENTIFIER`, not the target-wide `PRODUCT_BUNDLE_IDENTIFIER`.
+Channel builds override `LARCHCAST_BUNDLE_IDENTIFIER`, not the target-wide `PRODUCT_BUNDLE_IDENTIFIER`.
 The Dictation helper derives its own identifier with a `.dictation` suffix; signature verification
 checks that its bundle and signing identifiers agree and remain distinct from the main app.
 
@@ -125,7 +119,7 @@ missing evidence stops recovery. Manual retries use GitHub.
 It is safe to run by hand against any tag; it only reads:
 
 ```sh
-CHANNEL=beta TAG=v0.9.13-beta.61 ./Scripts/release-notes.sh /tmp/body.md /tmp/discord.md
+CHANNEL=beta TAG=v0.9.13-beta.61 ./Scripts/release-notes.sh /tmp/body.md
 ```
 
 The changelog itself comes from GitHub's own release-notes API, which lists every merged PR with its
@@ -138,15 +132,14 @@ Two details the script exists for:
 - **The previous tag is picked per channel.** Beta and stable tags interleave on `main` (the same
   commit can carry both), so "the previous release" is only ever right within one channel. A stable
   release therefore spans every beta since the last stable.
-- **The body is split by `<!-- tinycast:install -->`.** Everything above it is the changelog;
+- **The body is split by `<!-- larchcast:install -->`.** Everything above it is the changelog;
   everything below is the install text, which only a download page needs. The website's changelog
-  cuts at that marker in `website/src/lib/changelog.ts`. Full PR URLs are shortened to `#304`, which
-  still autolinks on the web.
+  cuts at that marker once the fork's own download page reads it. Full PR URLs are shortened to
+  `#304`, which still autolinks on the web.
 
-The Discord announcement carries the same changelog, truncated to fit Discord's component limit, and
-pings `@everyone`.
+The fork's release notes script writes only the GitHub release body; it has no Discord output.
 
 ### Homebrew casks
 
-`tinycast` and `tinycast@beta` are in [homebrew/cask](https://github.com/Homebrew/homebrew-cask),
-where Homebrew's autobump bot bumps each one after a release.
+The fork's casks are named `larchcast` and `larchcast@beta` in its release metadata. They are not
+published in upstream `homebrew/cask`; the fork's own tap and cask setup are separate release work.
