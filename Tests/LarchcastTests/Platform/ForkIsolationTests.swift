@@ -19,11 +19,32 @@ struct ForkIsolationTests {
         #expect(!settings.iCloudSyncEnabled)
     }
 
-    @MainActor @Test func currencyRatesAreNotLoadedOrRefreshedInFork() {
-        let store = CurrencyRateStore()
+    private actor FetchProbe {
+        private var calls = 0
+
+        func record() { calls += 1 }
+        func count() -> Int { calls }
+    }
+
+    @MainActor @Test func currencyRatesAreNotLoadedOrRefreshedInFork() async throws {
+        let scratch = try ScratchDirectory("fork-currency")
+        let fileURL = scratch.url.appendingPathComponent("currency-rates.json")
+        let cached = CurrencyRates(
+            base: "USD", rates: ["USD": 1, "EUR": 0.9],
+            fetchedAt: Date(timeIntervalSince1970: 1_700_000_000))
+        try JSONEncoder().encode(cached).write(to: fileURL)
+        let probe = FetchProbe()
+        let store = CurrencyRateStore(fileURL: fileURL) {
+            await probe.record()
+            return (rates: cached, complete: true)
+        }
         store.start()
         store.refresh()
         #expect(store.rates == nil)
+        #expect(!store.isRefreshing)
+        #expect(store.refreshRequests == 0)
+        let fetches = await probe.count()
+        #expect(fetches == 0)
     }
 
     @Test func weatherRequestsCarryForkUserAgent() throws {

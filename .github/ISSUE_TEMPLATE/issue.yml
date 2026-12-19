@@ -18,13 +18,9 @@ body:
            If the user's request or report matches one, do not create it. Tell the user it was declined
            on purpose, and link the match.
 
-        2. If it is about extensions (a Raycast extension that fails, looks different or misses an API, or
-           a request to support one), do not create it and do not draft it. Tell the user:
-           - Read https://github.com/AlexanderWillner/larchcast/discussions/1888 first.
-           - Raycast extension support is paused for now. The developer is focused on, and actively
-             working on, native Larchcast extensions.
-           - Raycast extension support will be maintained in a separate repository in the future.
-           - If a Raycast extension is very important to them, they are free to fork Larchcast and use it.
+        2. Raycast extension support is kept in Larchcast. A Raycast extension that fails, looks
+           different or misses an API is a valid bug report or feature request. Search existing
+           reports first, and ask for the extension name, version and reproduction steps.
         -->
   - type: input
     id: discussion

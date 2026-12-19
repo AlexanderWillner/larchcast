@@ -56,7 +56,7 @@ runner check builds without them.
 | `DEVELOPER_ID_P12_PASSWORD`         | the password the `.p12` was exported with                                                       |
 | `NOTARY_KEY_P8_BASE64`              | an App Store Connect API team key (`.p8`) with Developer access, base64                         |
 | `NOTARY_KEY_ID`, `NOTARY_ISSUER_ID` | that key's ID and its issuer ID                                                                 |
-| `UPDATE_SIGNING_KEY`                | the release key: an Ed25519 private key, base64, whose public half is `LarchcastUpdatePublicKey` |
+| `UPDATE_SIGNING_KEY`                | the release key: an Ed25519 private key, base64, whose public half goes into `LarchcastUpdatePublicKey` when the fork's key is created (no update key is bundled yet) |
 
 Export the Developer ID identity alone: `security export -t identities` bundles every identity in
 the keychain. In Keychain Access, open **My Certificates**, select
@@ -76,7 +76,9 @@ The password and the private key go in at `gh`'s prompt, never through `--body`,
 them in your shell history.
 
 The release key is made once and never renewed. This prints its private half, then the public half
-that goes into `Info.plist` as `LarchcastUpdatePublicKey`:
+that goes into `Info.plist` as `LarchcastUpdatePublicKey`. The fork does not bundle one yet, so
+until that key lands no build trusts a release-key signature and `Scripts/sign-update.swift` refuses
+to sign:
 
 ```sh
 echo 'import CryptoKit; let k = Curve25519.Signing.PrivateKey()
@@ -142,9 +144,10 @@ The updater trusts a downloaded bundle through either of two roots
 
 - **The release key.** `Scripts/sign-update.swift` signs every updater zip with
   `UPDATE_SIGNING_KEY`, and refuses unless the built app's `LarchcastUpdatePublicKey` is its public
-  half, so a release can never ship trusting a key the next one is not signed with. The bundle must
-  still carry a Developer ID signature, from any team, so a leaked key alone cannot ship an ad-hoc
-  build.
+  half, so a release can never ship trusting a key the next one is not signed with. Until the
+  fork's key is added to `Larchcast/Info.plist`, this root is unavailable and no release key can
+  sign. The bundle must still carry a Developer ID signature, from any team, so a leaked key alone
+  cannot ship an ad-hoc build.
 - **The running copy's designated requirement**, read at runtime rather than pinned. For a Developer
   ID build that is the team, so a certificate renewal still matches.
 

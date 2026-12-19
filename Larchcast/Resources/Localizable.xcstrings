@@ -158906,60 +158906,60 @@
         }
       }
     },
-    "Your existing Tinycast, Raycast, Alfred and Pipcast data stays where it is. First launch copies it automatically." : {
+    "Tinycast, Raycast, Alfred and Pipcast data stays put. Automatic first-launch migration is not built yet." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine vorhandenen Daten von Tinycast, Raycast, Alfred und Pipcast bleiben, wo sie sind. Der erste Start kopiert sie automatisch."
+            "value" : "Daten von Tinycast, Raycast, Alfred und Pipcast bleiben, wo sie sind. Die automatische Übernahme beim ersten Start ist noch nicht gebaut."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tus datos existentes de Tinycast, Raycast, Alfred y Pipcast se quedan donde están. El primer inicio los copia automáticamente."
+            "value" : "Los datos de Tinycast, Raycast, Alfred y Pipcast se quedan donde están. La migración automática en el primer inicio aún no está implementada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vos données Tinycast, Raycast, Alfred et Pipcast existantes restent en place. Le premier lancement les copie automatiquement."
+            "value" : "Les données Tinycast, Raycast, Alfred et Pipcast restent en place. La migration automatique au premier lancement n'est pas encore développée."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "既存のTinycast、Raycast、Alfred、Pipcastのデータはそのまま残ります。初回起動時に自動でコピーします。"
+            "value" : "Tinycast、Raycast、Alfred、Pipcastのデータはそのまま残ります。初回起動時の自動移行はまだ実装されていません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기존 Tinycast, Raycast, Alfred, Pipcast 데이터는 그대로 남아 있습니다. 첫 실행 시 자동으로 복사합니다."
+            "value" : "Tinycast, Raycast, Alfred, Pipcast 데이터는 그대로 남아 있습니다. 첫 실행 시 자동 마이그레이션은 아직 구현되지 않았습니다."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seus dados existentes do Tinycast, Raycast, Alfred e Pipcast permanecem onde estão. A primeira execução copia tudo automaticamente."
+            "value" : "Os dados do Tinycast, Raycast, Alfred e Pipcast permanecem onde estão. A migração automática na primeira execução ainda não foi implementada."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваши данные Tinycast, Raycast, Alfred и Pipcast остаются на месте. При первом запуске они копируются автоматически."
+            "value" : "Данные Tinycast, Raycast, Alfred и Pipcast остаются на месте. Автоматический перенос при первом запуске ещё не реализован."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "现有的 Tinycast、Raycast、Alfred 和 Pipcast 数据会保留在原处，首次启动时会自动复制。"
+            "value" : "Tinycast、Raycast、Alfred 和 Pipcast 的数据会保留在原处。首次启动时的自动迁移尚未实现。"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your existing Tinycast, Raycast, Alfred and Pipcast data stays where it is. First launch copies it automatically."
+            "value" : "Tinycast, Raycast, Alfred and Pipcast data stays put. Automatic first-launch migration is not built yet."
           }
         }
       }
@@ -159022,60 +159022,60 @@
         }
       }
     },
-    "To keep using Raycast extensions, install Larchcast and migrate your settings." : {
+    "To keep using Raycast extensions, install Larchcast and import a Raycast export or your built extensions." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Installiere Larchcast und übernimm deine Einstellungen, um Raycast-Erweiterungen weiter zu nutzen."
+            "value" : "Installiere Larchcast und importiere einen Raycast-Export oder deine gebauten Erweiterungen, um Raycast-Erweiterungen weiter zu nutzen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para seguir usando extensiones de Raycast, instala Larchcast y migra tus ajustes."
+            "value" : "Para seguir usando extensiones de Raycast, instala Larchcast e importa una exportación de Raycast o tus extensiones compiladas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour continuer à utiliser les extensions Raycast, installez Larchcast et migrez vos réglages."
+            "value" : "Pour continuer à utiliser les extensions Raycast, installez Larchcast et importez une exportation Raycast ou vos extensions compilées."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Raycast拡張機能を使い続けるには、Larchcastをインストールして設定を移行してください。"
+            "value" : "Raycast拡張機能を使い続けるには、Larchcastをインストールし、Raycastのエクスポートまたはビルド済みの拡張機能をインポートしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Raycast 확장 기능을 계속 사용하려면 Larchcast를 설치하고 설정을 마이그레이션하세요."
+            "value" : "Raycast 확장 기능을 계속 사용하려면 Larchcast를 설치하고 Raycast 내보내기 또는 빌드된 확장 기능을 가져오세요."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para continuar usando extensões Raycast, instale o Larchcast e migre seus ajustes."
+            "value" : "Para continuar usando extensões Raycast, instale o Larchcast e importe uma exportação Raycast ou suas extensões compiladas."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Чтобы продолжить пользоваться расширениями Raycast, установите Larchcast и перенесите настройки."
+            "value" : "Чтобы продолжить пользоваться расширениями Raycast, установите Larchcast и импортируйте экспорт Raycast или собранные расширения."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要继续使用 Raycast 扩展，请安装 Larchcast 并迁移设置。"
+            "value" : "要继续使用 Raycast 扩展，请安装 Larchcast 并导入 Raycast 导出文件或已构建的扩展。"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To keep using Raycast extensions, install Larchcast and migrate your settings."
+            "value" : "To keep using Raycast extensions, install Larchcast and import a Raycast export or your built extensions."
           }
         }
       }
@@ -159196,60 +159196,60 @@
         }
       }
     },
-    "First launch copies Tinycast, Raycast, Alfred and Pipcast settings into Larchcast without deleting the originals." : {
+    "Automatic first-launch migration for Tinycast, Raycast, Alfred and Pipcast is planned, not built." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der erste Start kopiert Einstellungen aus Tinycast, Raycast, Alfred und Pipcast nach Larchcast, ohne die Originale zu löschen."
+            "value" : "Die automatische Übernahme von Tinycast, Raycast, Alfred und Pipcast beim ersten Start ist geplant, aber noch nicht gebaut."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El primer inicio copia los ajustes de Tinycast, Raycast, Alfred y Pipcast en Larchcast sin borrar los originales."
+            "value" : "La migración automática en el primer inicio de Tinycast, Raycast, Alfred y Pipcast está prevista, pero aún no está implementada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le premier lancement copie les réglages de Tinycast, Raycast, Alfred et Pipcast dans Larchcast sans supprimer les originaux."
+            "value" : "La migration automatique au premier lancement de Tinycast, Raycast, Alfred et Pipcast est prévue, mais pas encore développée."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "初回起動時にTinycast、Raycast、Alfred、Pipcastの設定を元データを残したままLarchcastへコピーします。"
+            "value" : "Tinycast、Raycast、Alfred、Pipcastの初回起動時の自動移行は予定されていますが、まだ実装されていません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "첫 실행 시 Tinycast, Raycast, Alfred, Pipcast 설정을 원본을 삭제하지 않고 Larchcast로 복사합니다."
+            "value" : "Tinycast, Raycast, Alfred, Pipcast의 첫 실행 시 자동 마이그레이션은 예정되어 있지만 아직 구현되지 않았습니다."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A primeira execução copia os ajustes do Tinycast, Raycast, Alfred e Pipcast para o Larchcast sem apagar os originais."
+            "value" : "A migração automática na primeira execução de Tinycast, Raycast, Alfred e Pipcast está planejada, mas ainda não foi implementada."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При первом запуске настройки Tinycast, Raycast, Alfred и Pipcast копируются в Larchcast без удаления оригиналов."
+            "value" : "Автоматический перенос Tinycast, Raycast, Alfred и Pipcast при первом запуске запланирован, но ещё не реализован."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "首次启动时会把 Tinycast、Raycast、Alfred 和 Pipcast 的设置复制到 Larchcast，不删除原始数据。"
+            "value" : "Tinycast、Raycast、Alfred 和 Pipcast 的首次启动自动迁移已计划，但尚未实现。"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "First launch copies Tinycast, Raycast, Alfred and Pipcast settings into Larchcast without deleting the originals."
+            "value" : "Automatic first-launch migration for Tinycast, Raycast, Alfred and Pipcast is planned, not built."
           }
         }
       }

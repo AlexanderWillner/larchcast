@@ -47,9 +47,11 @@ Read the [Code of Conduct](CODE_OF_CONDUCT.md) too. It covers notifications, spa
   author would have caught on a second pass.
 - **AI usage is disclosed in the PR, and you understand every line.** See
   [AI usage](CODE_OF_CONDUCT.md#ai-usage).
-- You agree to the
-  [Contributor License and Feedback Agreement](CONTRIBUTOR_LICENSE_AND_FEEDBACK_AGREEMENT.md).
-  Opening a PR is your acceptance.
+- **Sign off your commits with the Developer Certificate of Origin (DCO).** Every commit must
+  include `Signed-off-by: Your Name <you@example.com>`, which `git commit -s` adds. The
+  [DCO](https://developercertificate.org/) certifies you wrote the change or have the right to
+  submit it under the project's license. The upstream Tinycast contributor agreement does not
+  apply to Larchcast.
 
 ## Pull requests
 

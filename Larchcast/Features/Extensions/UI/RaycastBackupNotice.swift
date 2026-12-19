@@ -1,3 +1,6 @@
+// Modified for the Larchcast fork on 2026-12-19.
+// Larchcast modifications Copyright (C) 2026 Alexander Willner.
+// Based on Tinycast, Copyright (C) 2026 Abue Ammar, AGPL-3.0-or-later.
 import SwiftUI
 
 struct RaycastBackupNotice: View {
@@ -136,7 +139,7 @@ struct RaycastBackupNotice: View {
             }
             VStack(alignment: .leading, spacing: metrics.spacing.sm) {
                 Text(
-                    "Your existing Tinycast, Raycast, Alfred and Pipcast data stays where it is. First launch copies it automatically."
+                    "Tinycast, Raycast, Alfred and Pipcast data stays put. Automatic first-launch migration is not built yet."
                 )
                     .fontWeight(.semibold)
                 Text("You can import a Raycast export or built Raycast extensions from Settings.")
@@ -146,7 +149,7 @@ struct RaycastBackupNotice: View {
             .background(Theme.Colors.controlSurface, in: .rect(cornerRadius: metrics.radius.card))
 
             VStack(alignment: .leading, spacing: metrics.spacing.xs) {
-                Text("To keep using Raycast extensions, install Larchcast and migrate your settings.")
+                Text("To keep using Raycast extensions, install Larchcast and import a Raycast export or your built extensions.")
                 Text("The originals stay untouched, so upstream apps and their data keep working.")
                     .font(metrics.typography.rowTrailing)
                     .foregroundStyle(Theme.Colors.textSecondary)
@@ -169,7 +172,7 @@ struct RaycastBackupNotice: View {
                 DisclosureGroup(isExpanded: $expanded) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                         Text(
-                            "First launch copies Tinycast, Raycast, Alfred and Pipcast settings into Larchcast without deleting the originals."
+                            "Automatic first-launch migration for Tinycast, Raycast, Alfred and Pipcast is planned, not built."
                         )
                         Text(
                             "A .rayconfig export asks once for its passphrase; everything else needs no input."

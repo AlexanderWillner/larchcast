@@ -1,16 +1,22 @@
-# Contributor License and Feedback Agreement
+# Upstream Tinycast Contributor License and Feedback Agreement
+
+> **Not applicable to Larchcast.** This is the contributor agreement from upstream Tinycast
+> (<https://github.com/abue-ammar/tinycast>), effective 2026-07-28, kept for attribution and
+> history. It does not apply to Larchcast contributions, and Larchcast does not require accepting
+> it. Larchcast contributions are licensed under AGPL-3.0-or-later and require a Developer
+> Certificate of Origin sign-off as described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Effective date: 2026-07-28
 
 This Contributor License and Feedback Agreement ("Agreement") applies to contributions you submit to
-the Larchcast project repository.
+the Tinycast project repository.
 
 By submitting a contribution (including code, documentation, tests, design assets, issue content, or
 any other material), you agree to the terms below.
 
 ## 1. Definitions
 
-- "Project" means the Larchcast repository and related project resources.
+- "Project" means the Tinycast repository and related project resources.
 - "Contribution" means any work you submit to the Project.
 - "Feedback" means suggestions, ideas, bug reports, or improvement proposals.
 
@@ -30,7 +36,7 @@ You agree that each Contribution you submit is licensed under the same license a
 time of submission (currently AGPL-3.0-or-later).
 
 To the extent needed for maintainers and users to use your Contribution in the Project, you grant the
-Larchcast maintainers and all recipients of the Project a worldwide, perpetual, non-exclusive,
+Tinycast maintainers and all recipients of the Project a worldwide, perpetual, non-exclusive,
 royalty-free, irrevocable copyright license to use, reproduce, modify, distribute, publicly perform,
 and publicly display your Contribution under the Project's license terms.
 
@@ -46,7 +52,7 @@ terms.
 
 ## 5. Feedback License
 
-You grant the Larchcast maintainers a worldwide, perpetual, non-exclusive, royalty-free, irrevocable
+You grant the Tinycast maintainers a worldwide, perpetual, non-exclusive, royalty-free, irrevocable
 license to use, copy, modify, publish, and otherwise exploit any Feedback you provide, without
 restriction and without compensation to you.
 

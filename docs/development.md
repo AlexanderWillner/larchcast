@@ -196,7 +196,7 @@ run them online, then commit the result:
 ```sh
 node Scripts/gen-emoji.js            # -> Larchcast/Features/Emoji/Model/EmojiData.generated.swift
                                      #    + Larchcast/Resources/EmojiKeywords/<language>.txt
-node Scripts/gen-currencies.js       # -> Larchcast/Features/Calculator/Model/CurrencyData.generated.swift
+node Scripts/gen-currencies.js <rates.json> # -> Larchcast/Features/Calculator/Model/CurrencyData.generated.swift
 node Scripts/gen-countries.js        # -> Larchcast/Features/Calculator/Model/CountryZoneData.generated.swift
 ```
 
@@ -207,13 +207,15 @@ language is one line there. Pass a directory to keep the downloads between runs:
 `gen-countries.js` joins IANA's `zone.tab` with CLDR's `en` territory names on the ISO 3166 code. Re-run
 it when IANA adds or moves a country's zone; see [calculator.md](features/calculator.md#time-zones).
 
-`gen-currencies.js` joins three sources on the ISO code: the **fiat rate feed**'s own quote list (the
-same feed `CurrencyRateStore` fetches rates from, so the table and the rate source cannot drift apart),
-**Unicode CLDR**'s `en` currency data, which supplies display names, signs and the singular/plural
-noun, and **CLDR's supplemental currency data**, which says which codes are still spent anywhere. That
-last one is not optional: the feed carries no retirement metadata and quotes codes their countries
-abandoned years ago. Both CLDR files are read from the pinned `cldr-json` checkout rather than the
-host's `Intl`, whose output shifts with the local ICU version and would make the file unreproducible.
+`gen-currencies.js` joins three sources on the ISO code: an explicitly passed **rates snapshot JSON**
+whose quote list decides which currencies exist (the fork has no rate endpoint yet, so the path is
+required; when `CurrencyRateStore` is enabled it uses the same feed, so the table and the rate source
+cannot drift apart), **Unicode CLDR**'s `en` currency data, which supplies display names, signs and
+the singular/plural noun, and **CLDR's supplemental currency data**, which says which codes are still
+spent anywhere. That last one is not optional: the snapshot carries no retirement metadata and quotes
+codes their countries abandoned years ago. Both CLDR files are read from the pinned `cldr-json`
+checkout rather than the host's `Intl`, whose output shifts with the local ICU version and would make
+the file unreproducible.
 
 Only unambiguous data is emitted. Anything two currencies claim (`dollars`, `pounds`, `krona`) is
 left out and decided by hand in `CalcCurrency.contested`. The crypto tickers aren't generated at all:

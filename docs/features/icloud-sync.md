@@ -111,7 +111,9 @@ Mac-specific settings (feature switches, folders, language, search scopes, palet
 | `Service/CloudSyncStateStore.swift`               | Engine checkpoint, ledger, deferred arrivals, this Mac's identity      |
 | `Service/CloudSyncAvailability.swift`             | Entitlement and account checks, push registration                      |
 | `UI/CloudSyncCoordinator.swift`                   | Lifecycle, change watching, the pane's state and actions               |
-| `Settings/`                                       | The pane                                                               |
+
+The fork removed `Features/CloudSync/Settings/` together with the iCloud Sync pane; the remaining
+folders hold the dormant source.
 
 The sources sit with their features: `SettingsSyncSource` (through the shared `SettingsBindingSet`),
 `EntryShortcutSyncSource` and `LauncherListSyncSource`, `SnippetSyncSource`, `NoteSyncSource`,
@@ -130,5 +132,7 @@ Pushes deliver changes within seconds. A 15-minute poll, waking from sleep and o
 fetch as well, because pushes on macOS can be late.
 
 Production takes a schema only through the CloudKit Console's **Deploy Schema Changes**, and a field
-it lacks fails every save there, so the release workflow checks it before it builds. See
+it lacks fails every save there. The fork's release workflow does not check or deploy the schema
+while CloudSync is disabled; `Scripts/check-cloudkit-schema.sh` and
+`Scripts/deploy-cloudkit-schema.sh` take `LARCHCAST_TEAM_ID` when it is re-enabled. See
 [release.md](../release.md) and [signing.md](../signing.md).

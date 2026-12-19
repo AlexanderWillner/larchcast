@@ -18,8 +18,10 @@ can't compute (the FX rate table and the Mac's own currency) are passed in (see 
   tokenizer rule or formatter learns about locales, and `CalculatorHistoryStore` stores canonical
   text, so history re-renders in whatever format is chosen later.
 - **`CalcEngine.evaluate` never fetches**: it takes a finished `CurrencyRates?`, nil meaning no
-  snapshot has landed yet. `CurrencyRateStore` owns the fetch and the cacheless `.ephemeral` session,
-  and `CurrencyFeed` (pure, so `CalcTests` covers it) turns the payloads into that snapshot.
+  snapshot has landed yet. `CurrencyRateStore` owns the fetch, which is disabled in the fork
+  (`ForkFeatures.currencyConversionEnabled` is `false`, so it opens no session and never fetches);
+  when enabled, it uses the cacheless `.ephemeral` session and `CurrencyFeed` (pure, so `CalcTests`
+  covers it) turns the payloads into that snapshot.
 - **The time-zone table is Foundation's, never generated and never hand-listed.**
   `TimeZone.knownTimeZoneIdentifiers` already carries the whole IANA database, so `CalcTimeZone`
   builds its city index from that on first use rather than shipping a copy that would rot every time
@@ -33,7 +35,7 @@ can't compute (the FX rate table and the Mac's own currency) are passed in (see 
   the same query answer differently on two Macs, and the only supported source for them is EventKit,
   whose Full Calendar Access grant a calculator must never provoke mid-keystroke. `workdays` is
   therefore an ordinary time unit, and `calendarEnabled` stays the Calendar feature's own consent.
-- **`CurrencyData.generated.swift` is emitted by `node Scripts/gen-currencies.js`** and never hand-edited.
+- **`CurrencyData.generated.swift` is emitted by `node Scripts/gen-currencies.js <rates.json>`** and never hand-edited.
   Four currency tables are hand-maintained, all in `CalcCurrency`: `contested`, the nouns several
   currencies share (`dollars`, `pounds`); `isoNames`, the standard's own names where CLDR substitutes
   a different one (ISO 4217 calls CNY "Yuan Renminbi"); `signCodes`, the codes daily use spells from
@@ -759,11 +761,12 @@ A currency pair also outranks a typed-arithmetic error. Typed arithmetic reads `
 `100 / (4 usd)` and `-5 pounds to eur` as weight; the pair reads 25 USD, and pounds sterling as
 `5 pounds to eur` already does. A unit-only side keeps its error: `10 lb to gbp` cannot convert.
 
-The table is **generated except for the judgement calls**. `node Scripts/gen-currencies.js` joins three
-sources on the ISO code and emits `CurrencyData.generated.swift`:
+The table is **generated except for the judgement calls**. `node Scripts/gen-currencies.js <rates.json>`
+joins three sources on the ISO code and emits `CurrencyData.generated.swift`:
 
-- **The fiat rate feed** decides which currencies exist: the same feed the rates come from, so the
-  table can never list something the app can't price.
+- **The explicitly passed rates snapshot** decides which currencies exist: the same feed rates come
+  from when conversion is enabled, so the table can never list something the app can't price. The
+  fork has no rate endpoint yet, so the script requires the file path.
 - **CLDR's supplemental currency data** decides which of those are still spent. The feed carries no
   retirement metadata and happily quotes codes their countries abandoned years ago, so a code CLDR
   marks live in some region is kept, a code CLDR retired everywhere is dropped, and a code CLDR never
@@ -801,11 +804,12 @@ it implies is carried here instead, with CLDR as its source. The standard code a
 ### Crypto
 
 `CalcCurrency.crypto` is the third hand-written table, and the only one with no external source at
-all: no standards body names a coin, and the feed silently omits any symbol it can't price, so it
+all: no standards body names a coin, and a feed may silently omit any symbol it can't price, so it
 can't even report which exist. The list is therefore a product choice, and it is also the symbol
-list the fetch asks for, since `CurrencyRateStore` builds its request from `cryptoCodes`. The two
-cannot drift apart. A symbol the feed drops reports `No exchange rate for <CODE>.`, exactly like an
-unquoted fiat code, and starts working again on its own if the feed picks it back up.
+list the dormant fetch asks for, since `CurrencyRateStore` builds its request from `cryptoCodes`
+when conversion is enabled. The two cannot drift apart. A symbol the feed drops reports `No exchange
+rate for <CODE>.`, exactly like an unquoted fiat code, and starts working again on its own if the
+feed picks it back up.
 
 Coins join the same `byName` table as `CurrencyDef`s, so every existing path (the sign tokenizer,
 the `BTC1K` prefix split, `parseConversion`, typed arithmetic) works on them unchanged. They are
@@ -863,9 +867,9 @@ rate endpoints are never called. Cached snapshots are ignored while the switch i
 The calculator still evaluates its built-in fiat and crypto tables and other units, but snapshot-based
 conversion stays unavailable until the fork owns a rate service.
 
-The upstream fetch used a private cacheless `URLSession` (`.ephemeral`, `urlCache = nil`) and a 24-hour
-snapshot at `~/Library/Caches/<bundle-id>/currency-rates.json`; the engine (`CalcCurrency`,
-`CalcEngine`, `CalcMemo`) is unchanged and ready for a fork-owned feed.
+When enabled, the dormant fetch uses a private cacheless `URLSession` (`.ephemeral`, `urlCache = nil`)
+and a 24-hour snapshot at `~/Library/Caches/<bundle-id>/currency-rates.json`; the engine
+(`CalcCurrency`, `CalcEngine`, `CalcMemo`) is unchanged and ready for a fork-owned feed.
 
 ## Result and rendering
 

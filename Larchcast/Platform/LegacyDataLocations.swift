@@ -1,6 +1,9 @@
+// Modified for the Larchcast fork on 2026-12-19.
+// Larchcast modifications Copyright (C) 2026 Alexander Willner.
+// Based on Tinycast, Copyright (C) 2026 Abue Ammar, AGPL-3.0-or-later.
 import Foundation
 
-/// Earlier launchers' data roots, kept readable so first-launch migration can copy from them.
+/// Earlier launchers' data roots, kept readable so planned first-launch migration can copy from them.
 /// Nothing here is modified or deleted: originals stay in place.
 enum LegacyDataLocations {
     static let tinycastBundleIDs = [

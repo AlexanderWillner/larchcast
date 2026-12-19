@@ -25,6 +25,9 @@ uninstall` and `brew list` keep working unchanged.
   unchanged identity. Changing both in one release strands everyone. `notarized` is deliberately not
   checked: it resolves the ticket through `syspolicyd` or the network, so an offline Mac would
   refuse a bundle the signature already proves is ours.
+- **No release key ships yet.** `Larchcast/Info.plist` carries no `LarchcastUpdatePublicKey`, so
+  no build trusts a release-key signature and key-signed updates fail closed until the fork adds
+  its own public key.
 - **A build only ever updates within its own channel.** The channels are separate bundle ids installed
   side by side; crossing would mean installing a different app. `de.netcee.larchcast.app.dev` never updates
   at all, and does not advertise the command.

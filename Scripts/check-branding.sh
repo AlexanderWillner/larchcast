@@ -45,26 +45,35 @@ grep -q 'path: MODIFICATIONS.md' project.yml || fail "project.yml does not bundl
 # No upstream identity in active code, config or automation. The legacy locations file is the
 # only place allowed to name the old bundle IDs so migration can read them.
 scan "upstream bundle identifier outside legacy data locations" \
-    'com\.abueammar' Larchcast Tests Config Scripts project.yml .github \
+    'com\.abueammar' Larchcast Tests Config Scripts project.yml .github Larchcast.xcodeproj \
     ':!Larchcast/Platform/LegacyDataLocations.swift'
-scan "upstream repository, domain or team identity" \
-    'abue-ammar|J656U8XZ93|Md Abue Ammar|discord\.gg|hello@tinycast\.dev|https?://[^ ]*tinycast\.dev|tinycast\.dev/' \
-    Larchcast Tests Config Scripts project.yml .github
+# Upstream issue and discussion links in docs and templates are allowed for attribution; other
+# upstream repository, domain or team identity is not.
+upstream_list="$(files Larchcast Tests Config Scripts project.yml .github Larchcast.xcodeproj)"
+if [ -n "$upstream_list" ]; then
+    upstream_hits="$(printf '%s\n' "$upstream_list" | xargs grep -InE \
+        'abue-ammar|J656U8XZ93|Md Abue Ammar|discord\.gg|hello@tinycast\.dev|https?://[^ ]*tinycast\.dev|tinycast\.dev/' \
+        2>/dev/null | grep -Ev 'github\.com/abue-ammar/tinycast/(issues|discussions|pull)/[0-9]+' || true)"
+    if [ -n "$upstream_hits" ]; then
+        fail "upstream repository, domain or team identity"
+        printf '%s\n' "$upstream_hits" | sed 's/^/    /' >&2
+    fi
+fi
 scan "upstream service domain" \
     '(^|[^[:alnum:].-])tinycast\.dev([^.]|$)' \
-    Larchcast Tests Config Scripts project.yml .github \
+    Larchcast Tests Config Scripts project.yml .github Larchcast.xcodeproj \
     ':!Larchcast/Platform/LegacyDataLocations.swift'
-scan "misspelled fork domain" 'larchcast\.dev' Larchcast Tests Config Scripts project.yml .github
+scan "misspelled fork domain" 'larchcast\.dev' Larchcast Tests Config Scripts project.yml .github Larchcast.xcodeproj
 scan "upstream build setting prefix" '(^|[^A-Za-z])TINYCAST_[A-Z]' \
-    Larchcast Tests Config Scripts project.yml .github
+    Larchcast Tests Config Scripts project.yml .github Larchcast.xcodeproj
 scan "upstream source or project names" \
     'Tinycast/|Tinycast\.(entitlements|icon|xcodeproj|xcconfig|xcassets)' \
-    Larchcast Tests Config Scripts project.yml .github
+    Larchcast Tests Config Scripts project.yml .github Larchcast.xcodeproj
 
 # No Mac App Store target, StoreKit, in-app purchase or payment code.
 scan "StoreKit or in-app payment references" \
     'StoreKit|SKPayment|SKProduct|SKPaymentQueue|Product\.purchase' \
-    Larchcast Tests Config Scripts project.yml .github
+    Larchcast Tests Config Scripts project.yml .github Larchcast.xcodeproj
 
 # Provisioning profiles and CloudSync entitlements are absent until the fork owns them.
 if find Config/Profiles -type f -name '*.provisionprofile' 2>/dev/null | grep -q .; then
@@ -76,6 +85,49 @@ while IFS= read -r entitlement; do
         fail "iCloud or push entitlement present while CloudSync is disabled: $entitlement"
 done < <(files '*.entitlements')
 [ -e Larchcast/LarchcastCloud.entitlements ] && fail "LarchcastCloud.entitlements should stay removed while CloudSync is disabled"
+
+# The upstream Tinycast update signing key stays out of the fork; no key is bundled until the fork
+# creates its own.
+UPSTREAM_UPDATE_KEY='CSzrQKht5GxZW2nVLbWEunvUChqDkeFLP64xSQRWN9E='
+if grep -qF "$UPSTREAM_UPDATE_KEY" Larchcast/Info.plist; then
+    fail "Larchcast/Info.plist still carries the upstream Tinycast update key"
+fi
+if grep -q 'LarchcastUpdatePublicKey' Larchcast/Info.plist; then
+    update_key="$(/usr/libexec/PlistBuddy -c 'Print :LarchcastUpdatePublicKey' Larchcast/Info.plist 2>/dev/null || true)"
+    [ -n "$update_key" ] || fail "LarchcastUpdatePublicKey is empty"
+    [ "$update_key" != "$UPSTREAM_UPDATE_KEY" ] ||
+        fail "LarchcastUpdatePublicKey is the upstream Tinycast update key"
+fi
+
+# Icon and menu-bar mark artwork is still upstream until the separate brand part replaces it. Once
+# any of these files changes, every one of them must differ from upstream.
+artwork=(
+    "7b1cdb9dd88bcfb58a555465a5af4ba17127c1cdbc81cdf8318892454ffd64be Larchcast/larchcast.icon/icon.json"
+    "6f2938051d3813d228e85bdc639aa7ee8e3e63127d303ee6e6e5b6e7941a57fe Larchcast/larchcast.icon/Assets/thunder.svg"
+    "e7f0e4d4a9afa3263bc9c0a4bb92148b33888ff835f31690fcefac7b9684d398 Larchcast/Assets.xcassets/MenuBarIcon.imageset/Contents.json"
+    "3ef9c5daa765f92e77d4dbca2893b2d854a2b73bde22c6e37e72a5737f862e7b Larchcast/Assets.xcassets/MenuBarIcon.imageset/thunder.svg"
+)
+artwork_changed=0
+for entry in "${artwork[@]}"; do
+    expected="${entry%% *}"
+    file="${entry#* }"
+    if [ ! -f "$file" ]; then
+        fail "missing icon or mark artwork: $file"
+        continue
+    fi
+    actual="$(shasum -a 256 "$file" | awk '{print $1}')"
+    [ "$actual" = "$expected" ] || artwork_changed=1
+done
+if [ "$artwork_changed" -eq 1 ]; then
+    for entry in "${artwork[@]}"; do
+        expected="${entry%% *}"
+        file="${entry#* }"
+        [ -f "$file" ] || continue
+        actual="$(shasum -a 256 "$file" | awk '{print $1}')"
+        [ "$actual" != "$expected" ] ||
+            fail "upstream icon or mark artwork remains after fork artwork replacement: $file"
+    done
+fi
 
 # Fork switches stay off until the owned services exist.
 grep -q 'cloudSyncEnabled = false' Larchcast/Platform/ForkFeatures.swift ||

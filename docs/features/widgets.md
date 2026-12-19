@@ -108,8 +108,8 @@ omits Flight Tracker, its settings section is hidden, `FlightService.url(for:)` 
 service or anywhere else. The model, decode format, map and tests stay in the tree for
 when the fork owns a flight-data service.
 
-The remaining paragraphs describe that dormant upstream design. The widget sends only the configured
-number to `https://larchcast.netcee.de/api/v1/flights/{designator}` once it is enabled. The opt-in
+The remaining paragraphs describe that dormant upstream design. The fork has no flight-data endpoint
+yet; once it owns one, the widget sends only the configured number to that service. The opt-in
 settings file includes the number. Backups and iCloud Sync exclude it.
 
 Narrow cards prioritize the route and status. At eight tracks or wider, departure and arrival
