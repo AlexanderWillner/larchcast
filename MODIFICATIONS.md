@@ -11,6 +11,21 @@ preserved in [LICENSE](LICENSE); third-party notices are in [NOTICE.md](NOTICE.m
 Changes are listed newest first. Upstream names and links appear only for attribution and migration.
 The complete path list relative to `v0.22.0` is at the end of this file.
 
+## Extension TCP client and notes numbering
+
+- Ported the extension TCP client and `node:net` address helpers from Pipcast PR #53
+  (<https://github.com/mSarheed/pipcast/pull/53>, head commit
+  `d34ea2575431aa5d6135b9e65b372ce0535a748a`): added `Scripts/raycast-runtime/src/net.js`,
+  `Larchcast/Features/Extensions/Service/ExtensionSocketBridge.swift`, wired `socket.*` in
+  `ExtensionHostBridge` with session teardown, rebuilt `Larchcast/Resources/RaycastRuntime.generated.js`,
+  added JS fixtures and Swift Testing coverage, and updated `docs/features/extensions.md`.
+  `net.createServer` and `tls` still refuse; server sockets stay out of scope.
+- Ported the nested ordered-list numbering fix from Pipcast PR #58
+  (<https://github.com/mSarheed/pipcast/pull/58>, head commit
+  `7ca727c071d0d9808c57be79e0b3dcde47b9f65d`, fixing issue #57): nested ordered lists restart at 1
+  under their parent while a top-level run keeps its first number, with updated Swift Testing cases.
+- Paths, names, queue labels and test harnesses were adapted to Larchcast's v0.22.0 base.
+
 ## Fork and identity isolation
 
 - Renamed the product, source tree, app target, module, test target, schemes, entitlements, icon
@@ -596,6 +611,7 @@ R100	Tinycast/Features/Extensions/Service/ExtensionNameResolver.swift	Larchcast/
 R099	Tinycast/Features/Extensions/Service/ExtensionNodeShims.swift	Larchcast/Features/Extensions/Service/ExtensionNodeShims.swift
 R094	Tinycast/Features/Extensions/Service/ExtensionRuntime.swift	Larchcast/Features/Extensions/Service/ExtensionRuntime.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionSignInSession.swift	Larchcast/Features/Extensions/Service/ExtensionSignInSession.swift
+A	Larchcast/Features/Extensions/Service/ExtensionSocketBridge.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionStorage.swift	Larchcast/Features/Extensions/Service/ExtensionStorage.swift
 R098	Tinycast/Features/Extensions/Service/ExtensionStoreClient.swift	Larchcast/Features/Extensions/Service/ExtensionStoreClient.swift
 R097	Tinycast/Features/Extensions/Service/ExtensionSyncSource.swift	Larchcast/Features/Extensions/Service/ExtensionSyncSource.swift
@@ -783,7 +799,7 @@ R100	Tinycast/Features/Notes/Model/NoteEditPlan.swift	Larchcast/Features/Notes/M
 R100	Tinycast/Features/Notes/Model/NoteFormatting.swift	Larchcast/Features/Notes/Model/NoteFormatting.swift
 R100	Tinycast/Features/Notes/Model/NoteInlineScanner.swift	Larchcast/Features/Notes/Model/NoteInlineScanner.swift
 R100	Tinycast/Features/Notes/Model/NoteMarkdown.swift	Larchcast/Features/Notes/Model/NoteMarkdown.swift
-R100	Tinycast/Features/Notes/Model/NoteMarkdownEditing.swift	Larchcast/Features/Notes/Model/NoteMarkdownEditing.swift
+R099	Tinycast/Features/Notes/Model/NoteMarkdownEditing.swift	Larchcast/Features/Notes/Model/NoteMarkdownEditing.swift
 R100	Tinycast/Features/Notes/Model/NoteMarkdownParser.swift	Larchcast/Features/Notes/Model/NoteMarkdownParser.swift
 R100	Tinycast/Features/Notes/Model/NoteRevealPolicy.swift	Larchcast/Features/Notes/Model/NoteRevealPolicy.swift
 R100	Tinycast/Features/Notes/Model/NoteSearch.swift	Larchcast/Features/Notes/Model/NoteSearch.swift
@@ -1158,7 +1174,7 @@ R100	Tinycast/Resources/EmojiKeywords/zh-Hans.txt	Larchcast/Resources/EmojiKeywo
 A	Larchcast/Resources/InfoPlist.xcstrings
 R097	Tinycast/Resources/Localizable.xcstrings	Larchcast/Resources/Localizable.xcstrings
 R100	Tinycast/Resources/NowPlaying.js	Larchcast/Resources/NowPlaying.js
-R060	Tinycast/Resources/RaycastRuntime.generated.js	Larchcast/Resources/RaycastRuntime.generated.js
+A	Larchcast/Resources/RaycastRuntime.generated.js
 R089	Tinycast/Windows/About/AboutView.swift	Larchcast/Windows/About/AboutView.swift
 R100	Tinycast/Windows/AppWindowController.swift	Larchcast/Windows/AppWindowController.swift
 R099	Tinycast/Windows/Dialog/DialogController.swift	Larchcast/Windows/Dialog/DialogController.swift
@@ -1203,6 +1219,7 @@ M	Scripts/raycast-runtime/src/dgram.js
 M	Scripts/raycast-runtime/src/host.js
 M	Scripts/raycast-runtime/src/index.js
 M	Scripts/raycast-runtime/src/modules.js
+A	Scripts/raycast-runtime/src/net.js
 M	Scripts/raycast-runtime/src/node-shims.js
 M	Scripts/raycast-runtime/src/polyfills.js
 M	Scripts/raycast-runtime/src/reconciler.js
@@ -1284,6 +1301,7 @@ R099	Tests/TinycastTests/Dictionary/DictionaryTests.swift	Tests/LarchcastTests/D
 R099	Tests/TinycastTests/Emoji/EmojiSearchTests.swift	Tests/LarchcastTests/Emoji/EmojiSearchTests.swift
 R099	Tests/TinycastTests/Emoji/EmojiTests+Grid.swift	Tests/LarchcastTests/Emoji/EmojiTests+Grid.swift
 R099	Tests/TinycastTests/Emoji/EmojiTests.swift	Tests/LarchcastTests/Emoji/EmojiTests.swift
+A	Tests/LarchcastTests/Extensions/ExtensionSocketBridgeTests.swift
 R099	Tests/TinycastTests/Extensions/RaycastBackupNoticeTests.swift	Tests/LarchcastTests/Extensions/RaycastBackupNoticeTests.swift
 R099	Tests/TinycastTests/FileSearch/FileIndexTests.swift	Tests/LarchcastTests/FileSearch/FileIndexTests.swift
 R099	Tests/TinycastTests/FileSearch/FileSearchSessionTests.swift	Tests/LarchcastTests/FileSearch/FileSearchSessionTests.swift
@@ -1328,7 +1346,7 @@ R099	Tests/TinycastTests/Notes/NotesEditorTests+Mouse.swift	Tests/LarchcastTests
 R099	Tests/TinycastTests/Notes/NotesEditorTests+Rendering.swift	Tests/LarchcastTests/Notes/NotesEditorTests+Rendering.swift
 R099	Tests/TinycastTests/Notes/NotesEditorTests+Tasks.swift	Tests/LarchcastTests/Notes/NotesEditorTests+Tasks.swift
 R099	Tests/TinycastTests/Notes/NotesEditorTests.swift	Tests/LarchcastTests/Notes/NotesEditorTests.swift
-R099	Tests/TinycastTests/Notes/NotesTests+Editing.swift	Tests/LarchcastTests/Notes/NotesTests+Editing.swift
+R096	Tests/TinycastTests/Notes/NotesTests+Editing.swift	Tests/LarchcastTests/Notes/NotesTests+Editing.swift
 R099	Tests/TinycastTests/Notes/NotesTests+Parsing.swift	Tests/LarchcastTests/Notes/NotesTests+Parsing.swift
 R099	Tests/TinycastTests/Notes/NotesTests+Reveal.swift	Tests/LarchcastTests/Notes/NotesTests+Reveal.swift
 R099	Tests/TinycastTests/Notes/NotesTests+Store.swift	Tests/LarchcastTests/Notes/NotesTests+Store.swift
@@ -1406,6 +1424,7 @@ D	Tinycast/Features/CloudSync/Settings/CloudSyncSettingsView.swift
 D	Tinycast/Features/CloudSync/Settings/CloudSyncStatusLine.swift
 D	Tinycast/Platform/AppURLScheme.swift
 D	Tinycast/Resources/InfoPlist.xcstrings
+D	Tinycast/Resources/RaycastRuntime.generated.js
 D	Tinycast/TinycastCloud.entitlements
 M	docs/README.md
 M	docs/architecture.md
