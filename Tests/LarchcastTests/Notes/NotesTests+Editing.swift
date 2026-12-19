@@ -46,10 +46,10 @@ extension NotesTests {
         arguments: [
             (.newline, "1. a|\n2. b\n3. c", "1. a\n2. |\n3. b\n4. c"),
             (.newline, "5. a|\n6. b", "5. a\n6. |\n7. b"),
-            (.indent, "1. a\n2. b\n3. c|\n4. d", "1. a\n2. b\n    3. c|\n3. d"),
+            (.indent, "1. a\n2. b\n3. c|\n4. d", "1. a\n2. b\n    1. c|\n3. d"),
             (
                 .newline, "1. a|\n    1. x\n    2. y\n2. b\n    5. z\n    9. w",
-                "1. a\n2. |\n    1. x\n    2. y\n3. b\n    5. z\n    6. w"
+                "1. a\n2. |\n    1. x\n    2. y\n3. b\n    1. z\n    2. w"
             ),
             (.newline, "1. a|\npara\n7. b", "1. a\n2. |\npara\n7. b"),
             (.deleteBackward, "1. a\n2) |b\n3) c", "1. a\n|b\n3) c"),
@@ -60,6 +60,17 @@ extension NotesTests {
     func editsRenumberOnlyTheAffectedOrderedRuns(action: NoteEditAction, before: String, after: String) throws
     {
         #expect(try DraftSelection(before).applying(action) == after)
+    }
+
+    @Test func nestedOrderedListsRestartAtOneUnderTheirParent() throws {
+        #expect(
+            try DraftSelection("5. a\n6. b\n7. c|\n8. d").applying(.indent)
+                == "5. a\n6. b\n    1. c|\n7. d"
+        )
+        #expect(
+            try DraftSelection("1. a\n    1. x\n    2. y|\n2. b").applying(.newline)
+                == "1. a\n    1. x\n    2. y\n    3. |\n2. b"
+        )
     }
 
     @Test(
