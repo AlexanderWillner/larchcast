@@ -328,6 +328,7 @@ export class Socket extends Duplex {
     writable.buffer.length = 0;
     writable.length = 0;
     writable.needDrain = false;
+    writable.pumping = false;
     this._closeEmitted = false;
     this._writeEnded = false;
     this._finalSent = false;
@@ -402,11 +403,15 @@ export class Socket extends Duplex {
     this._sendTail = send;
     send.then(
       () => {
+        if (attempt !== this._attempt) return;
         this.bytesWritten += data.length;
         this._noteActivity();
         callback(null);
       },
-      callback,
+      (error) => {
+        if (attempt !== this._attempt) return;
+        callback(error);
+      },
     );
   }
 
@@ -443,13 +448,15 @@ export class Socket extends Duplex {
     this._sendTail = send;
     send.then(
       () => {
-        if (attempt === this._attempt) {
-          this._finalSent = true;
-          this._closeIfBothEnded();
-        }
+        if (attempt !== this._attempt) return;
+        this._finalSent = true;
+        this._closeIfBothEnded();
         callback(null);
       },
-      (error) => callback(error),
+      (error) => {
+        if (attempt !== this._attempt) return;
+        callback(error);
+      },
     );
   }
 
@@ -611,7 +618,6 @@ export class Socket extends Duplex {
   }
 
   _closeNative() {
-    this._attempt += 1;
     this.connecting = false;
     if (this._timeout) {
       clearTimeout(this._timeout);

@@ -1234,6 +1234,109 @@ export default function Command() {
         },
       },
     );
+
+    let staleSendId = 1;
+    const stalePorts = new Map();
+    await run(
+      "pending stale writes and finals never touch a reconnected socket",
+      `
+import { Socket } from "net";
+
+function reconnectWithPendingWrite() {
+  return new Promise((resolve) => {
+    const socket = new Socket();
+    const events = [];
+    socket.on("error", (error) => events.push("error:" + error.code));
+    socket.connect(1111, "one.test", () => {
+      socket.write("old");
+      setTimeout(() => {
+        socket.destroy();
+        socket.connect(2222, "two.test", () => {
+          events.push("reconnected");
+          socket.write("new", (error) => events.push("new:" + (error?.code ?? "ok")));
+          setTimeout(() => resolve({
+            events,
+            destroyed: socket.destroyed,
+            remote: socket.remoteAddress,
+          }), 160);
+        });
+      }, 0);
+    });
+  });
+}
+
+function reconnectWithPendingFinal() {
+  return new Promise((resolve) => {
+    const socket = new Socket();
+    const events = [];
+    socket.on("error", (error) => events.push("error:" + error.code));
+    socket.connect(3333, "three.test", () => {
+      socket.end();
+      setTimeout(() => {
+        socket.destroy();
+        socket.connect(4444, "four.test", () => {
+          events.push("reconnected");
+          socket.write("new", (error) => events.push("new:" + (error?.code ?? "ok")));
+          setTimeout(() => resolve({
+            events,
+            destroyed: socket.destroyed,
+            remote: socket.remoteAddress,
+          }), 160);
+        });
+      }, 0);
+    });
+  });
+}
+
+export default function Command() {
+  Promise.all([reconnectWithPendingWrite(), reconnectWithPendingFinal()])
+    .then(([write, final]) => {
+      globalThis.__staleWrites = { write, final };
+    });
+}
+`,
+      "no-view",
+      async (harness) => {
+        const result = harness.call("globalThis.__staleWrites");
+        for (const phase of ["write", "final"]) {
+          check(
+            `a pending ${phase} from the old connection leaves the reconnected socket alive`,
+            result?.[phase]?.destroyed === false
+              && JSON.stringify(result?.[phase]?.events) === JSON.stringify(["reconnected", "new:ok"]),
+            JSON.stringify(result?.[phase]),
+          );
+        }
+        check(
+          "reconnected sockets keep their new peer",
+          result?.write?.remote === "10.0.0.2" && result?.final?.remote === "10.0.0.4",
+          JSON.stringify(result),
+        );
+      },
+      {
+        settle: 260,
+        stubs: {
+          "socket.open": (args) => {
+            const spec = args[0];
+            const id = staleSendId++;
+            stalePorts.set(id, spec.port);
+            return { id, address: `10.0.0.${spec.port % 10}`, family: "IPv4", port: spec.port };
+          },
+          "socket.receive": () => new Promise(() => {}),
+          "socket.send": (args) => {
+            const port = stalePorts.get(args[0].id);
+            if (port === 1111 || port === 3333) {
+              return new Promise((resolve) => setTimeout(() => resolve({
+                error: "stale write",
+                code: "ECONNRESET",
+                syscall: "write",
+              }), 120));
+            }
+            return null;
+          },
+          "socket.close": () => null,
+        },
+      },
+    );
   } finally {
     await Promise.all([
       new Promise((resolve) => server.close(resolve)),
