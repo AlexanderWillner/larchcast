@@ -5,7 +5,7 @@ struct WeatherSettings: View {
     @State private var changing = false
 
     var body: some View {
-        Section("Weather") {
+        Section {
             if let place = settings.weatherPlace, !changing {
                 HStack {
                     Image(systemName: "checkmark.circle.fill").foregroundStyle(.tint)
@@ -21,6 +21,8 @@ struct WeatherSettings: View {
             } else {
                 WeatherCityPicker(changing: $changing)
             }
+        } header: {
+            Text("Weather")
         } footer: {
             Text("Weather data from MET Norway (CC BY 4.0).")
                 .font(.caption)
