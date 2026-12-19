@@ -1,3 +1,6 @@
+// Modified for the Larchcast fork on 2026-12-19.
+// Larchcast modifications Copyright (C) 2026 Alexander Willner.
+// Based on Tinycast, Copyright (C) 2026 Abue Ammar, AGPL-3.0-or-later.
 import Foundation
 
 /// One currency: the ISO 4217 code shown by the amount, plus the long label used as a card badge.
@@ -6,7 +9,8 @@ struct CurrencyDef: Equatable, Sendable {
     let name: String
 }
 
-/// A rate snapshot in units per 1 `base`. `CurrencyRateStore` fetches; the engine never does.
+/// A rate snapshot in units per 1 `base`. `CurrencyRateStore` is a cache-only stub in the fork;
+/// the engine never fetches.
 struct CurrencyRates: Codable, Equatable, Sendable {
     let base: String
     let rates: [String: Double]
@@ -175,7 +179,7 @@ enum CalcCurrency {
         ("XRP", "XRP", ["ripple"])
     ]
 
-    /// `CurrencyRateStore` builds its request from this, so the two lists cannot drift apart.
+    /// Any future fork-owned rate feed should request this list, so the two cannot drift apart.
     static let cryptoCodes: [String] = crypto.map(\.code)
 
     /// A fixed split of BTC, so it is priced off that rate and never fetched as a coin of its own.

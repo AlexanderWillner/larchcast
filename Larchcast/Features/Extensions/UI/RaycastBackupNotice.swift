@@ -142,7 +142,7 @@ struct RaycastBackupNotice: View {
                     "Tinycast, Raycast, Alfred and Pipcast data stays put. Automatic first-launch migration is not built yet."
                 )
                     .fontWeight(.semibold)
-                Text("You can import a Raycast export or built Raycast extensions from Settings.")
+                Text("Import a Raycast export in Settings > Backup, or built Raycast extensions in Settings > Extensions.")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(metrics.spacing.xl)
@@ -182,7 +182,7 @@ struct RaycastBackupNotice: View {
                         )
                         .foregroundStyle(.secondary)
                         Text(
-                            "Open Extensions to import built Raycast extensions or a Raycast export at any time."
+                            "Use Backup to import a Raycast export and Extensions for built Raycast extensions."
                         )
                         Text("Larchcast backups don’t include extension data.")
                             .foregroundStyle(.secondary)

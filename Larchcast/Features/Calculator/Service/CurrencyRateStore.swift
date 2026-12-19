@@ -1,6 +1,10 @@
+// Modified for the Larchcast fork on 2026-12-19.
+// Larchcast modifications Copyright (C) 2026 Alexander Willner.
+// Based on Tinycast, Copyright (C) 2026 Abue Ammar, AGPL-3.0-or-later.
 import Foundation
 
-/// Reads cached exchange rates only once the fork has its own rate service.
+/// Cache-only stub for the fork's future rate service. It has no URLSession, no feed parser call
+/// and no refresh loop; the injected fetch closure is a test seam that defaults to nil.
 /// The upstream hosted rate feed is not called; conversion stays unavailable until then.
 @MainActor
 @Observable

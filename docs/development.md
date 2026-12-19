@@ -208,17 +208,17 @@ language is one line there. Pass a directory to keep the downloads between runs:
 it when IANA adds or moves a country's zone; see [calculator.md](features/calculator.md#time-zones).
 
 `gen-currencies.js` joins three sources on the ISO code: an explicitly passed **rates snapshot JSON**
-whose quote list decides which currencies exist (the fork has no rate endpoint yet, so the path is
-required; when `CurrencyRateStore` is enabled it uses the same feed, so the table and the rate source
-cannot drift apart), **Unicode CLDR**'s `en` currency data, which supplies display names, signs and
-the singular/plural noun, and **CLDR's supplemental currency data**, which says which codes are still
-spent anywhere. That last one is not optional: the snapshot carries no retirement metadata and quotes
-codes their countries abandoned years ago. Both CLDR files are read from the pinned `cldr-json`
-checkout rather than the host's `Intl`, whose output shifts with the local ICU version and would make
-the file unreproducible.
+whose quote list decides which currencies exist (the fork has no rate endpoint or fetch yet, so the
+path is required; a future fork-owned rate service should use the same snapshot, so table and rate
+source cannot drift apart), **Unicode CLDR**'s `en` currency data, which supplies display names, signs
+and the singular/plural noun, and **CLDR's supplemental currency data**, which says which codes are
+still spent anywhere. That last one is not optional: the snapshot carries no retirement metadata and
+quotes codes their countries abandoned years ago. Both CLDR files are read from the pinned
+`cldr-json` checkout rather than the host's `Intl`, whose output shifts with the local ICU version
+and would make the file unreproducible.
 
 Only unambiguous data is emitted. Anything two currencies claim (`dollars`, `pounds`, `krona`) is
 left out and decided by hand in `CalcCurrency.contested`. The crypto tickers aren't generated at all:
-they have no external source of truth, so `CalcCurrency.crypto` is hand-written, and that same list is
-the set of symbols the fetch asks for. Re-run the script when a currency is added or retired; nothing
-breaks in the meantime, since an unquoted code just reports "no exchange rate".
+they have no external source of truth, so `CalcCurrency.crypto` is hand-written, and that same list
+is what a future fork-owned rate service should request. Re-run the script when a currency is added
+or retired; nothing breaks in the meantime, since an unquoted code just reports "no exchange rate".

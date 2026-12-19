@@ -18,10 +18,10 @@ can't compute (the FX rate table and the Mac's own currency) are passed in (see 
   tokenizer rule or formatter learns about locales, and `CalculatorHistoryStore` stores canonical
   text, so history re-renders in whatever format is chosen later.
 - **`CalcEngine.evaluate` never fetches**: it takes a finished `CurrencyRates?`, nil meaning no
-  snapshot has landed yet. `CurrencyRateStore` owns the fetch, which is disabled in the fork
-  (`ForkFeatures.currencyConversionEnabled` is `false`, so it opens no session and never fetches);
-  when enabled, it uses the cacheless `.ephemeral` session and `CurrencyFeed` (pure, so `CalcTests`
-  covers it) turns the payloads into that snapshot.
+  snapshot has landed yet. In the fork `CurrencyRateStore` is a cache-only stub with no
+  `URLSession`, no `CurrencyFeed` call and no refresh loop: `ForkFeatures.currencyConversionEnabled`
+  is `false`, so it loads no cached snapshot and `start()`/`refresh()` do nothing. `CurrencyFeed`
+  stays pure and tested for a future fork-owned rate service.
 - **The time-zone table is Foundation's, never generated and never hand-listed.**
   `TimeZone.knownTimeZoneIdentifiers` already carries the whole IANA database, so `CalcTimeZone`
   builds its city index from that on first use rather than shipping a copy that would rot every time
@@ -764,9 +764,9 @@ A currency pair also outranks a typed-arithmetic error. Typed arithmetic reads `
 The table is **generated except for the judgement calls**. `node Scripts/gen-currencies.js <rates.json>`
 joins three sources on the ISO code and emits `CurrencyData.generated.swift`:
 
-- **The explicitly passed rates snapshot** decides which currencies exist: the same feed rates come
-  from when conversion is enabled, so the table can never list something the app can't price. The
-  fork has no rate endpoint yet, so the script requires the file path.
+- **The explicitly passed rates snapshot** decides which currencies exist: it should come from the
+  same future feed rates will use, so the table can never list something the app can't price. The
+  fork has no rate endpoint or fetch yet, so the script requires the file path.
 - **CLDR's supplemental currency data** decides which of those are still spent. The feed carries no
   retirement metadata and happily quotes codes their countries abandoned years ago, so a code CLDR
   marks live in some region is kept, a code CLDR retired everywhere is dropped, and a code CLDR never
@@ -805,11 +805,10 @@ it implies is carried here instead, with CLDR as its source. The standard code a
 
 `CalcCurrency.crypto` is the third hand-written table, and the only one with no external source at
 all: no standards body names a coin, and a feed may silently omit any symbol it can't price, so it
-can't even report which exist. The list is therefore a product choice, and it is also the symbol
-list the dormant fetch asks for, since `CurrencyRateStore` builds its request from `cryptoCodes`
-when conversion is enabled. The two cannot drift apart. A symbol the feed drops reports `No exchange
-rate for <CODE>.`, exactly like an unquoted fiat code, and starts working again on its own if the
-feed picks it back up.
+can't even report which exist. The list is therefore a product choice, and any future fork-owned
+rate service should request this same list (`cryptoCodes`), so the two cannot drift apart. The fork
+has no such fetch yet. A symbol the feed drops reports `No exchange rate for <CODE>.`, exactly like
+an unquoted fiat code, and starts working again on its own if the feed picks it back up.
 
 Coins join the same `byName` table as `CurrencyDef`s, so every existing path (the sign tokenizer,
 the `BTC1K` prefix split, `parseConversion`, typed arithmetic) works on them unchanged. They are
@@ -861,15 +860,15 @@ keeps its currency.
 
 ### Exchange rates
 
-**Disabled in the Larchcast fork.** `ForkFeatures.currencyConversionEnabled` is `false`, so
-`CurrencyRateStore` opens no network session, `start()` and `refresh()` do nothing, and the upstream
-rate endpoints are never called. Cached snapshots are ignored while the switch is off.
-The calculator still evaluates its built-in fiat and crypto tables and other units, but snapshot-based
+**Disabled in the Larchcast fork.** `ForkFeatures.currencyConversionEnabled` is `false`.
+`CurrencyRateStore` is a cache-only stub: it has no `URLSession`, no `CurrencyFeed` call, no refresh
+loop and no 24-hour schedule, and `start()`/`refresh()` do nothing. Cached snapshots at
+`~/Library/Caches/<bundle-id>/currency-rates.json` are ignored while the switch is off. The
+calculator still evaluates its built-in fiat and crypto tables and other units, but snapshot-based
 conversion stays unavailable until the fork owns a rate service.
 
-When enabled, the dormant fetch uses a private cacheless `URLSession` (`.ephemeral`, `urlCache = nil`)
-and a 24-hour snapshot at `~/Library/Caches/<bundle-id>/currency-rates.json`; the engine
-(`CalcCurrency`, `CalcEngine`, `CalcMemo`) is unchanged and ready for a fork-owned feed.
+The engine (`CalcCurrency`, `CalcEngine`, `CalcMemo`) is unchanged and ready for a fork-owned feed;
+implementing that feed is still to do.
 
 ## Result and rendering
 

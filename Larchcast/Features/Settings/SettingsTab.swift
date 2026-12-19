@@ -1,3 +1,6 @@
+// Modified for the Larchcast fork on 2026-12-19.
+// Larchcast modifications Copyright (C) 2026 Alexander Willner.
+// Based on Tinycast, Copyright (C) 2026 Abue Ammar, AGPL-3.0-or-later.
 enum SettingsTab: CaseIterable, Identifiable {
     case general, applications, systemSettings, systemActions, commands, quicklinks,
         appleShortcuts,

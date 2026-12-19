@@ -45,7 +45,7 @@ launchers. We accept that to keep the app simple.
   That covers arrow keys or Escape while you compose, text that goes to a bar at the bottom of the
   screen, lag right after opening, the Notes placeholder over your text, and snippets leaving part
   of the keyword behind. New input-method reports are closed as not planned.
-  **Instead:** the community fork [larchcast-cn](https://github.com/conversun/larchcast-cn).
+  **Instead:** the community fork [tinycast-cn](https://github.com/conversun/tinycast-cn).
   ([#990](https://github.com/abue-ammar/tinycast/issues/990), [#851](https://github.com/abue-ammar/tinycast/issues/851), [#1203](https://github.com/abue-ammar/tinycast/issues/1203), [#1580](https://github.com/abue-ammar/tinycast/issues/1580), [#1555](https://github.com/abue-ammar/tinycast/issues/1555))
 - **More cases for Chinese app names.** Larchcast finds an app by its Chinese name, and matches
   pinyin too. It works when your Mac uses Simplified or Traditional Chinese with any region, for

@@ -47,10 +47,10 @@ The complete path list relative to `v0.22.0` is at the end of this file.
   carry no iCloud or push entitlements, no provisioning profile and no CloudKit schema check. The
   dormant CloudSync source and `Config/CloudKit/schema.ckdb` remain for a future own container.
 - **Currency conversion and crypto rates:** `ForkFeatures.currencyConversionEnabled` is `false`.
-  `CurrencyRateStore` never calls the upstream currency feed or refreshes; it only loads a cached
-  snapshot when conversion is enabled. Currency queries report "Currency conversion is disabled."
-  instead of blaming the network. The calculator's conversion engine is unchanged for a later own
-  rate service.
+  `CurrencyRateStore` is a cache-only stub: it has no `URLSession`, no `CurrencyFeed` call, no
+  refresh loop and no 24-hour schedule; its injected fetch closure is a test seam defaulting to nil.
+  Currency queries report "Currency conversion is disabled." instead of blaming the network. The
+  calculator's conversion engine is unchanged for a later own rate service.
 - **Flight tracker:** `ForkFeatures.flightTrackerEnabled` is `false`. `FlightService.url(for:)`
   builds no request, `FlightService.lookup` returns `.unavailable`, the flight widget is left out of
   the gallery and its settings section and active flight lookup are gated.
@@ -64,10 +64,10 @@ The complete path list relative to `v0.22.0` is at the end of this file.
   upstream attribution, and [NOTICE.md](NOTICE.md) with the fork notice and current paths. Added
   this file; `LICENSE`, `NOTICE.md` and `MODIFICATIONS.md` are bundled as app resources.
 - Replaced the upstream Raycast-extension removal notice with fork migration guidance: manual
-  import of Raycast exports and built Raycast extensions works today, automatic first-launch
-  migration for Tinycast, Raycast, Alfred and Pipcast data is planned but not built yet, `.rayconfig`
-  imports ask once for their passphrase, and macOS permissions and Keychain secrets must be granted
-  once in Larchcast.
+  import of Raycast exports (Settings > Backup) and built Raycast extensions (Settings > Extensions)
+  works today, automatic first-launch migration for Tinycast, Raycast, Alfred and Pipcast data is
+  planned but not built yet, `.rayconfig` imports ask once for their passphrase, and macOS
+  permissions and Keychain secrets must be granted once in Larchcast.
 - Removed the upstream website directory and its workflows/upload script, the AI-coauthor workflow
   and the GitLab mirror workflow. Updated the release workflow for Larchcast's bundle IDs, cask
   names and signing identity placeholder, removed the upstream team ID, provisioning profile,
@@ -362,12 +362,12 @@ R100	Tinycast/Features/Backup/Service/SettingsBackup+Stores.swift	Larchcast/Feat
 R100	Tinycast/Features/Backup/Settings/BackupCategorySelection.swift	Larchcast/Features/Backup/Settings/BackupCategorySelection.swift
 R098	Tinycast/Features/Backup/Settings/BackupSettingsView.swift	Larchcast/Features/Backup/Settings/BackupSettingsView.swift
 R100	Tinycast/Features/Backup/Settings/RaycastImportSelection.swift	Larchcast/Features/Backup/Settings/RaycastImportSelection.swift
-R100	Tinycast/Features/Calculator/Model/CalcCurrency.swift	Larchcast/Features/Calculator/Model/CalcCurrency.swift
+R095	Tinycast/Features/Calculator/Model/CalcCurrency.swift	Larchcast/Features/Calculator/Model/CalcCurrency.swift
 R100	Tinycast/Features/Calculator/Model/CalcDateFacts.swift	Larchcast/Features/Calculator/Model/CalcDateFacts.swift
 R100	Tinycast/Features/Calculator/Model/CalcDateFormatters.swift	Larchcast/Features/Calculator/Model/CalcDateFormatters.swift
 R100	Tinycast/Features/Calculator/Model/CalcDateTime.swift	Larchcast/Features/Calculator/Model/CalcDateTime.swift
 R100	Tinycast/Features/Calculator/Model/CalcDimension.swift	Larchcast/Features/Calculator/Model/CalcDimension.swift
-R099	Tinycast/Features/Calculator/Model/CalcEngine.swift	Larchcast/Features/Calculator/Model/CalcEngine.swift
+R098	Tinycast/Features/Calculator/Model/CalcEngine.swift	Larchcast/Features/Calculator/Model/CalcEngine.swift
 R099	Tinycast/Features/Calculator/Model/CalcExpressionParser.swift	Larchcast/Features/Calculator/Model/CalcExpressionParser.swift
 R100	Tinycast/Features/Calculator/Model/CalcFinance.swift	Larchcast/Features/Calculator/Model/CalcFinance.swift
 R100	Tinycast/Features/Calculator/Model/CalcFormatter.swift	Larchcast/Features/Calculator/Model/CalcFormatter.swift
@@ -382,7 +382,7 @@ R100	Tinycast/Features/Calculator/Model/CalcOperator.swift	Larchcast/Features/Ca
 R100	Tinycast/Features/Calculator/Model/CalcPercent.swift	Larchcast/Features/Calculator/Model/CalcPercent.swift
 R100	Tinycast/Features/Calculator/Model/CalcPitch.swift	Larchcast/Features/Calculator/Model/CalcPitch.swift
 R100	Tinycast/Features/Calculator/Model/CalcPixelDensity.swift	Larchcast/Features/Calculator/Model/CalcPixelDensity.swift
-R099	Tinycast/Features/Calculator/Model/CalcQuantity.swift	Larchcast/Features/Calculator/Model/CalcQuantity.swift
+R098	Tinycast/Features/Calculator/Model/CalcQuantity.swift	Larchcast/Features/Calculator/Model/CalcQuantity.swift
 R100	Tinycast/Features/Calculator/Model/CalcQuestion.swift	Larchcast/Features/Calculator/Model/CalcQuestion.swift
 R100	Tinycast/Features/Calculator/Model/CalcRatePhrases.swift	Larchcast/Features/Calculator/Model/CalcRatePhrases.swift
 R100	Tinycast/Features/Calculator/Model/CalcRounding.swift	Larchcast/Features/Calculator/Model/CalcRounding.swift
@@ -489,7 +489,7 @@ R097	Tinycast/Features/CloudSync/Service/CloudSyncStateStore.swift	Larchcast/Fea
 R100	Tinycast/Features/CloudSync/Service/DeviceSyncSource.swift	Larchcast/Features/CloudSync/Service/DeviceSyncSource.swift
 R100	Tinycast/Features/CloudSync/Service/RecordSyncSource.swift	Larchcast/Features/CloudSync/Service/RecordSyncSource.swift
 R100	Tinycast/Features/CloudSync/Service/SyncSource.swift	Larchcast/Features/CloudSync/Service/SyncSource.swift
-R097	Tinycast/Features/CloudSync/UI/CloudSyncCoordinator.swift	Larchcast/Features/CloudSync/UI/CloudSyncCoordinator.swift
+R096	Tinycast/Features/CloudSync/UI/CloudSyncCoordinator.swift	Larchcast/Features/CloudSync/UI/CloudSyncCoordinator.swift
 R100	Tinycast/Features/CustomCommands/Model/CustomCommand.swift	Larchcast/Features/CustomCommands/Model/CustomCommand.swift
 R100	Tinycast/Features/CustomCommands/Model/RaycastScriptImport.swift	Larchcast/Features/CustomCommands/Model/RaycastScriptImport.swift
 R097	Tinycast/Features/CustomCommands/Service/ShellCommandRunner.swift	Larchcast/Features/CustomCommands/Service/ShellCommandRunner.swift
@@ -636,7 +636,7 @@ R100	Tinycast/Features/Extensions/UI/ExtensionRefreshIndicator.swift	Larchcast/F
 R100	Tinycast/Features/Extensions/UI/ExtensionScreen.swift	Larchcast/Features/Extensions/UI/ExtensionScreen.swift
 R100	Tinycast/Features/Extensions/UI/ExtensionSearchAccessoryButton.swift	Larchcast/Features/Extensions/UI/ExtensionSearchAccessoryButton.swift
 R093	Tinycast/Features/Extensions/UI/ExtensionSelectionForwarder.swift	Larchcast/Features/Extensions/UI/ExtensionSelectionForwarder.swift
-R081	Tinycast/Features/Extensions/UI/RaycastBackupNotice.swift	Larchcast/Features/Extensions/UI/RaycastBackupNotice.swift
+R080	Tinycast/Features/Extensions/UI/RaycastBackupNotice.swift	Larchcast/Features/Extensions/UI/RaycastBackupNotice.swift
 R100	Tinycast/Features/FileSearch/Helper/FileIndexHelper.swift	Larchcast/Features/FileSearch/Helper/FileIndexHelper.swift
 R100	Tinycast/Features/FileSearch/Model/FileSearchFilter.swift	Larchcast/Features/FileSearch/Model/FileSearchFilter.swift
 R100	Tinycast/Features/FileSearch/Model/FileSearchIgnoreList.swift	Larchcast/Features/FileSearch/Model/FileSearchIgnoreList.swift
@@ -924,8 +924,8 @@ R100	Tinycast/Features/Snippets/UI/SnippetsListView.swift	Larchcast/Features/Sni
 R100	Tinycast/Features/Snippets/UI/SnippetsScreen.swift	Larchcast/Features/Snippets/UI/SnippetsScreen.swift
 R100	Tinycast/Features/Support/Model/SupportReminderSchedule.swift	Larchcast/Features/Support/Model/SupportReminderSchedule.swift
 R100	Tinycast/Features/Support/Service/SupportReminderStore.swift	Larchcast/Features/Support/Service/SupportReminderStore.swift
-R086	Tinycast/Features/Support/UI/SupportCoordinator.swift	Larchcast/Features/Support/UI/SupportCoordinator.swift
-R098	Tinycast/Features/Support/UI/SupportWindowView.swift	Larchcast/Features/Support/UI/SupportWindowView.swift
+R077	Tinycast/Features/Support/UI/SupportCoordinator.swift	Larchcast/Features/Support/UI/SupportCoordinator.swift
+R092	Tinycast/Features/Support/UI/SupportWindowView.swift	Larchcast/Features/Support/UI/SupportWindowView.swift
 R100	Tinycast/Features/SystemActions/Model/SystemAction.swift	Larchcast/Features/SystemActions/Model/SystemAction.swift
 R100	Tinycast/Features/SystemActions/Model/VolumeLevel.swift	Larchcast/Features/SystemActions/Model/VolumeLevel.swift
 R100	Tinycast/Features/SystemActions/Service/SystemActionFailure.swift	Larchcast/Features/SystemActions/Service/SystemActionFailure.swift
@@ -978,13 +978,13 @@ R100	Tinycast/Features/Widgets/Service/MusicPreview.swift	Larchcast/Features/Wid
 R100	Tinycast/Features/Widgets/Service/PlayerService.swift	Larchcast/Features/Widgets/Service/PlayerService.swift
 R100	Tinycast/Features/Widgets/Service/SystemMediaSession.swift	Larchcast/Features/Widgets/Service/SystemMediaSession.swift
 R100	Tinycast/Features/Widgets/Service/SystemMetricReader.swift	Larchcast/Features/Widgets/Service/SystemMetricReader.swift
-R097	Tinycast/Features/Widgets/Service/WeatherService.swift	Larchcast/Features/Widgets/Service/WeatherService.swift
+R094	Tinycast/Features/Widgets/Service/WeatherService.swift	Larchcast/Features/Widgets/Service/WeatherService.swift
 R100	Tinycast/Features/Widgets/Settings/ClockSettings.swift	Larchcast/Features/Widgets/Settings/ClockSettings.swift
 R095	Tinycast/Features/Widgets/Settings/FlightSettings.swift	Larchcast/Features/Widgets/Settings/FlightSettings.swift
 R100	Tinycast/Features/Widgets/Settings/WeatherCitySearch.swift	Larchcast/Features/Widgets/Settings/WeatherCitySearch.swift
 R096	Tinycast/Features/Widgets/Settings/WeatherSettings.swift	Larchcast/Features/Widgets/Settings/WeatherSettings.swift
 R100	Tinycast/Features/Widgets/Settings/WidgetSample.swift	Larchcast/Features/Widgets/Settings/WidgetSample.swift
-R095	Tinycast/Features/Widgets/Settings/WidgetsSettingsView.swift	Larchcast/Features/Widgets/Settings/WidgetsSettingsView.swift
+R092	Tinycast/Features/Widgets/Settings/WidgetsSettingsView.swift	Larchcast/Features/Widgets/Settings/WidgetsSettingsView.swift
 R100	Tinycast/Features/Widgets/UI/FlightCard.swift	Larchcast/Features/Widgets/UI/FlightCard.swift
 R100	Tinycast/Features/Widgets/UI/FlightDetailsScreen.swift	Larchcast/Features/Widgets/UI/FlightDetailsScreen.swift
 R100	Tinycast/Features/Widgets/UI/FlightDetailsView.swift	Larchcast/Features/Widgets/UI/FlightDetailsView.swift
@@ -994,7 +994,7 @@ R100	Tinycast/Features/Widgets/UI/ScheduleCards.swift	Larchcast/Features/Widgets
 R100	Tinycast/Features/Widgets/UI/UsageCard.swift	Larchcast/Features/Widgets/UI/UsageCard.swift
 R100	Tinycast/Features/Widgets/UI/WeatherCard.swift	Larchcast/Features/Widgets/UI/WeatherCard.swift
 R100	Tinycast/Features/Widgets/UI/WidgetActions.swift	Larchcast/Features/Widgets/UI/WidgetActions.swift
-R099	Tinycast/Features/Widgets/UI/WidgetCoordinator.swift	Larchcast/Features/Widgets/UI/WidgetCoordinator.swift
+R098	Tinycast/Features/Widgets/UI/WidgetCoordinator.swift	Larchcast/Features/Widgets/UI/WidgetCoordinator.swift
 R100	Tinycast/Features/Widgets/UI/WidgetGraph.swift	Larchcast/Features/Widgets/UI/WidgetGraph.swift
 R100	Tinycast/Features/Widgets/UI/WidgetRow.swift	Larchcast/Features/Widgets/UI/WidgetRow.swift
 R100	Tinycast/Features/WindowManagement/Model/CustomWindowSize.swift	Larchcast/Features/WindowManagement/Model/CustomWindowSize.swift
@@ -1101,7 +1101,7 @@ R100	Tinycast/Platform/ASCIIKeyboardLayout.swift	Larchcast/Platform/ASCIIKeyboar
 R100	Tinycast/Platform/AccessibilityText.swift	Larchcast/Platform/AccessibilityText.swift
 R100	Tinycast/Platform/ActivationPolicy.swift	Larchcast/Platform/ActivationPolicy.swift
 R098	Tinycast/Platform/AppDisplayName.swift	Larchcast/Platform/AppDisplayName.swift
-R083	Tinycast/Platform/AppPaths.swift	Larchcast/Platform/AppPaths.swift
+R079	Tinycast/Platform/AppPaths.swift	Larchcast/Platform/AppPaths.swift
 A	Larchcast/Platform/AppURLScheme.swift
 R100	Tinycast/Platform/Appearance.swift	Larchcast/Platform/Appearance.swift
 R100	Tinycast/Platform/BundleLocalization.swift	Larchcast/Platform/BundleLocalization.swift

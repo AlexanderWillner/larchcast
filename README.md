@@ -14,7 +14,7 @@ This fork is distributed outside the Mac App Store. There is no Mac App Store ta
 ## What the fork changes
 
 - New identity: product name, source tree, module, targets, tests, bundle IDs (`de.netcee.larchcast.app`, `.app.beta`, `.app.dev`), URL schemes (`larchcast`, `larchcast-dev`) and config paths (`~/.config/larchcast`). The Raycast URL schemes and runtime stay.
-- Tinycast, Raycast, Alfred and Pipcast data stays where it is; nothing is changed or deleted. `Larchcast/Platform/LegacyDataLocations.swift` lists the read-only source locations. Automatic first-launch migration is planned and not built yet; today Raycast exports and built Raycast extensions can be imported manually from Settings. macOS permissions and Keychain items must be granted once in Larchcast because they cannot cross bundle IDs.
+- Tinycast, Raycast, Alfred and Pipcast data stays where it is; nothing is changed or deleted. `Larchcast/Platform/LegacyDataLocations.swift` lists the read-only source locations. Automatic first-launch migration is planned and not built yet; today a Raycast export can be imported under Backup in Settings and built Raycast extensions under Extensions in Settings. macOS permissions and Keychain items must be granted once in Larchcast because they cannot cross bundle IDs.
 - Services that depended on the upstream author's servers are off until the fork owns them: currency conversion and crypto rates, the flight tracker, and iCloud sync/CloudKit. Weather stays on MET Norway with Larchcast's own User-Agent and MET Norway credit (CC BY 4.0).
 - Links and release metadata point to the fork's own `larchcast.netcee.de` site, GitHub repository and release feed. The upstream provisioning profiles and upstream website are not part of this repository.
 
@@ -43,7 +43,7 @@ xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
 
 ## Migration and legacy data
 
-Larchcast never deletes Tinycast, Raycast, Alfred or Pipcast data. `Larchcast/Platform/LegacyDataLocations.swift` lists the read-only source locations for a planned automatic first-launch migration; that migration is not built yet, and launching Larchcast copies nothing. Today you can import a Raycast export or built Raycast extensions manually under Extensions in Settings. The upstream Raycast-extension removal notice was replaced with this fork guidance.
+Larchcast never deletes Tinycast, Raycast, Alfred or Pipcast data. `Larchcast/Platform/LegacyDataLocations.swift` lists the read-only source locations for a planned automatic first-launch migration; that migration is not built yet, and launching Larchcast copies nothing. Today you can import a Raycast export under Backup in Settings and built Raycast extensions under Extensions in Settings. The upstream Raycast-extension removal notice was replaced with this fork guidance.
 
 ## Notices and license
 

@@ -158964,60 +158964,60 @@
         }
       }
     },
-    "You can import a Raycast export or built Raycast extensions from Settings." : {
+    "Import a Raycast export in Settings > Backup, or built Raycast extensions in Settings > Extensions." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst einen Raycast-Export oder fertige Raycast-Erweiterungen in den Einstellungen importieren."
+            "value" : "Importiere einen Raycast-Export unter Einstellungen > Backup oder gebaute Raycast-Erweiterungen unter Einstellungen > Erweiterungen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puedes importar una exportación de Raycast o extensiones ya compiladas desde Ajustes."
+            "value" : "Importa una exportación de Raycast en Ajustes > Copia de seguridad o extensiones de Raycast compiladas en Ajustes > Extensiones."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous pouvez importer une exportation Raycast ou des extensions Raycast compilées depuis les Réglages."
+            "value" : "Importez une exportation Raycast dans Réglages > Sauvegarde, ou des extensions Raycast compilées dans Réglages > Extensions."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "設定からRaycastのエクスポートやビルド済みのRaycast拡張機能をインポートできます。"
+            "value" : "Raycast のエクスポートは設定 > バックアップ、ビルド済みの Raycast 拡張機能は設定 > 拡張機能からインポートしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "설정에서 Raycast 내보내기 파일이나 빌드된 Raycast 확장 기능을 가져올 수 있습니다."
+            "value" : "Raycast 내보내기는 설정 > 백업에서, 빌드된 Raycast 확장 기능은 설정 > 확장 프로그램에서 가져오세요."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você pode importar uma exportação do Raycast ou extensões Raycast já compiladas nos Ajustes."
+            "value" : "Importe uma exportação do Raycast em Ajustes > Backup ou extensões Raycast compiladas em Ajustes > Extensões."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В настройках можно импортировать экспорт Raycast или готовые расширения Raycast."
+            "value" : "Импортируйте экспорт Raycast в Настройки > Резервная копия, а собранные расширения Raycast — в Настройки > Расширения."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以在设置中导入 Raycast 导出文件或已构建的 Raycast 扩展。"
+            "value" : "请在“设置 > 备份”中导入 Raycast 导出文件，在“设置 > 扩展”中导入已构建的 Raycast 扩展。"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can import a Raycast export or built Raycast extensions from Settings."
+            "value" : "Import a Raycast export in Settings > Backup, or built Raycast extensions in Settings > Extensions."
           }
         }
       }
@@ -159370,60 +159370,60 @@
         }
       }
     },
-    "Open Extensions to import built Raycast extensions or a Raycast export at any time." : {
+    "Use Backup to import a Raycast export and Extensions for built Raycast extensions." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne jederzeit „Erweiterungen“, um fertige Raycast-Erweiterungen oder einen Raycast-Export zu importieren."
+            "value" : "Nutze Backup, um einen Raycast-Export zu importieren, und Erweiterungen für gebaute Raycast-Erweiterungen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Extensiones en cualquier momento para importar extensiones Raycast compiladas o una exportación de Raycast."
+            "value" : "Usa Copia de seguridad para importar una exportación de Raycast y Extensiones para las extensiones de Raycast compiladas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Extensions à tout moment pour importer des extensions Raycast compilées ou une exportation Raycast."
+            "value" : "Utilisez Sauvegarde pour importer une exportation Raycast et Extensions pour les extensions Raycast compilées."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "いつでも「拡張機能」を開いて、ビルド済みのRaycast拡張機能やRaycastのエクスポートをインポートできます。"
+            "value" : "Raycast のエクスポートはバックアップ、ビルド済みの Raycast 拡張機能は拡張機能からインポートしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "언제든지 확장 기능을 열어 빌드된 Raycast 확장 기능이나 Raycast 내보내기 파일을 가져오세요."
+            "value" : "Raycast 내보내기는 백업에서, 빌드된 Raycast 확장 기능은 확장 프로그램에서 가져오세요."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra Extensões a qualquer momento para importar extensões Raycast compiladas ou uma exportação do Raycast."
+            "value" : "Use Backup para importar uma exportação do Raycast e Extensões para extensões Raycast compiladas."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В любой момент откройте «Расширения», чтобы импортировать готовые расширения Raycast или экспорт Raycast."
+            "value" : "Используйте Резервная копия для импорта экспорта Raycast и Расширения для собранных расширений Raycast."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "随时打开“扩展”即可导入已构建的 Raycast 扩展或 Raycast 导出文件。"
+            "value" : "请在备份中导入 Raycast 导出文件，在扩展中导入已构建的 Raycast 扩展。"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Extensions to import built Raycast extensions or a Raycast export at any time."
+            "value" : "Use Backup to import a Raycast export and Extensions for built Raycast extensions."
           }
         }
       }
