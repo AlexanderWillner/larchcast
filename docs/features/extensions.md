@@ -863,8 +863,10 @@ Both receive `props.arguments` and `props.launchType`. A `no-view` command decla
 `menu-bar` commands render native menu extras with the lifecycle described above.
 Launch contexts also carry JSON `props.launchContext`.
 
-Measured against the 37 extensions installed in a real Raycast on the development machine: **32
-extensions / 114 of 147 view commands** boot and render. `Scripts/raycast-runtime/test.mjs <dir>` reproduces that measurement.
+The pinned compatibility corpus in [`compat/`](../../compat/README.md) measures the committed runtime
+against open-source extensions at exact commits. `./Scripts/compat/run.sh` regenerates the measured
+baseline and per-extension matrix in [`docs/COMPATIBILITY.md`](../COMPATIBILITY.md); a command
+counts only when that run renders it.
 
 ## What isn't supported yet
 

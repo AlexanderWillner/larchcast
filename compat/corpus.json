@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "extensions": [
+    {
+      "id": "raycast/extensions:extensions/ai-code-namer",
+      "name": "ai-code-namer",
+      "title": "AI Code Namer",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/ai-code-namer",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "name-variable",
+        "name-function",
+        "name-class",
+        "name-constant",
+        "name-type",
+        "name-file",
+        "name-module",
+        "name-enum",
+        "name-folder"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/arc",
+      "name": "arc",
+      "title": "Arc",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/arc",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "search-history",
+        "search-spaces",
+        "search-tabs",
+        "search-space-tabs",
+        "search-downloads",
+        "search"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/base64-to-file",
+      "name": "base64-to-file",
+      "title": "Base64 to File",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/base64-to-file",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "index"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/beeper",
+      "name": "beeper",
+      "title": "Beeper Desktop",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/beeper",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "chat",
+        "unread-chats",
+        "awaiting-reply",
+        "contacts",
+        "search-messages",
+        "list-accounts"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/bit-parser",
+      "name": "bit-parser",
+      "title": "Bit Parser",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/bit-parser",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "parse-bit"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/boltai",
+      "name": "boltai",
+      "title": "BoltAI",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/boltai",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "ask",
+        "run-workflow",
+        "search-prompts"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/chainscope",
+      "name": "chainscope",
+      "title": "ChainScope",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/chainscope",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "decode",
+        "convert-units",
+        "hash-selector",
+        "search-explorer",
+        "search-tokens",
+        "search-chains",
+        "manage-networks"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/chmod-lookup",
+      "name": "chmod-lookup",
+      "title": "Chmod Lookup",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/chmod-lookup",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "chmod"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/choose-a-license",
+      "name": "choose-a-license",
+      "title": "Choose a License",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/choose-a-license",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "index"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/deduplicator",
+      "name": "deduplicator",
+      "title": "Deduplicator",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/deduplicator",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "deduplicator"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/golden-ratio",
+      "name": "golden-ratio",
+      "title": "Golden Ratio",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/golden-ratio",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "golden-ratio",
+        "silver-ratio"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/percentage-calculator",
+      "name": "percentage-calculator",
+      "title": "Percentage Calculator",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/percentage-calculator",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "percentage-calculator"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/plexamp",
+      "name": "plexamp",
+      "title": "Plexamp",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/plexamp",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "browse-media",
+        "player-controls",
+        "plexamp-status",
+        "disconnect-from-plex",
+        "change-plex-library",
+        "search-tracks",
+        "recently-played"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/qrdx-raycast",
+      "name": "qrdx-raycast",
+      "title": "QRdx",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/qrdx-raycast",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "generate-qr",
+        "saved-qrs",
+        "ai-generate",
+        "dynamic-codes",
+        "create-dynamic-code"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/ratio-calculator",
+      "name": "ratio-calculator",
+      "title": "Ratio Calculator",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/ratio-calculator",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "calculate-ratio"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/raycast-anime",
+      "name": "raycast-anime",
+      "title": "AniMe",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/raycast-anime",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "search-anime",
+        "current-season",
+        "todays-episodes",
+        "last-7-days",
+        "watchlist"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/raycast-arcade",
+      "name": "raycast-arcade",
+      "title": "Raycast Arcade",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/raycast-arcade",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "tetris",
+        "dino",
+        "wordle",
+        "snake",
+        "game2048",
+        "search"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/raycast-explorer",
+      "name": "raycast-explorer",
+      "title": "Raycast Explorer",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/raycast-explorer",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "explore-prompts",
+        "explore-presets",
+        "explore-quicklinks",
+        "explore-themes",
+        "explore-snippets"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/reading-time",
+      "name": "reading-time",
+      "title": "Reading Time",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/reading-time",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "clipboard-reading-time"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/reassign",
+      "name": "reassign",
+      "title": "Reassign",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/reassign",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "agenda",
+        "add",
+        "ask",
+        "inbox",
+        "search"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/search-browser",
+      "name": "search-browser",
+      "title": "Search Browser",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/search-browser",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "search",
+        "search-tabs",
+        "close-tabs",
+        "search-bookmarks",
+        "search-history"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/send-ai",
+      "name": "send-ai",
+      "title": "SendAI",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/send-ai",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "buy-token",
+        "transfer-spl",
+        "get-wallet",
+        "sell-token",
+        "get-token-overview",
+        "get-trending-tokens",
+        "get-portfolio",
+        "create-dca",
+        "create-limit-order",
+        "show-limit-orders",
+        "show-dca-orders",
+        "launch-token",
+        "transaction-history"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/spell",
+      "name": "spell",
+      "title": "Spell",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/spell",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "index"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/string-formatter",
+      "name": "string-formatter",
+      "title": "String Formatter",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/string-formatter",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "format-string"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/sublime",
+      "name": "sublime",
+      "title": "Sublime",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/sublime",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "save-link",
+        "save-file",
+        "search-library",
+        "search-collections",
+        "see-related",
+        "save-text"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/tabletop-dice-roller",
+      "name": "tabletop-dice-roller",
+      "title": "Tabletop Dice Roller",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/tabletop-dice-roller",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "dice-roll"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/tailscale",
+      "name": "tailscale",
+      "title": "Tailscale",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/tailscale",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "devices",
+        "my-devices",
+        "services",
+        "account-switcher",
+        "exit",
+        "netcheck",
+        "doctor"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/teak-raycast",
+      "name": "teak-raycast",
+      "title": "Teak",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/teak-raycast",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "quick-save",
+        "search-cards",
+        "favorites",
+        "tags",
+        "folders",
+        "random-cards",
+        "find-similar"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/time",
+      "name": "time",
+      "title": "Time",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/time",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "index"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/twelfth",
+      "name": "twelfth",
+      "title": "Twelfth",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/twelfth",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "today",
+        "search-products",
+        "projects"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/unify-path-separator",
+      "name": "unify-path-separator",
+      "title": "Unify Path Separator",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/unify-path-separator",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "unify-path-separators-in-clipboard"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/uptime",
+      "name": "uptime",
+      "title": "Uptime",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/uptime",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "index"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/url-designer",
+      "name": "url-designer",
+      "title": "URL Designer",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/url-designer",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "create-prompt"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/wimsta",
+      "name": "wimsta",
+      "title": "WIMSTA Body Calculators",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/wimsta",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "bmi",
+        "body-fat",
+        "tdee",
+        "ideal-weight",
+        "protein",
+        "water",
+        "max-heart-rate"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/window-layouts",
+      "name": "window-layouts",
+      "title": "Window Layouts",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/window-layouts",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "create-custom-layout",
+        "custom-layouts",
+        "pick-layout",
+        "save-layout",
+        "restore-layout"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/xcode",
+      "name": "xcode",
+      "title": "Xcode",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/xcode",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "search-recent-projects.command",
+        "show-swift-package-dependencies.command",
+        "search-recent-builds.command",
+        "list-apple-devices.command",
+        "manage-runtimes.command",
+        "manage-simulators.command",
+        "search-xcode-releases.command",
+        "add-swift-package.command",
+        "create-swift-package.command",
+        "create-swift-playground.command",
+        "search-code-snippets.command",
+        "create-code-snippet.command"
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/xkcd-password-generator",
+      "name": "xkcd-password-generator",
+      "title": "XKCD Password Generator",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/xkcd-password-generator",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "viewCommands": [
+        "index"
+      ]
+    }
+  ]
+}
