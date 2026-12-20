@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Alexander Willner and contributors. AGPL-3.0-or-later.
-"""Read-only link, SEO, accessibility and local-asset check for website/."""
+"""Read-only link, SEO, accessibility and local-asset check for the English website/."""
 from __future__ import annotations
 
 import re
@@ -11,37 +11,42 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://larchcast.netcee.de"
+SITE = "https://www.larchcast.app"
 CURRENT_YEAR = "2026"
-LANGS = ("de", "en")
 FORK_LINKS = (
     "https://tinycast.dev",
     "https://www.raycast.com",
     "https://www.alfredapp.com",
 )
-PAGE_KEYS = (
-    "home", "features", "install", "compatibility", "docs", "changelog",
-    "support", "contributing", "privacy", "imprint",
-)
-SLUGS = {
-    "home": ("", ""),
-    "features": ("features/", "features/"),
-    "install": ("install/", "install/"),
-    "compatibility": ("compatibility/", "compatibility/"),
-    "docs": ("docs/", "docs/"),
-    "changelog": ("changelog/", "changelog/"),
-    "support": ("support/", "support/"),
-    "contributing": ("contributing/", "contributing/"),
-    "privacy": ("datenschutz/", "privacy/"),
-    "imprint": ("impressum/", "imprint/"),
+PAGES = {
+    "home": "/",
+    "features": "/features/",
+    "install": "/install/",
+    "compatibility": "/compatibility/",
+    "docs": "/docs/",
+    "changelog": "/changelog/",
+    "support": "/support/",
+    "contributing": "/contributing/",
+    "privacy": "/privacy/",
+    "imprint": "/imprint/",
 }
 REQUIRED_FILES = (
     "index.html", "404.html", "robots.txt", "sitemap.xml", "_headers",
     "_redirects", "favicon.ico", "favicon.svg", "favicon-16x16.png",
-    "favicon-32x32.png", "apple-touch-icon.png", "og.png", "og-en.png",
+    "favicon-32x32.png", "apple-touch-icon.png", "og-en.png",
     "assets/site.css", "assets/site.js", "assets/theme-init.js",
     "assets/mark.svg", "assets/app-icon.png",
     "assets/palette-compact.svg", "assets/palette-expanded.svg",
+)
+REQUIRED_REDIRECTS = (
+    "/de / 301",
+    "/de/* /:splat 301",
+    "/en / 301",
+    "/en/* /:splat 301",
+    "/datenschutz /privacy/ 301",
+    "/datenschutz/* /privacy/ 301",
+    "/impressum /imprint/ 301",
+    "/impressum/* /imprint/ 301",
 )
 
 errors: list[str] = []
@@ -56,13 +61,9 @@ def check(condition: bool, message: str) -> None:
         errors.append(message)
 
 
-def page_url(lang: str, key: str) -> str:
-    slug = SLUGS[key][0 if lang == "de" else 1]
-    return ("/" if lang == "de" else "/en/") + slug
-
-
-def page_file(lang: str, key: str) -> Path:
-    return ROOT / page_url(lang, key).lstrip("/") / "index.html"
+def page_file(key: str) -> Path:
+    path = PAGES[key].lstrip("/")
+    return ROOT / path / "index.html" if path else ROOT / "index.html"
 
 
 def url_to_file(path: str) -> Path | None:
@@ -97,9 +98,11 @@ class PageParser(HTMLParser):
         self.has_skip = False
         self.title = ""
         self._in_title = False
+        self._in_script = False
         self._heading_level: int | None = None
         self._heading_text: list[str] = []
         self._text: list[str] = []
+        self._all_text: list[str] = []
         self._in_main = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -121,6 +124,9 @@ class PageParser(HTMLParser):
             self.scripts.append(data)
             if not data.get("src"):
                 self.script_without_src += 1
+            self._in_script = True
+        elif tag == "style":
+            self._in_script = True
         elif tag == "img":
             self.images.append(data)
             self.links.append((tag, "src", data.get("src", "")))
@@ -139,6 +145,8 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self._in_title = False
+        elif tag in ("script", "style"):
+            self._in_script = False
         elif tag == "main":
             self._in_main = False
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6") and self._heading_level:
@@ -150,6 +158,8 @@ class PageParser(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._in_title:
             self.title += data
+        if not self._in_script:
+            self._all_text.append(data)
         if self._heading_level is not None:
             self._heading_text.append(data)
         if self._in_main:
@@ -159,6 +169,10 @@ class PageParser(HTMLParser):
     def main_text(self) -> str:
         return " ".join("".join(self._text).split())
 
+    @property
+    def visible_text(self) -> str:
+        return " ".join("".join(self._all_text).split())
+
 
 def parse_html(path: Path) -> PageParser:
     parser = PageParser()
@@ -166,26 +180,18 @@ def parse_html(path: Path) -> PageParser:
     return parser
 
 
-def canonical_url_for(path: Path) -> str:
-    rel = path.relative_to(ROOT)
-    if rel.name == "index.html":
-        rel = rel.parent
-        suffix = "/" if str(rel) != "." else "/"
-        return SITE + "/" + (str(rel).replace(".", "") + suffix if str(rel) != "." else "")
-    return SITE + "/" + str(rel)
-
-
 def main() -> int:
     for required in REQUIRED_FILES:
         check((ROOT / required).is_file(), f"missing required site file: {required}")
+    for removed in ("en", "datenschutz", "impressum"):
+        check(not (ROOT / removed).exists(), f"legacy directory still exists: {removed}/")
 
     pages: list[Path] = []
-    for key in PAGE_KEYS:
-        for lang in LANGS:
-            path = page_file(lang, key)
-            check(path.is_file(), f"missing page: {path.relative_to(ROOT)}")
-            if path.is_file():
-                pages.append(path)
+    for key in PAGES:
+        path = page_file(key)
+        check(path.is_file(), f"missing page: {path.relative_to(ROOT)}")
+        if path.is_file():
+            pages.append(path)
     pages.append(ROOT / "404.html")
 
     parsed: dict[Path, PageParser] = {}
@@ -196,8 +202,7 @@ def main() -> int:
         p = parse_html(path)
         parsed[path] = p
         is_404 = rel == "404.html"
-        expected_lang = "en" if rel.startswith("en/") else "de"
-        check(p.html_lang == expected_lang, f"{rel}: html lang is {p.html_lang!r}, expected {expected_lang!r}")
+        check(p.html_lang == "en", f"{rel}: html lang is {p.html_lang!r}, expected 'en'")
         check(bool(p.title.strip()), f"{rel}: missing title")
         check(len(p.main_ids) == 1 and p.main_ids[0] == "main", f"{rel}: main needs id=main once")
         check(p.has_skip, f"{rel}: missing skip link")
@@ -210,20 +215,29 @@ def main() -> int:
         raw = path.read_text(encoding="utf-8")
         check(CURRENT_YEAR in raw, f"{rel}: current copyright year {CURRENT_YEAR} not in content")
         check("2025" not in raw and "© 2024" not in raw, f"{rel}: stale copyright year found")
-        check(not re.search(r"app\s*store|storekit", raw, re.I),
-              f"{rel}: store reference found")
+        check(not re.search(r"app\s*store|storekit", raw, re.I), f"{rel}: store reference found")
         check(not re.search(r"fork (von|of) Tinycast v?\d", raw, re.I),
               f"{rel}: fork wording still carries a Tinycast version")
         check("Original-App-Icon" not in raw and "Original app icon" not in raw,
               f"{rel}: unexplained Original-Icon caption found")
-        if rel not in ("compatibility/index.html", "en/compatibility/index.html",
-                       "changelog/index.html", "en/changelog/index.html"):
+        if rel not in ("compatibility/index.html", "changelog/index.html"):
             check("v0.22.0" not in raw, f"{rel}: Tinycast version in fork branding")
-        lineage_phrase = "einer Alternative primär zu" if expected_lang == "de" else "an alternative primarily to"
-        check(lineage_phrase in raw, f"{rel}: missing Tinycast alternative wording")
+        check("an alternative primarily to" in raw, f"{rel}: missing Tinycast alternative wording")
         all_hrefs = [v for tag, attr, v in p.links if tag == "a" and attr == "href"]
         for url in FORK_LINKS:
             check(url in all_hrefs, f"{rel}: missing lineage link {url}")
+        check("app launcher for macos – like raycast or alfred" in raw.lower(),
+              f"{rel}: missing app launcher comparison to Raycast and Alfred")
+        check("open for user contributions" in raw.lower(),
+              f"{rel}: missing open user contributions wording")
+        check("hreflang" not in raw, f"{rel}: language alternate markup remains")
+        check('class="lang-switch"' not in raw, f"{rel}: language switch remains")
+        check('href="/en' not in raw and 'href="/de' not in raw, f"{rel}: legacy language link remains")
+        check("Netcee" not in raw, f"{rel}: Netcee brand mention remains in HTML")
+        check("larchcast.netcee.de" not in raw, f"{rel}: old site URL remains")
+        visible = p.visible_text.lower()
+        check("netcee.de" not in visible, f"{rel}: Netcee domain remains in visible text")
+        check("info@netcee.de" not in visible, f"{rel}: Netcee email remains in visible text")
 
         metas = {m.get("name") or m.get("property"): m.get("content", "") for m in p.meta}
         check(bool(metas.get("description")), f"{rel}: missing meta description")
@@ -234,66 +248,45 @@ def main() -> int:
         if not is_404:
             canonical_links = [m.get("href", "") for m in p.links_meta if m.get("rel") == "canonical"]
             check(len(canonical_links) == 1, f"{rel}: expected one canonical, got {len(canonical_links)}")
-            expected_canonical = canonical_url_for(path)
+            expected_path = None
+            for key, path_value in PAGES.items():
+                if page_file(key) == path:
+                    expected_path = path_value
+                    break
+            expected_canonical = SITE + (expected_path or "/")
             check(canonical_links == [expected_canonical], f"{rel}: canonical {canonical_links} != {expected_canonical}")
             for link in canonical_links:
                 check(not link.endswith(".html") and "index.html" not in link, f"{rel}: canonical contains .html: {link}")
-
-            alt_map = {}
-            for m in p.links_meta:
-                if m.get("rel") == "alternate" and m.get("hreflang"):
-                    alt_map[m["hreflang"]] = m.get("href", "")
-            # Find the page key and language from the URL.
-            url_path = canonical_url_for(path).removeprefix(SITE)
-            lang = "en" if url_path.startswith("/en/") else "de"
-            key = None
-            for candidate in PAGE_KEYS:
-                if page_url(lang, candidate) == url_path:
-                    key = candidate
-                    break
-            check(key is not None, f"{rel}: unknown page URL {url_path}")
-            if key:
-                de_url = SITE + page_url("de", key)
-                en_url = SITE + page_url("en", key)
-                check(alt_map.get("de") == de_url, f"{rel}: hreflang de wrong: {alt_map.get('de')}")
-                check(alt_map.get("en") == en_url, f"{rel}: hreflang en wrong: {alt_map.get('en')}")
-                check(alt_map.get("x-default") == de_url, f"{rel}: hreflang x-default wrong: {alt_map.get('x-default')}")
-                check(metas.get("og:url") == expected_canonical, f"{rel}: og:url wrong")
-                expected_image = "og.png" if lang == "de" else "og-en.png"
-                check(metas.get("og:image") == f"{SITE}/{expected_image}", f"{rel}: og:image wrong: {metas.get('og:image')}")
-                expected_locale = "de_DE" if lang == "de" else "en_US"
-                check(metas.get("og:locale") == expected_locale, f"{rel}: og:locale wrong")
-                check(metas.get("og:type") == "website", f"{rel}: og:type missing/wrong")
-                check(bool(metas.get("og:title")), f"{rel}: og:title missing")
-                check(bool(metas.get("og:description")), f"{rel}: og:description missing")
-                check(metas.get("og:image:width") == "1200" and metas.get("og:image:height") == "630", f"{rel}: og:image size wrong")
-                check(bool(metas.get("og:image:alt")), f"{rel}: og:image:alt missing")
-                check(metas.get("twitter:card") == "summary_large_image", f"{rel}: twitter:card missing")
-                check(bool(metas.get("twitter:image")), f"{rel}: twitter:image missing")
-                central = "https://netcee.de/datenschutz" if lang == "de" else "https://netcee.de/privacy"
-                hrefs = [v for tag, attr, v in p.links if tag == "a" and attr == "href"]
-                check(central in hrefs, f"{rel}: missing central privacy link {central}")
-                check("mailto:info@netcee.de" in hrefs, f"{rel}: missing contact email link")
-                local_privacy = page_url(lang, "privacy")
-                local_imprint = page_url(lang, "imprint")
-                check(local_privacy in hrefs, f"{rel}: missing local privacy link {local_privacy}")
-                check(local_imprint in hrefs, f"{rel}: missing local imprint link {local_imprint}")
-                other_lang = "en" if lang == "de" else "de"
-                check(page_url(other_lang, key) in hrefs, f"{rel}: missing language switch link")
-                # Self-link to current page in nav is expected; link to central privacy must be https.
-                check("http://" not in path.read_text(encoding="utf-8"), f"{rel}: insecure http:// URL in page")
+            check(not any(m.get("rel") == "alternate" and m.get("hreflang") for m in p.links_meta),
+                  f"{rel}: hreflang alternate link remains")
+            check(metas.get("og:url") == expected_canonical, f"{rel}: og:url wrong")
+            check(metas.get("og:image") == f"{SITE}/og-en.png", f"{rel}: og:image wrong: {metas.get('og:image')}")
+            check(metas.get("og:locale") == "en_US", f"{rel}: og:locale wrong")
+            check("og:locale:alternate" not in metas, f"{rel}: og:locale:alternate remains")
+            check(metas.get("og:type") == "website", f"{rel}: og:type missing/wrong")
+            check(bool(metas.get("og:title")), f"{rel}: og:title missing")
+            check(bool(metas.get("og:description")), f"{rel}: og:description missing")
+            check(metas.get("og:image:width") == "1200" and metas.get("og:image:height") == "630", f"{rel}: og:image size wrong")
+            check(bool(metas.get("og:image:alt")), f"{rel}: og:image:alt missing")
+            check(metas.get("twitter:card") == "summary_large_image", f"{rel}: twitter:card missing")
+            check(metas.get("twitter:image") == f"{SITE}/og-en.png", f"{rel}: twitter:image wrong")
+            central = "https://netcee.de/privacy"
+            check(central in all_hrefs, f"{rel}: missing central privacy link {central}")
+            check("mailto:info@netcee.de" in all_hrefs, f"{rel}: missing contact email link")
+            check("/privacy/" in all_hrefs, f"{rel}: missing local privacy link")
+            check("/imprint/" in all_hrefs, f"{rel}: missing local imprint link")
+            check("http://" not in raw, f"{rel}: insecure http:// URL in page")
         else:
             check(metas.get("robots") == "noindex", "404.html: missing noindex")
-            hrefs = [v for tag, attr, v in p.links if tag == "a" and attr == "href"]
-            check("https://netcee.de/datenschutz" in hrefs and "https://netcee.de/privacy" in hrefs, "404.html: missing central privacy links")
+            check("https://netcee.de/privacy" in all_hrefs, "404.html: missing central privacy link")
+            check("mailto:info@netcee.de" in all_hrefs, "404.html: missing contact email link")
+            check("/privacy/" in all_hrefs and "/imprint/" in all_hrefs, "404.html: missing local legal links")
 
-        # Images carry alt, width and height.
         for img in p.images:
             check("alt" in img, f"{rel}: img without alt: {img.get('src')}")
             check(bool(img.get("width")) and bool(img.get("height")), f"{rel}: img without dimensions: {img.get('src')}")
             check(not img.get("src", "").startswith("http"), f"{rel}: remote image: {img.get('src')}")
 
-        # Scripts and stylesheets stay local.
         for script in p.scripts:
             src = script.get("src", "")
             if src:
@@ -303,13 +296,12 @@ def main() -> int:
                 href = m.get("href", "")
                 check(href.startswith("/"), f"{rel}: non-local stylesheet: {href}")
 
-        # Internal links and fragments.
         for tag, attr, value in p.links:
             if not value or value.startswith(("mailto:", "tel:", "data:")):
                 continue
             split = urlsplit(value)
             if split.scheme in ("http", "https"):
-                check(value.startswith("https://") or value == SITE + page_url(expected_lang, "home") or value.startswith(SITE),
+                check(value.startswith("https://") or value.startswith(SITE),
                       f"{rel}: insecure external link {value}")
                 if value.startswith(SITE):
                     target = url_to_file(split.path)
@@ -326,7 +318,6 @@ def main() -> int:
                 if split.fragment and target and target.is_file():
                     target_parser = parsed.get(target) or parse_html(target)
                     check(split.fragment in target_parser.ids, f"{rel}: missing fragment #{split.fragment} in {value}")
-            # Check that href to local paths uses trailing slash for directories.
 
     for title, rels in titles.items():
         check(len(rels) == 1, f"duplicate title {title!r} in {rels}")
@@ -334,28 +325,21 @@ def main() -> int:
         if desc:
             check(len(rels) == 1, f"duplicate meta description in {rels}")
 
-    # Sitemap parity.
+    sitemap_text = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    check("hreflang" not in sitemap_text, "sitemap still contains hreflang alternates")
     sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
-    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
-    locs = {}
-    for url in sitemap.findall("sm:url", ns):
-        loc = url.findtext("sm:loc", default="", namespaces=ns)
-        check(loc not in locs, f"sitemap: duplicate loc {loc}")
-        alts = {l.attrib.get("hreflang"): l.attrib.get("href") for l in url.findall("xhtml:link", ns)}
-        locs[loc] = alts
-    expected_locs = {SITE + page_url(lang, key) for key in PAGE_KEYS for lang in LANGS}
-    check(set(locs) == expected_locs, f"sitemap URLs differ: extra={set(locs)-expected_locs}, missing={expected_locs-set(locs)}")
-    for key in PAGE_KEYS:
-        de_url = SITE + page_url("de", key)
-        en_url = SITE + page_url("en", key)
-        for loc in (de_url, en_url):
-            alts = locs.get(loc, {})
-            check(alts.get("de") == de_url, f"sitemap {loc}: de alternate wrong")
-            check(alts.get("en") == en_url, f"sitemap {loc}: en alternate wrong")
-            check(alts.get("x-default") == de_url, f"sitemap {loc}: x-default alternate wrong")
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = [url.findtext("sm:loc", default="", namespaces=ns) for url in sitemap.findall("sm:url", ns)]
+    expected_locs = [SITE + path for path in PAGES.values()]
+    check(len(locs) == len(set(locs)), "sitemap: duplicate loc")
+    check(set(locs) == set(expected_locs), f"sitemap URLs differ: extra={set(locs)-set(expected_locs)}, missing={set(expected_locs)-set(locs)}")
 
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-    check("Sitemap: https://larchcast.netcee.de/sitemap.xml" in robots, "robots.txt does not name the sitemap")
+    check(f"Sitemap: {SITE}/sitemap.xml" in robots, "robots.txt does not name the sitemap")
+
+    redirects = (ROOT / "_redirects").read_text(encoding="utf-8").splitlines()
+    for rule in REQUIRED_REDIRECTS:
+        check(rule in redirects, f"_redirects missing rule: {rule}")
 
     headers = (ROOT / "_headers").read_text(encoding="utf-8")
     for required in ("Content-Security-Policy:", "default-src 'self'", "script-src 'self'",
@@ -396,33 +380,20 @@ def main() -> int:
         gaps = [round(apexes[i + 1] - apexes[i], 6) for i in range(len(apexes) - 1)]
         check(len(set(gaps)) == 1, "mark.svg bough spacing is not equal")
 
-    # Required page topics are present in both languages.
     keyword_expectations = {
-        ("de", "install"): ("Homebrew", "brew install --cask larchcast", "Quellcode"),
-        ("en", "install"): ("Homebrew", "brew install --cask larchcast", "source"),
-        ("de", "compatibility"): ("32 von 37", "114 von 147", "Larchcast-Messung", "ausstehend"),
-        ("en", "compatibility"): ("32 of 37", "114 of 147", "Larchcast measurement", "pending"),
-        ("de", "privacy"): ("netcee.de/datenschutz", "localStorage", "Telemetrie"),
-        ("en", "privacy"): ("netcee.de/privacy", "localStorage", "telemetry"),
-        ("de", "imprint"): ("Alexander Willner", "DE356813929", "Fork von Tinycast (tinycast.dev)", "Alternative primär zu Raycast (raycast.com)", "aber auch zu Alfred (alfredapp.com)"),
-        ("en", "imprint"): ("Alexander Willner", "DE356813929", "fork of Tinycast (tinycast.dev)", "alternative primarily to Raycast (raycast.com)", "but also to Alfred (alfredapp.com)"),
-        ("de", "support"): ("GitHub", "Sicherheit"),
-        ("en", "support"): ("GitHub", "Security"),
-        ("de", "contributing"): ("DCO", "AGPL-3.0-or-later"),
-        ("en", "contributing"): ("DCO", "AGPL-3.0-or-later"),
-        ("de", "docs"): ("Migration", "AGPL-3.0-or-later"),
-        ("en", "docs"): ("Migration", "AGPL-3.0-or-later"),
-        ("de", "changelog"): ("0.1.0", "Tinycast v0.22.0"),
-        ("en", "changelog"): ("0.1.0", "Tinycast v0.22.0"),
-        ("de", "features"): ("Raycast-Erweiterungen", "iCloud"),
-        ("en", "features"): ("Raycast extensions", "iCloud"),
-        ("de", "home"): ("Unter 100 MB RAM", "Von Raycast umziehen", "Die Palette in zwei Größen", "Auch an Bord", "Fork von Tinycast (tinycast.dev)", "Alternative primär zu Raycast (raycast.com)", "aber auch zu Alfred (alfredapp.com)"),
-        ("en", "home"): ("Under 100 MB RAM", "Move over from Raycast", "The palette in two sizes", "Also included", "fork of Tinycast (tinycast.dev)", "alternative primarily to Raycast (raycast.com)", "but also to Alfred (alfredapp.com)"),
-        ("de", "docs"): ("Erste Schritte", "Ein Kürzel zuerst lernen"),
-        ("en", "docs"): ("Getting started", "Learn one shortcut first"),
+        "install": ("Homebrew", "brew install --cask larchcast", "source"),
+        "compatibility": ("32 of 37", "114 of 147", "Larchcast measurement", "pending"),
+        "privacy": ("localStorage", "telemetry", "Central privacy policy"),
+        "imprint": ("Alexander Willner", "DE356813929", "fork of Tinycast (tinycast.dev)", "alternative primarily to Raycast (raycast.com)", "but also to Alfred (alfredapp.com)"),
+        "support": ("GitHub", "Security"),
+        "contributing": ("DCO", "AGPL-3.0-or-later"),
+        "docs": ("Migration", "AGPL-3.0-or-later", "Getting started", "Learn one shortcut first"),
+        "changelog": ("0.1.0", "Tinycast v0.22.0"),
+        "features": ("Raycast extensions", "iCloud"),
+        "home": ("Under 100 MB RAM", "Move over from Raycast", "The palette in two sizes", "Also included", "fork of Tinycast (tinycast.dev)", "alternative primarily to Raycast (raycast.com)", "but also to Alfred (alfredapp.com)", "app launcher for your Mac – like Raycast or Alfred", "with Raycast extensions and open for user contributions", "as many Raycast extensions as possible", "community-driven"),
     }
-    for (lang, key), words in keyword_expectations.items():
-        path = page_file(lang, key)
+    for key, words in keyword_expectations.items():
+        path = page_file(key)
         p = parsed[path]
         for word in words:
             check(word in p.main_text, f"{path.relative_to(ROOT)}: expected topic text {word!r}")

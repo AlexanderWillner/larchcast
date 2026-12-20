@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dokumentation – Larchcast</title>
-  <meta name="description" content="Dokumentation zu Installation, Migration aus Tinycast, Raycast, Alfred und Pipcast, Erweiterungen, Netzwerk, Entwicklung und AGPL-Lizenz.">
+  <title>Documentation – Larchcast</title>
+  <meta name="description" content="Documentation for installation, migration from Tinycast, Raycast, Alfred and Pipcast, extensions, networking, development and the AGPL licence.">
   <meta name="theme-color" content="#faf9fd" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d0b13" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -13,53 +13,45 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="canonical" href="https://larchcast.netcee.de/docs/">
-  <link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/docs/">
-  <link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/docs/">
-  <link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/docs/">
+  <link rel="canonical" href="https://www.larchcast.app/docs/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Larchcast">
-  <meta property="og:title" content="Dokumentation – Larchcast">
-  <meta property="og:description" content="Dokumentation zu Installation, Migration aus Tinycast, Raycast, Alfred und Pipcast, Erweiterungen, Netzwerk, Entwicklung und AGPL-Lizenz.">
-  <meta property="og:url" content="https://larchcast.netcee.de/docs/">
-  <meta property="og:image" content="https://larchcast.netcee.de/og.png">
+  <meta property="og:title" content="Documentation – Larchcast">
+  <meta property="og:description" content="Documentation for installation, migration from Tinycast, Raycast, Alfred and Pipcast, extensions, networking, development and the AGPL licence.">
+  <meta property="og:url" content="https://www.larchcast.app/docs/">
+  <meta property="og:image" content="https://www.larchcast.app/og-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Larchcast – drei Äste bilden eine Lärche über einem Stamm, umgeben von Signalringen.">
-  <meta property="og:locale" content="de_DE">
-  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image:alt" content="Larchcast – three boughs form a larch tree above a trunk, surrounded by signal rings.">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dokumentation – Larchcast">
-  <meta name="twitter:description" content="Dokumentation zu Installation, Migration aus Tinycast, Raycast, Alfred und Pipcast, Erweiterungen, Netzwerk, Entwicklung und AGPL-Lizenz.">
-  <meta name="twitter:image" content="https://larchcast.netcee.de/og.png">
-  <meta name="twitter:image:alt" content="Larchcast – drei Äste bilden eine Lärche über einem Stamm, umgeben von Signalringen.">
+  <meta name="twitter:title" content="Documentation – Larchcast">
+  <meta name="twitter:description" content="Documentation for installation, migration from Tinycast, Raycast, Alfred and Pipcast, extensions, networking, development and the AGPL licence.">
+  <meta name="twitter:image" content="https://www.larchcast.app/og-en.png">
+  <meta name="twitter:image:alt" content="Larchcast – three boughs form a larch tree above a trunk, surrounded by signal rings.">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/theme-init.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="Larchcast Startseite">
+      <a class="brand" href="/" aria-label="Larchcast Home">
         <img src="/assets/mark.svg" width="30" height="30" alt="">
         <span>Larchcast</span>
       </a>
-      <nav class="site-nav" aria-label="Hauptnavigation">
+      <nav class="site-nav" aria-label="Main navigation">
         <ul>
-          <li><a href="/features/">Funktionen</a></li>
-          <li><a href="/install/">Installieren</a></li>
-          <li><a href="/compatibility/">Kompatibilität</a></li>
-          <li><a href="/docs/" aria-current="page">Dokumentation</a></li>
-          <li><a href="/changelog/">Änderungen</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/install/">Install</a></li>
+          <li><a href="/compatibility/">Compatibility</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
           <li><a href="/support/">Support</a></li>
         </ul>
       </nav>
       <div class="controls">
-        <div class="lang-switch" role="group" aria-label="Sprache">
-        <a href="/docs/" lang="de" hreflang="de" aria-current="true">DE</a>
-        <a href="/en/docs/" lang="en" hreflang="en" aria-current="false">EN</a>
-        </div>
-        <button class="theme-toggle" type="button" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5 8.5 8.5 0 1 0 20.5 14.1Z"/></svg>
         </button>
@@ -68,128 +60,128 @@
   </header>
   <main id="main">
     <header class="page-header wrap">
-      <span class="eyebrow">Dokumentation</span>
-      <h1>Dokumentation</h1>
-      <p class="lead">Die ausführlichen technischen Dokumente liegen im Quellcode-Repository. Hier sind die Wege für Installation, Migration, Erweiterungen, Datenschutz und Entwicklung.</p>
+      <span class="eyebrow">Documentation</span>
+      <h1>Documentation</h1>
+      <p class="lead">The detailed technical documents live in the source repository. Here are the paths for installation, migration, extensions, privacy and development.</p>
     </header>
     <div class="prose narrow">
-      <h2 id="getting-started">Erste Schritte</h2>
-      <p>Larchcast lebt in der Menüleiste. Beim ersten Start führt dich eine kurze Einführung durch die wichtigsten Schritte; du kannst jeden überspringen und später unter <strong>Einstellungen → Allgemein → Einführung</strong> erneut öffnen.</p>
+      <h2 id="getting-started">Getting started</h2>
+      <p>Larchcast lives in the menu bar. On first launch a short welcome walks you through the key steps; you can skip any of them and reopen it later under <strong>Settings → General → Welcome guide</strong>.</p>
       <ol class="steps">
         <li>
-          <h3>Kürzel wählen</h3>
-          <p>Larchcast belegt keine Tastenkombination von selbst. Bis du ein Kürzel wählst, öffnest du den Launcher über das Menüleisten-Symbol oder indem du Larchcast erneut öffnest. Später änderst du es unter <strong>Einstellungen → Allgemein → Globale Kurzbefehle → Launcher anzeigen</strong>; viele nutzen <kbd>⌥Space</kbd> oder ein Doppeltippen wie <kbd>⌘</kbd>.</p>
+          <h3>Pick a shortcut</h3>
+          <p>Larchcast does not claim a key combination on its own. Until you choose one, open the launcher from the menu bar icon or by opening Larchcast again. Later you can change it under <strong>Settings → General → Global Shortcuts → Show Launcher</strong>; many people use <kbd>⌥Space</kbd> or a double tap such as <kbd>⌘</kbd>.</p>
         </li>
         <li>
-          <h3>Berechtigungen nur bei Bedarf</h3>
-          <p>Der Launcher selbst braucht keine Berechtigungen. Für das Einfügen in andere Apps fragt Larchcast nach Bedienungshilfen; weitere Rechte kommen erst, wenn du die passende Funktion nutzt.</p>
+          <h3>Allow permissions only when needed</h3>
+          <p>The launcher itself needs no permissions. To paste into another app Larchcast asks for Accessibility; further grants come only when you use the feature that needs them.</p>
         </li>
         <li>
-          <h3>Raycast-Daten übernehmen (optional)</h3>
-          <p>Wähle unter <strong>Einstellungen → Backup</strong> deinen <code>.rayconfig</code>-Export und gib die Passphrase ein. Gebaute Erweiterungen importierst du unter <strong>Einstellungen → Erweiterungen</strong>. Mehr unter <a href="#migration">Migration</a>.</p>
+          <h3>Bring your Raycast setup (optional)</h3>
+          <p>Choose your <code>.rayconfig</code> export under <strong>Settings → Backup</strong> and enter the passphrase. Import built extensions under <strong>Settings → Extensions</strong>. More under <a href="#migration">Migration</a>.</p>
         </li>
         <li>
-          <h3>Funktionen einschalten</h3>
-          <p>Viele Funktionen sind standardmäßig aus: Snippets, Quicklinks, Dateisuche, Notizen, Diktieren, Apple Shortcuts, Fensterverwaltung und eigene Befehle aktivierst du in den Einstellungen. So läuft nur, was du nutzt.</p>
+          <h3>Turn features on</h3>
+          <p>Many features are off by default: enable Snippets, Quicklinks, File Search, Notes, Dictation, Apple Shortcuts, Window Management and Custom Commands in Settings. That way only what you use runs.</p>
         </li>
       </ol>
-      <h3>Ein Kürzel zuerst lernen</h3>
-      <p>Alles passiert in einem Fenster: Tippen sucht, <kbd>Return</kbd> führt die Auswahl aus, <kbd>⌘K</kbd> zeigt alle Aktionen und <kbd>Esc</kbd> geht zurück. <kbd>⌘K</kbd> ist das wichtigste Kürzel, weil jeder Bildschirm dort seine Aktionen mit Kürzeln auflistet.</p>
+      <h3>Learn one shortcut first</h3>
+      <p>Everything happens in one window: type to search, <kbd>Return</kbd> acts on the selection, <kbd>⌘K</kbd> shows every action and <kbd>Esc</kbd> goes back. <kbd>⌘K</kbd> is the one to remember, because every screen lists its actions and shortcuts there.</p>
 
-      <h2 id="topics">Themen und weiterführende Dokumente</h2>
+      <h2 id="topics">Topics and further documents</h2>
       <div class="link-grid">
-  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/README.md"><strong>Entwicklung und Architektur</strong><span>Alle Dokumente, das Architekturmodell und die Regeln für Beiträge.</span></a>
-  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/extensions.md"><strong>Raycast-Erweiterungen</strong><span>Wie die JavaScriptCore-Laufzeit gebaute Erweiterungen ausführt.</span></a>
-  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/raycast-import.md"><strong>Raycast-Import</strong><span>Exporte importieren, Passphrase und was heute manuell passiert.</span></a>
-  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/backup.md"><strong>Backup und Wiederherstellung</strong><span>Was gesichert wird, was ein Backup enthält und wie du es einspielst.</span></a>
-  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/settings-file.md"><strong>Einstellungsdatei</strong><span>Optionales JSON-Spiegelbild der Einstellungen unter ~/.config/larchcast.</span></a>
-  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/updates.md"><strong>Updates</strong><span>Update-Prüfung, Kanäle, Signaturen und der Austausch beim Beenden.</span></a>
-  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/support.md"><strong>Support</strong><span>Wie der Support-Hinweis funktioniert und wann er erscheint.</span></a>
-  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/not-planned.md"><strong>Was nicht geplant ist</strong><span>Bewusste Entscheidungen und Funktionen, die Larchcast nicht baut.</span></a>
-  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/brand.md"><strong>Marke und Assets</strong><span>Icon-Quellen, Farben, Kanäle und die Generierung aller Marken-Assets.</span></a>
+  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/README.md"><strong>Development and architecture</strong><span>All documents, the architecture model and contribution rules.</span></a>
+  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/extensions.md"><strong>Raycast extensions</strong><span>How the JavaScriptCore runtime executes built extensions.</span></a>
+  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/raycast-import.md"><strong>Raycast import</strong><span>Importing exports, the passphrase and what works manually today.</span></a>
+  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/backup.md"><strong>Backup and restore</strong><span>What is backed up, what a backup contains and how to restore it.</span></a>
+  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/settings-file.md"><strong>Settings file</strong><span>Optional JSON mirror of settings at ~/.config/larchcast.</span></a>
+  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/updates.md"><strong>Updates</strong><span>Update checks, channels, signatures and the swap at quit.</span></a>
+  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/support.md"><strong>Support</strong><span>How the support prompt works and when it appears.</span></a>
+  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/not-planned.md"><strong>What is not planned</strong><span>Deliberate decisions and features Larchcast does not build.</span></a>
+  <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/brand.md"><strong>Brand and assets</strong><span>Icon sources, colours, channels and how all brand assets are generated.</span></a>
 </div>
-      <h2 id="migration">Migration und bestehende Daten</h2>
-      <p><strong>Heute:</strong> Larchcast löscht oder verändert keine Tinycast-, Raycast-, Alfred- oder Pipcast-Daten. Raycast-Exporte (<code>.rayconfig</code>) importierst du unter <strong>Einstellungen → Backup</strong>; verschlüsselte Exporte fragen einmal nach ihrer Passphrase. Gebaute Raycast-Erweiterungen importierst du unter <strong>Einstellungen → Erweiterungen</strong>.</p>
+      <h2 id="migration">Migration and existing data</h2>
+      <p><strong>Today:</strong> Larchcast never deletes or modifies Tinycast, Raycast, Alfred or Pipcast data. Import Raycast exports (<code>.rayconfig</code>) under <strong>Settings → Backup</strong>; encrypted exports ask once for their passphrase. Import built Raycast extensions under <strong>Settings → Extensions</strong>.</p>
       <div class="note">
-        <h3>Automatische Migration ist geplant, noch nicht gebaut</h3>
-        <p>Geplant ist ein automatischer Lauf beim ersten Start: Er findet Tinycast-Einstellungen und Support-Ordner, Raycast-Exporte und gebaute Erweiterungen, Alfred-Einstellungen samt Sync-Ordner sowie Pipcast-Daten und Backups. Er kopiert und führt Feld für Feld zusammen, nennt Konflikte in einer Zusammenfassung und lässt Originale unangetastet. Ein Marker sorgt dafür, dass er nur einmal läuft; in den Einstellungen lässt er sich erneut starten. Bis dieser Teil gebaut ist, bleibt der manuelle Import der Weg.</p>
+        <h3>Automatic migration is planned, not built yet</h3>
+        <p>The plan is one automatic first-launch run: it discovers Tinycast settings and support folders, Raycast exports and built extensions, Alfred preferences and their sync folder, and Pipcast data and backups. It copies and merges field by field, reports conflicts in one summary and never touches originals. A marker makes it run once; Settings can run it again. Until that part is built, manual import remains the path.</p>
       </div>
-      <h3>Was nicht mitwandern kann</h3>
+      <h3>What cannot move across</h3>
       <ul>
-        <li><strong>macOS-Berechtigungen</strong> (Bedienungshilfen, Eingabeüberwachung, Bildschirmaufnahme, Mikrofon, Kamera, Kalender, Erinnerungen, Automation) hängen an der Bundle-ID und müssen für Larchcast einmal neu erteilt werden.</li>
-        <li><strong>Schlüsselbund-Einträge</strong> wie KI-Schlüssel, eigene Header oder MCP-Geheimnisse können nicht zwischen Signatur-Teams gelesen werden und werden einmal neu eingetragen.</li>
-        <li><strong>Fähigkeiten-Schalter</strong> wie Snippet-Zuhören, Erweiterungen, Kalender, Kameravorschau, Schnellaktionen und Website-Symbole werden erst nach deiner Bestätigung wieder aktiviert.</li>
+        <li><strong>macOS permissions</strong> (Accessibility, Input Monitoring, Screen Recording, Microphone, Camera, Calendars, Reminders, Automation) belong to the bundle ID and must be granted once for Larchcast.</li>
+        <li><strong>Keychain items</strong> such as AI keys, custom headers or MCP secrets cannot be read across signing teams and must be entered once again.</li>
+        <li><strong>Capability switches</strong> such as snippet listening, extensions, calendar, camera preview, quick actions and website icons return only after your confirmation.</li>
       </ul>
 
-      <h2 id="network">Netzwerk und Datenschutz</h2>
-      <p>Die App arbeitet standardmäßig offline und sendet keine Telemetrie. Netzwerkzugriffe entstehen nur durch Funktionen, die du nutzt: die Update-Prüfung bei GitHub Releases, Wetterdaten von MET Norway mit eigenem User-Agent, KI-Anfragen an den von dir konfigurierten Anbieter sowie Verbindungen, die von dir installierte Raycast-Erweiterungen selbst aufbauen. Details stehen unter <a href="/datenschutz/">Datenschutz</a>.</p>
+      <h2 id="network">Network and privacy</h2>
+      <p>The app is offline by default and sends no telemetry. Network access comes only from features you use: the update check on GitHub Releases, weather from MET Norway with our own User-Agent, AI requests to the provider you configure, and connections made by Raycast extensions you install. See <a href="/privacy/">Privacy</a> for details.</p>
 
-      <h2 id="development">Entwicklung</h2>
-      <p>Der Fork nutzt Swift 6 mit vollständiger Concurrency-Prüfung, SwiftUI und AppKit, XcodeGen und keine dritten Abhängigkeiten. Die wichtigsten Dokumente:</p>
+      <h2 id="development">Development</h2>
+      <p>The fork uses Swift 6 with complete concurrency checking, SwiftUI and AppKit, XcodeGen and no third-party dependencies. Key documents:</p>
       <ul>
-        <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/development.md">development.md</a> – bauen, Debug-Kanal, Lint, Formatierung, Generatoren</li>
-        <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/architecture.md">architecture.md</a> – Schichten, Eigentümer und Prozessrollen</li>
-        <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/testing.md">testing.md</a> – Tests, Definition of Done und Speicherbudgets</li>
-        <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/release.md">release.md</a> – Paketierung, Signierung und Homebrew-Casks</li>
-        <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/signing.md">signing.md</a> – lokale selbstsignierte Identität und Release-Secrets</li>
+        <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/development.md">development.md</a> – build, dev channel, lint, formatting, generators</li>
+        <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/architecture.md">architecture.md</a> – layers, owners and process roles</li>
+        <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/testing.md">testing.md</a> – tests, definition of done and memory budgets</li>
+        <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/release.md">release.md</a> – packaging, signing and Homebrew casks</li>
+        <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/signing.md">signing.md</a> – local self-signed identity and release secrets</li>
       </ul>
-      <p class="small muted">Prüfungen: <code>./Scripts/check-branding.sh</code> und <code>./Scripts/preflight.sh</code> prüfen Marke, Website, Urheberrechtsjahr und Assets; <code>./Scripts/lint.sh</code> prüft Swift und Lokalisierungen.</p>
+      <p class="small muted">Checks: <code>./Scripts/check-branding.sh</code> and <code>./Scripts/preflight.sh</code> verify branding, website, copyright year and assets; <code>./Scripts/lint.sh</code> checks Swift and localisations.</p>
 
-      <h2 id="license">Lizenz und Herkunft</h2>
-      <p>Larchcast steht unter <strong>AGPL-3.0-or-later</strong>. Die Upstream-Lizenz und die Drittanbieterhinweise bleiben erhalten: <a href="https://github.com/AlexanderWillner/larchcast/blob/main/LICENSE">LICENSE</a>, <a href="https://github.com/AlexanderWillner/larchcast/blob/main/NOTICE.md">NOTICE.md</a> und <a href="https://github.com/AlexanderWillner/larchcast/blob/main/MODIFICATIONS.md">MODIFICATIONS.md</a>. Kurzform der Herkunft: „Based on Tinycast by Abue Ammar; Larchcast modifications by Alexander Willner and contributors; AGPL-3.0-or-later.“</p>
+      <h2 id="license">Licence and provenance</h2>
+      <p>Larchcast is licensed under <strong>AGPL-3.0-or-later</strong>. The upstream licence and third-party notices remain: <a href="https://github.com/AlexanderWillner/larchcast/blob/main/LICENSE">LICENSE</a>, <a href="https://github.com/AlexanderWillner/larchcast/blob/main/NOTICE.md">NOTICE.md</a> and <a href="https://github.com/AlexanderWillner/larchcast/blob/main/MODIFICATIONS.md">MODIFICATIONS.md</a>. Provenance in short: “Based on Tinycast by Abue Ammar; Larchcast modifications by Alexander Willner and contributors; AGPL-3.0-or-later.”</p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="/" aria-label="Larchcast Startseite">
+          <a class="brand" href="/" aria-label="Larchcast Home">
             <img src="/assets/mark.svg" width="30" height="30" alt="">
             <span>Larchcast</span>
           </a>
-          <p>Ein freier, nativer macOS-Launcher mit Raycast-Erweiterungen, ohne Telemetrie. Unabhängiger Fork von <a href="https://tinycast.dev">Tinycast (tinycast.dev)</a>, einer Alternative primär zu <a href="https://www.raycast.com">Raycast (raycast.com)</a>, aber auch zu <a href="https://www.alfredapp.com">Alfred (alfredapp.com)</a>.</p>
+          <p>A free, native app launcher for macOS – like Raycast or Alfred – with no telemetry. Independent fork of <a href="https://tinycast.dev">Tinycast (tinycast.dev)</a> with Raycast extensions, an alternative primarily to <a href="https://www.raycast.com">Raycast (raycast.com)</a>, but also to <a href="https://www.alfredapp.com">Alfred (alfredapp.com)</a>. Open for user contributions.</p>
         </div>
         <div class="footer-col">
-          <h2>Produkt</h2>
+          <h2>Product</h2>
           <ul>
-          <li><a href="/features/">Funktionen</a></li>
-          <li><a href="/install/">Installieren</a></li>
-          <li><a href="/compatibility/">Kompatibilität</a></li>
-          <li><a href="/changelog/">Änderungen</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/install/">Install</a></li>
+          <li><a href="/compatibility/">Compatibility</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h2>Ressourcen</h2>
+          <h2>Resources</h2>
           <ul>
-          <li><a href="/docs/">Dokumentation</a></li>
+          <li><a href="/docs/">Documentation</a></li>
           <li><a href="/support/">Support</a></li>
-          <li><a href="/contributing/">Mitwirken</a></li>
-            <li><a href="https://github.com/AlexanderWillner/larchcast/releases">GitHub-Releases</a></li>
+          <li><a href="/contributing/">Contributing</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/releases">GitHub releases</a></li>
             <li><a href="https://github.com/AlexanderWillner/larchcast/discussions">GitHub Discussions</a></li>
-            <li><a href="mailto:info@netcee.de">info@netcee.de</a></li>
+            <li><a href="mailto:info@netcee.de">Email</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h2>Rechtliches</h2>
+          <h2>Legal</h2>
           <ul>
-          <li><a href="/datenschutz/">Datenschutz</a></li>
-        <li><a href="https://netcee.de/datenschutz">Datenschutz bei Netcee</a></li>
-        <li><a href="/impressum/">Impressum</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="https://netcee.de/privacy">Central privacy policy</a></li>
+        <li><a href="/imprint/">Imprint</a></li>
             <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/LICENSE">AGPL-3.0-or-later</a></li>
             <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/NOTICE.md">Third-party notices</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Netcee · Alexander Willner und Mitwirkende</p>
+        <p>© 2026 Larchcast · Alexander Willner and contributors</p>
         <div class="footer-legal">
-          <a href="https://github.com/AlexanderWillner/larchcast">Quellcode</a>
+          <a href="https://github.com/AlexanderWillner/larchcast">Source</a>
           <a href="https://github.com/AlexanderWillner/larchcast/blob/main/README.md">README</a>
-          <a href="/datenschutz/">Datenschutz</a>
-          <a href="/impressum/">Impressum</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/imprint/">Imprint</a>
         </div>
       </div>
-      <p class="attribution">Basiert auf Tinycast von Abue Ammar; Larchcast-Änderungen von Alexander Willner und Mitwirkenden. AGPL-3.0-or-later. Keine Verbindung zu Raycast oder Alfred; Tinycast, Raycast und Alfred sind Marken ihres jeweiligen Inhabers.</p>
+      <p class="attribution">Based on Tinycast by Abue Ammar; Larchcast modifications by Alexander Willner and contributors. AGPL-3.0-or-later. Not affiliated with Raycast or Alfred; Tinycast, Raycast and Alfred are trademarks of their respective owners.</p>
     </div>
   </footer>
   <script src="/assets/site.js" defer></script>

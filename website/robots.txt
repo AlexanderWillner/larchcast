@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://larchcast.netcee.de/sitemap.xml
+Sitemap: https://www.larchcast.app/sitemap.xml
