@@ -1,6 +1,6 @@
 import Foundation
 
-/// Reads a Tinycast/Pipcast `settings.json` without touching the file. Live settings carry the
+/// Reads a Tinycast or Pipcast `settings.json` without touching the file. Live settings carry the
 /// same keys as Larchcast's settings file, so the file parser's typed keys are the schema.
 enum MigrationLiveSettings {
     struct Result: Sendable {
