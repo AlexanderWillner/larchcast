@@ -1,0 +1,1649 @@
+{
+  "schemaVersion": 1,
+  "corpus": "compat/corpus.json",
+  "runtime": {
+    "application": "Larchcast",
+    "base": "Tinycast v0.22.0",
+    "raycastAPI": "2.0.3",
+    "harness": "Scripts/raycast-runtime/test.mjs",
+    "node": "v26.15.1",
+    "platform": "darwin-arm64"
+  },
+  "summary": {
+    "extensions": {
+      "total": 37,
+      "open": 32,
+      "failed": 5,
+      "skipped": 0
+    },
+    "viewCommands": {
+      "total": 147,
+      "rendered": 114,
+      "failed": 33,
+      "timedOut": 0,
+      "skipped": 0
+    }
+  },
+  "extensions": [
+    {
+      "id": "raycast/extensions:extensions/ai-code-namer",
+      "name": "ai-code-namer",
+      "title": "AI Code Namer",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/ai-code-namer",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "name-variable",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "name-function",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "name-class",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "name-constant",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "name-type",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "name-file",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "name-module",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "name-enum",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "name-folder",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/arc",
+      "name": "arc",
+      "title": "Arc",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/arc",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "search-history",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-spaces",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-tabs",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-space-tabs",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-downloads",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/base64-to-file",
+      "name": "base64-to-file",
+      "title": "Base64 to File",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/base64-to-file",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "index",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/beeper",
+      "name": "beeper",
+      "title": "Beeper Desktop",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/beeper",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "failed",
+      "viewCommands": [
+        {
+          "name": "chat",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "unread-chats",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "awaiting-reply",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "contacts",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "search-messages",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "list-accounts",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/bit-parser",
+      "name": "bit-parser",
+      "title": "Bit Parser",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/bit-parser",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "parse-bit",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/boltai",
+      "name": "boltai",
+      "title": "BoltAI",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/boltai",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "ask",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "run-workflow",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-prompts",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/chainscope",
+      "name": "chainscope",
+      "title": "ChainScope",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/chainscope",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "decode",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "convert-units",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "hash-selector",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-explorer",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-tokens",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-chains",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "manage-networks",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/chmod-lookup",
+      "name": "chmod-lookup",
+      "title": "Chmod Lookup",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/chmod-lookup",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "chmod",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/choose-a-license",
+      "name": "choose-a-license",
+      "title": "Choose a License",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/choose-a-license",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "index",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/deduplicator",
+      "name": "deduplicator",
+      "title": "Deduplicator",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/deduplicator",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "deduplicator",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/golden-ratio",
+      "name": "golden-ratio",
+      "title": "Golden Ratio",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/golden-ratio",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "golden-ratio",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "silver-ratio",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/percentage-calculator",
+      "name": "percentage-calculator",
+      "title": "Percentage Calculator",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/percentage-calculator",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "percentage-calculator",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/plexamp",
+      "name": "plexamp",
+      "title": "Plexamp",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/plexamp",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "browse-media",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "player-controls",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "plexamp-status",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "disconnect-from-plex",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "change-plex-library",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-tracks",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "recently-played",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/qrdx-raycast",
+      "name": "qrdx-raycast",
+      "title": "QRdx",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/qrdx-raycast",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "generate-qr",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "saved-qrs",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "ai-generate",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "dynamic-codes",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "create-dynamic-code",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/ratio-calculator",
+      "name": "ratio-calculator",
+      "title": "Ratio Calculator",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/ratio-calculator",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "calculate-ratio",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/raycast-anime",
+      "name": "raycast-anime",
+      "title": "AniMe",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/raycast-anime",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "search-anime",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "current-season",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "todays-episodes",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "last-7-days",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "watchlist",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/raycast-arcade",
+      "name": "raycast-arcade",
+      "title": "Raycast Arcade",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/raycast-arcade",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "tetris",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "dino",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "wordle",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "snake",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "game2048",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/raycast-explorer",
+      "name": "raycast-explorer",
+      "title": "Raycast Explorer",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/raycast-explorer",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "explore-prompts",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "explore-presets",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "explore-quicklinks",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "explore-themes",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "explore-snippets",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/reading-time",
+      "name": "reading-time",
+      "title": "Reading Time",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/reading-time",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "clipboard-reading-time",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/reassign",
+      "name": "reassign",
+      "title": "Reassign",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/reassign",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "failed",
+      "viewCommands": [
+        {
+          "name": "agenda",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "javascript-error",
+          "reason": "TypeError: (0 , en.open) is not a function"
+        },
+        {
+          "name": "add",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "javascript-error",
+          "reason": "TypeError: (0 , gn.open) is not a function"
+        },
+        {
+          "name": "ask",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "javascript-error",
+          "reason": "TypeError: (0 , Me.open) is not a function"
+        },
+        {
+          "name": "inbox",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "javascript-error",
+          "reason": "TypeError: (0 , Me.open) is not a function"
+        },
+        {
+          "name": "search",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "javascript-error",
+          "reason": "TypeError: (0 , oe.open) is not a function"
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/search-browser",
+      "name": "search-browser",
+      "title": "Search Browser",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/search-browser",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "search",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-tabs",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "close-tabs",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-bookmarks",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-history",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/send-ai",
+      "name": "send-ai",
+      "title": "SendAI",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/send-ai",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "failed",
+      "viewCommands": [
+        {
+          "name": "buy-token",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "transfer-spl",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "get-wallet",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "sell-token",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "get-token-overview",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "get-trending-tokens",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "get-portfolio",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "create-dca",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "create-limit-order",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "show-limit-orders",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "show-dca-orders",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "launch-token",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "transaction-history",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/spell",
+      "name": "spell",
+      "title": "Spell",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/spell",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "index",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/string-formatter",
+      "name": "string-formatter",
+      "title": "String Formatter",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/string-formatter",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "format-string",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/sublime",
+      "name": "sublime",
+      "title": "Sublime",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/sublime",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "failed",
+      "viewCommands": [
+        {
+          "name": "save-link",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "save-file",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "search-library",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "search-collections",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "see-related",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "save-text",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/tabletop-dice-roller",
+      "name": "tabletop-dice-roller",
+      "title": "Tabletop Dice Roller",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/tabletop-dice-roller",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "dice-roll",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/tailscale",
+      "name": "tailscale",
+      "title": "Tailscale",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/tailscale",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "devices",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "my-devices",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "services",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "account-switcher",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "exit",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "netcheck",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "doctor",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/teak-raycast",
+      "name": "teak-raycast",
+      "title": "Teak",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/teak-raycast",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "quick-save",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-cards",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "favorites",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "tags",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "folders",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "random-cards",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "find-similar",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/time",
+      "name": "time",
+      "title": "Time",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/time",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "index",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/twelfth",
+      "name": "twelfth",
+      "title": "Twelfth",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/twelfth",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "failed",
+      "viewCommands": [
+        {
+          "name": "today",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "search-products",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        },
+        {
+          "name": "projects",
+          "status": "failed",
+          "rendered": false,
+          "root": null,
+          "category": "unsupported-api",
+          "reason": "Error: \"harness: no async stub for oauth.getTokens\""
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/unify-path-separator",
+      "name": "unify-path-separator",
+      "title": "Unify Path Separator",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/unify-path-separator",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "unify-path-separators-in-clipboard",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/uptime",
+      "name": "uptime",
+      "title": "Uptime",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/uptime",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "index",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Detail",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/url-designer",
+      "name": "url-designer",
+      "title": "URL Designer",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/url-designer",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "create-prompt",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/wimsta",
+      "name": "wimsta",
+      "title": "WIMSTA Body Calculators",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/wimsta",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "bmi",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "body-fat",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "tdee",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "ideal-weight",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "protein",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "water",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "max-heart-rate",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/window-layouts",
+      "name": "window-layouts",
+      "title": "Window Layouts",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/window-layouts",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "create-custom-layout",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "custom-layouts",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "pick-layout",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "save-layout",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "restore-layout",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/xcode",
+      "name": "xcode",
+      "title": "Xcode",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/xcode",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "search-recent-projects.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "show-swift-package-dependencies.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-recent-builds.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "list-apple-devices.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "manage-runtimes.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "manage-simulators.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-xcode-releases.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "add-swift-package.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "create-swift-package.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "create-swift-playground.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "search-code-snippets.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        },
+        {
+          "name": "create-code-snippet.command",
+          "status": "rendered",
+          "rendered": true,
+          "root": "Form",
+          "category": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "raycast/extensions:extensions/xkcd-password-generator",
+      "name": "xkcd-password-generator",
+      "title": "XKCD Password Generator",
+      "repository": "https://github.com/raycast/extensions",
+      "path": "extensions/xkcd-password-generator",
+      "commit": "17515b2545ffe8e264a3ed12787b20819de9352e",
+      "license": "MIT",
+      "status": "open",
+      "viewCommands": [
+        {
+          "name": "index",
+          "status": "rendered",
+          "rendered": true,
+          "root": "List",
+          "category": null,
+          "reason": null
+        }
+      ]
+    }
+  ]
+}
