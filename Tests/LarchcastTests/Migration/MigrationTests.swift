@@ -18,13 +18,22 @@ struct MigrationTests {
     private var comboK: HotKeyBinding { .combo(k) }
     private var comboEscape: HotKeyBinding { .combo(escape) }
 
+    private func tinycastSupportDirectory(home: URL) -> URL {
+        LegacyDataLocations.tinycastSupportDirectories(home: home)[0]
+    }
+
+    private func tinycastPreferencesPlist(home: URL) -> URL {
+        LegacyDataLocations.preferencesPlist(
+            bundleID: LegacyDataLocations.tinycastBundleIDs[0], home: home)
+    }
+
     // MARK: - Discovery
 
     @Test func discoveryFindsEverySupportedSourceAndNothingElse() throws {
         let scratch = try ScratchDirectory("discovery")
         let home = scratch.url.appending(path: "home", directoryHint: .isDirectory)
         try writeJSON(["general": ["showInMenuBar": false]], to: home.appending(path: ".config/tinycast/settings.json"))
-        try createDirectory(home.appending(path: "Library/Application Support/com.abueammar.tinycast"))
+        try createDirectory(tinycastSupportDirectory(home: home))
         try writeJSON(["snippetsEnabled": true], to: home.appending(path: ".config/pipcast/settings.json"))
         try createDirectory(home.appending(path: ".config/raycast/extensions/demo"))
         try writeData(Data("RAYCFG3\n".utf8), to: home.appending(path: "Documents/export.rayconfig"))
@@ -51,14 +60,14 @@ struct MigrationTests {
         #expect(sources.first?.files.map(resolved) == [resolved(archive)])
     }
 
-    // MARK: - Tinycast/Pipcast live reading
+    // MARK: - Tinycast and Pipcast live reading
 
     @Test func liveReadingPreservesSourcesAndReadsEveryKindOfData() async throws {
         let scratch = try ScratchDirectory("live")
         let home = scratch.url.appending(path: "home", directoryHint: .isDirectory)
-        let support = home.appending(path: "Library/Application Support/com.abueammar.tinycast")
+        let support = tinycastSupportDirectory(home: home)
         let config = home.appending(path: ".config/tinycast/settings.json")
-        let prefs = home.appending(path: "Library/Preferences/com.abueammar.tinycast.plist")
+        let prefs = tinycastPreferencesPlist(home: home)
         let customSnippets = scratch.url.appending(path: "MySnippets", directoryHint: .isDirectory)
         try createDirectory(support)
         try createDirectory(home.appending(path: "Library/Preferences"))
@@ -148,7 +157,7 @@ struct MigrationTests {
     @Test func customFolderInsideTheLegacyDataFolderIsSkippedInFavourOfCopiedFiles() async throws {
         let scratch = try ScratchDirectory("inside-folder")
         let home = scratch.url.appending(path: "home", directoryHint: .isDirectory)
-        let support = home.appending(path: "Library/Application Support/com.abueammar.tinycast")
+        let support = tinycastSupportDirectory(home: home)
         let inside = support.appending(path: "Snippets")
         try createDirectory(inside)
         try writeData(Data("Inside snippet".utf8), to: inside.appending(path: "Hello.md"))
@@ -183,7 +192,7 @@ struct MigrationTests {
     @Test func corruptSettingsIsSkippedWhileTheRestOfTheSourceIsRead() async throws {
         let scratch = try ScratchDirectory("corrupt-settings")
         let home = scratch.url.appending(path: "home", directoryHint: .isDirectory)
-        let support = home.appending(path: "Library/Application Support/com.abueammar.tinycast")
+        let support = tinycastSupportDirectory(home: home)
         let config = home.appending(path: ".config/tinycast/settings.json")
         try writeData(Data("Not .md".utf8), to: support.appending(path: "Snippets/Bad.txt"))
         try writeData(Data("Good note".utf8), to: support.appending(path: "Notes/Good.md"))
@@ -347,7 +356,8 @@ struct MigrationTests {
     @Test func conflictingSourcesMergeFieldByFieldAndReportEachConflict() async throws {
         let scratch = try ScratchDirectory("merge")
         let home = scratch.url.appending(path: "home", directoryHint: .isDirectory)
-        let tinySupport = home.appending(path: "Library/Application Support/com.abueammar.tinycast")
+        let tinySupport = tinycastSupportDirectory(home: home)
+        let tinyPreferences = tinycastPreferencesPlist(home: home)
         let pipSupport = home.appending(path: "Library/Application Support/io.github.msarheed.pipcast.app")
         let tinyConfig = home.appending(path: ".config/tinycast/settings.json")
         let pipConfig = home.appending(path: ".config/pipcast/settings.json")
@@ -357,10 +367,10 @@ struct MigrationTests {
         try writeData(Data("Pip body".utf8), to: pipSupport.appending(path: "Snippets/Same.md"))
         try writeData(Data("Shared note".utf8), to: tinySupport.appending(path: "Notes/Shared.md"))
         try writeData(Data("Shared note".utf8), to: pipSupport.appending(path: "Notes/Shared.md"))
-        try writePlist(["hotkey.togglePalette": try bindingJSON(comboK)], to: home.appending(path: "Library/Preferences/com.abueammar.tinycast.plist"))
+        try writePlist(["hotkey.togglePalette": try bindingJSON(comboK)], to: tinyPreferences)
         try writePlist(["hotkey.togglePalette": try bindingJSON(comboSpace)], to: home.appending(path: "Library/Preferences/io.github.msarheed.pipcast.app.plist"))
 
-        let tiny = MigrationSource(kind: .tinycast, label: "Tinycast", url: tinyConfig, files: [tinyConfig, home.appending(path: "Library/Preferences/com.abueammar.tinycast.plist")], directories: [tinySupport])
+        let tiny = MigrationSource(kind: .tinycast, label: "Tinycast", url: tinyConfig, files: [tinyConfig, tinyPreferences], directories: [tinySupport])
         let pip = MigrationSource(kind: .pipcast, label: "Pipcast", url: pipConfig, files: [pipConfig, home.appending(path: "Library/Preferences/io.github.msarheed.pipcast.app.plist")], directories: [pipSupport])
         let outcome = await MigrationPlanBuilder.build(
             sources: [tiny, pip], passphrase: nil, workspace: scratch.url.appending(path: "w"), spelling: spelling)
