@@ -1,143 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://larchcast.netcee.de/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/"/>
+    <loc>https://www.larchcast.app/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://larchcast.netcee.de/en/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/"/>
+    <loc>https://www.larchcast.app/features/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://larchcast.netcee.de/features/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/features/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/features/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/features/"/>
+    <loc>https://www.larchcast.app/install/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://larchcast.netcee.de/en/features/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/features/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/features/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/features/"/>
+    <loc>https://www.larchcast.app/compatibility/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://larchcast.netcee.de/install/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/install/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/install/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/install/"/>
+    <loc>https://www.larchcast.app/docs/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://larchcast.netcee.de/en/install/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/install/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/install/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/install/"/>
+    <loc>https://www.larchcast.app/changelog/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://larchcast.netcee.de/compatibility/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/compatibility/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/compatibility/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/compatibility/"/>
+    <loc>https://www.larchcast.app/support/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://larchcast.netcee.de/en/compatibility/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/compatibility/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/compatibility/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/compatibility/"/>
+    <loc>https://www.larchcast.app/contributing/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://larchcast.netcee.de/docs/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/docs/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/docs/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/docs/"/>
+    <loc>https://www.larchcast.app/privacy/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://larchcast.netcee.de/en/docs/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/docs/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/docs/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/docs/"/>
-  </url>
-  <url>
-    <loc>https://larchcast.netcee.de/changelog/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/changelog/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/changelog/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/changelog/"/>
-  </url>
-  <url>
-    <loc>https://larchcast.netcee.de/en/changelog/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/changelog/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/changelog/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/changelog/"/>
-  </url>
-  <url>
-    <loc>https://larchcast.netcee.de/support/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/support/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/support/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/support/"/>
-  </url>
-  <url>
-    <loc>https://larchcast.netcee.de/en/support/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/support/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/support/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/support/"/>
-  </url>
-  <url>
-    <loc>https://larchcast.netcee.de/contributing/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/contributing/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/contributing/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/contributing/"/>
-  </url>
-  <url>
-    <loc>https://larchcast.netcee.de/en/contributing/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/contributing/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/contributing/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/contributing/"/>
-  </url>
-  <url>
-    <loc>https://larchcast.netcee.de/datenschutz/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/datenschutz/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/privacy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/datenschutz/"/>
-  </url>
-  <url>
-    <loc>https://larchcast.netcee.de/en/privacy/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/datenschutz/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/privacy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/datenschutz/"/>
-  </url>
-  <url>
-    <loc>https://larchcast.netcee.de/impressum/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/impressum/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/imprint/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/impressum/"/>
-  </url>
-  <url>
-    <loc>https://larchcast.netcee.de/en/imprint/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://larchcast.netcee.de/impressum/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://larchcast.netcee.de/en/imprint/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://larchcast.netcee.de/impressum/"/>
+    <loc>https://www.larchcast.app/imprint/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>

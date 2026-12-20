@@ -6,9 +6,9 @@ Larchcast is a free, open-source macOS launcher forked from [Tinycast](https://g
 
 This fork is distributed outside the Mac App Store. There is no Mac App Store target, no StoreKit and no in-app purchase or payment code.
 
-- Website and docs: <https://larchcast.netcee.de>
+- Website and docs: <https://www.larchcast.app>
 - Source, issues and discussions: <https://github.com/AlexanderWillner/larchcast>
-- Support: <https://larchcast.netcee.de/support> and [`SUPPORT.md`](SUPPORT.md)
+- Support: <https://www.larchcast.app/support/> and [`SUPPORT.md`](SUPPORT.md)
 - Privacy: [`PRIVACY.md`](PRIVACY.md)
 - Email: <info@netcee.de>
 
@@ -17,8 +17,8 @@ This fork is distributed outside the Mac App Store. There is no Mac App Store ta
 - New identity: product name, source tree, module, targets, tests, bundle IDs (`de.netcee.larchcast.app`, `.app.beta`, `.app.dev`), URL schemes (`larchcast`, `larchcast-dev`) and config paths (`~/.config/larchcast`). The Raycast URL schemes and runtime stay.
 - Tinycast, Raycast, Alfred and Pipcast data stays where it is; nothing is changed or deleted. `Larchcast/Platform/LegacyDataLocations.swift` lists the read-only source locations. Automatic first-launch migration brings over Tinycast, Raycast, Alfred, Pipcast and legacy backup data; a Raycast export or built extensions can still be imported under Backup or Extensions in Settings. macOS permissions and Keychain items must be granted once in Larchcast because they cannot cross bundle IDs.
 - Services that depended on the upstream author's servers are off until the fork owns them: currency conversion and crypto rates, the flight tracker, and iCloud sync/CloudKit. Weather stays on MET Norway with Larchcast's own User-Agent and MET Norway credit (CC BY 4.0).
-- Links and release metadata point to the fork's own `larchcast.netcee.de` site, GitHub repository and release feed. The upstream provisioning profiles and upstream website are not part of this repository.
-- Original Larchcast artwork replaces all upstream product art: the 1024 master app icon (Icon Composer bundle, `.iconset`/`.icns`, dark and tinted renditions), the one-colour menu-bar template, Settings window-mode previews and documentation/site images. Sources, palette, channels and generation are in [`docs/brand.md`](docs/brand.md); `./Scripts/gen-brand-assets.sh` regenerates them locally and `./Scripts/preflight.sh` checks brand assets, notices and the bilingual static site in [`website/`](website/README.md).
+- Links and release metadata point to the fork's own site, GitHub repository and release feed. The upstream provisioning profiles and upstream website are not part of this repository.
+- Original Larchcast artwork replaces all upstream product art: the 1024 master app icon (Icon Composer bundle, `.iconset`/`.icns`, dark and tinted renditions), the one-colour menu-bar template, Settings window-mode previews and documentation/site images. Sources, palette, channels and generation are in [`docs/brand.md`](docs/brand.md); `./Scripts/gen-brand-assets.sh` regenerates them locally and `./Scripts/preflight.sh` checks brand assets, notices and the static English site in [`website/`](website/README.md).
 
 ## Install
 

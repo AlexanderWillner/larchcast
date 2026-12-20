@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seite nicht gefunden – Larchcast</title>
-  <meta name="description" content="Die angeforderte Seite wurde nicht gefunden.">
+  <title>Page not found – Larchcast</title>
+  <meta name="description" content="The requested page could not be found.">
   <meta name="theme-color" content="#faf9fd" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d0b13" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -18,55 +18,104 @@
   <script src="/assets/theme-init.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Zum Inhalt springen / Skip to content</a>
+
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="Larchcast Startseite">
+      <a class="brand" href="/" aria-label="Larchcast Home">
         <img src="/assets/mark.svg" width="30" height="30" alt="">
         <span>Larchcast</span>
       </a>
-      <nav class="site-nav" aria-label="Sprachen / Languages">
+      <nav class="site-nav" aria-label="Main navigation">
         <ul>
-          <li><a href="/">Deutsch</a></li>
-          <li><a href="/en/">English</a></li>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/install/">Install</a></li>
+          <li><a href="/compatibility/">Compatibility</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
           <li><a href="/support/">Support</a></li>
-          <li><a href="/en/support/">Support (EN)</a></li>
         </ul>
       </nav>
+      <div class="controls">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5 8.5 8.5 0 1 0 20.5 14.1Z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
   <main id="main">
     <section class="page-header wrap">
       <span class="eyebrow">404</span>
-      <h1>Seite nicht gefunden</h1>
-      <p class="lead">Diese Adresse existiert nicht oder wurde verschoben. This address does not exist or has moved.</p>
+      <h1>Page not found</h1>
+      <p class="lead">This address does not exist or has moved.</p>
     </section>
-    <div class="wrap">
-      <div class="grid-2">
-        <article class="card" lang="de">
-          <h2>Weiter auf Deutsch</h2>
-          <p>Zurück zur <a href="/">Startseite</a>, zu den <a href="/features/">Funktionen</a> oder zur <a href="/install/">Installation</a>.</p>
-        </article>
-        <article class="card" lang="en">
-          <h2>Continue in English</h2>
-          <p>Back to the <a href="/en/">home page</a>, the <a href="/en/features/">features</a> or the <a href="/en/install/">installation guide</a>.</p>
-        </article>
+    <section class="section">
+      <div class="wrap">
+        <div class="grid-2">
+          <article class="card">
+            <h2>Continue</h2>
+            <p>Back to the <a href="/">home page</a>, the <a href="/features/">features</a> or the <a href="/install/">installation guide</a>.</p>
+          </article>
+          <article class="card">
+            <h2>Find support</h2>
+            <p>Read the <a href="/docs/">documentation</a>, browse <a href="/support/">support</a> or check <a href="/compatibility/">compatibility</a>.</p>
+          </article>
+        </div>
       </div>
-    </div>
-    <section class="section"><div class="wrap"><p class="small muted"><a href="/">Deutsch</a> · <a href="/en/">English</a> · <a href="/impressum/">Impressum</a> · <a href="/en/imprint/">Imprint</a> · <a href="https://netcee.de/datenschutz">Datenschutz</a> · <a href="https://netcee.de/privacy">Privacy</a></p></div></section>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-bottom">
-        <p>© 2026 Netcee · Alexander Willner und Mitwirkende</p>
-        <div class="footer-legal">
-          <a href="/impressum/">Impressum</a>
-          <a href="/en/imprint/">Imprint</a>
-          <a href="https://netcee.de/datenschutz">Datenschutz</a>
-          <a href="https://netcee.de/privacy">Privacy</a>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Larchcast Home">
+            <img src="/assets/mark.svg" width="30" height="30" alt="">
+            <span>Larchcast</span>
+          </a>
+          <p>A free, native app launcher for macOS – like Raycast or Alfred – with no telemetry. Independent fork of <a href="https://tinycast.dev">Tinycast (tinycast.dev)</a> with Raycast extensions, an alternative primarily to <a href="https://www.raycast.com">Raycast (raycast.com)</a>, but also to <a href="https://www.alfredapp.com">Alfred (alfredapp.com)</a>. Open for user contributions.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/install/">Install</a></li>
+          <li><a href="/compatibility/">Compatibility</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Resources</h2>
+          <ul>
+          <li><a href="/docs/">Documentation</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/contributing/">Contributing</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/releases">GitHub releases</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/discussions">GitHub Discussions</a></li>
+            <li><a href="mailto:info@netcee.de">Email</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal</h2>
+          <ul>
+          <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="https://netcee.de/privacy">Central privacy policy</a></li>
+        <li><a href="/imprint/">Imprint</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/LICENSE">AGPL-3.0-or-later</a></li>
+            <li><a href="https://github.com/AlexanderWillner/larchcast/blob/main/NOTICE.md">Third-party notices</a></li>
+          </ul>
         </div>
       </div>
-      <p class="attribution">Basiert auf Tinycast von Abue Ammar; Larchcast-Änderungen von Alexander Willner und Mitwirkenden. AGPL-3.0-or-later.</p>
+      <div class="footer-bottom">
+        <p>© 2026 Larchcast · Alexander Willner and contributors</p>
+        <div class="footer-legal">
+          <a href="https://github.com/AlexanderWillner/larchcast">Source</a>
+          <a href="https://github.com/AlexanderWillner/larchcast/blob/main/README.md">README</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/imprint/">Imprint</a>
+        </div>
+      </div>
+      <p class="attribution">Based on Tinycast by Abue Ammar; Larchcast modifications by Alexander Willner and contributors. AGPL-3.0-or-later. Not affiliated with Raycast or Alfred; Tinycast, Raycast and Alfred are trademarks of their respective owners.</p>
     </div>
   </footer>
   <script src="/assets/site.js" defer></script>

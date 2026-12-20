@@ -39,7 +39,7 @@ system-wide chord, and HIToolbox's TIS APIs remain the public input-source mecha
 | Folder                   | Holds                                                                                  |
 | ------------------------ | -------------------------------------------------------------------------------------- |
 | `Brand/`                 | original brand sources and generated icon/social channel assets ([brand.md](docs/brand.md)) |
-| `website/`               | static German/English site for larchcast.netcee.de, Cloudflare Pages Direct Upload     |
+| `website/`               | static English site for www.larchcast.app, Cloudflare Pages Direct Upload              |
 | `Larchcast/App/`          | `@main`, the process roles, `AppDelegate`, `AppCore` (the composition root)            |
 | `Larchcast/DesignSystem/` | shared visual primitives; `Theme.swift` is the only design-token source                |
 | `Larchcast/Platform/`     | system shims: `Permissions`, `AppPaths`, `Signposts`, `NotificationToken`, …           |
