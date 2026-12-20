@@ -97,7 +97,7 @@ final class OnboardingCoordinator {
         // The listener pauses every shortcut, so it must end before the launcher takes the keys.
         model?.shortcut.stopListening()
         OnboardingState.markOnboarded()
-        core.paletteCoordinator.showPalette(mode: .launcher)
+        core.onboardingDidFinish()
     }
 
     private func finishOnboarding(_ model: OnboardingModel) {

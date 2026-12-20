@@ -247,9 +247,10 @@ struct BackupArchiveTests {
         var backup = SettingsBackup()
         backup.settings = SettingsBackup.SettingsData()
         backup.hotkeys = SettingsBackup.HotkeyBackup(
-            togglePalette: .globe, commands: [:], apps: [:], panes: [:],
+            togglePalette: .globe, dictation: .globe, commands: [:], apps: [:], panes: [:],
             customCommands: [UUID().uuidString: .doubleGlobe], systemActions: [:], windowCommands: [:],
-            quicklinks: [:], windowLayouts: [:], windowRooms: [:], customWindowSizes: [:])
+            quicklinks: [:], quickActions: [:], appleShortcuts: [:], snippets: [:], extensionCommands: [:],
+            windowLayouts: [:], windowRooms: [:], customWindowSizes: [:])
         backup.customCommands = [CustomCommand(name: "Crafted", command: "echo crafted")]
         backup.quicklinks = []
         backup.windowLayouts = []

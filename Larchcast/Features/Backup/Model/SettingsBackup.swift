@@ -108,6 +108,7 @@ struct SettingsBackup: Codable {
     struct HotkeyBackup: Codable {
         /// Named apart from `commands`: the launcher toggle is the one action with no command row.
         var togglePalette: HotKeyBinding?
+        var dictation: HotKeyBinding?
         var commands: [String: HotKeyBinding]?
         var apps: [String: HotKeyBinding]?
         var panes: [String: HotKeyBinding]?
@@ -115,6 +116,12 @@ struct SettingsBackup: Codable {
         var systemActions: [String: HotKeyBinding]?
         var windowCommands: [String: HotKeyBinding]?
         var quicklinks: [String: HotKeyBinding]?
+        var quickActions: [String: HotKeyBinding]?
+        var appleShortcuts: [String: HotKeyBinding]?
+        /// Keyed by the snippet file's name, restored against the imported library.
+        var snippets: [String: HotKeyBinding]?
+        /// Keyed by `AppEntry.id`, which is what survives an extension reinstall.
+        var extensionCommands: [String: HotKeyBinding]?
         var windowLayouts: [String: HotKeyBinding]?
         var windowRooms: [String: HotKeyBinding]?
         var customWindowSizes: [String: HotKeyBinding]?

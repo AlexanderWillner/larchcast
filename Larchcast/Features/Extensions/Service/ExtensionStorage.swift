@@ -211,6 +211,32 @@ final class ExtensionStorage {
         try? FileManager.default.removeItem(at: fileURL(for: name))
     }
 
+    /// True when this channel has never written a store for the extension, so adopting an older
+    /// channel's data cannot overwrite a local edit.
+    func isUntouched(_ name: String) -> Bool {
+        stores[name] == nil && !FileManager.default.fileExists(atPath: fileURL(for: name).path)
+    }
+
+    /// Validates another channel's store file off-main and copies it beside our own, never moving
+    /// the original.
+    @concurrent
+    static func stageExternalStore(from source: URL, in directory: URL) async throws -> URL? {
+        let data: Data
+        do { data = try Data(contentsOf: source) }
+        catch let error as CocoaError where error.code == .fileReadNoSuchFile { return nil }
+        _ = try JSONDecoder().decode(Store.self, from: data)
+        try Task.checkCancellation()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let staged = directory.appendingPathComponent(".import-\(UUID().uuidString).json")
+        try data.write(to: staged, options: .atomic)
+        return staged
+    }
+
+    func adoptStagedStore(_ staged: URL, for name: String) throws {
+        guard isUntouched(name) else { return }
+        try FileManager.default.moveItem(at: staged, to: fileURL(for: name))
+    }
+
     // MARK: - Persistence
 
     private func store(for name: String) -> Store {

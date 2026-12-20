@@ -139,7 +139,7 @@ struct RaycastBackupNotice: View {
             }
             VStack(alignment: .leading, spacing: metrics.spacing.sm) {
                 Text(
-                    "Tinycast, Raycast, Alfred and Pipcast data stays put. Automatic first-launch migration is not built yet."
+                    "Tinycast, Raycast, Alfred and Pipcast data stays put. Larchcast offers to bring it over on the first launch."
                 )
                     .fontWeight(.semibold)
                 Text("Import a Raycast export in Settings > Backup, or built Raycast extensions in Settings > Extensions.")
@@ -172,7 +172,7 @@ struct RaycastBackupNotice: View {
                 DisclosureGroup(isExpanded: $expanded) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                         Text(
-                            "Automatic first-launch migration for Tinycast, Raycast, Alfred and Pipcast is planned, not built."
+                            "Automatic first-launch migration brings over Tinycast, Raycast, Alfred and Pipcast data, and you can run it again in Settings."
                         )
                         Text(
                             "A .rayconfig export asks once for its passphrase; everything else needs no input."

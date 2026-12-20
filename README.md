@@ -15,7 +15,7 @@ This fork is distributed outside the Mac App Store. There is no Mac App Store ta
 ## What the fork changes
 
 - New identity: product name, source tree, module, targets, tests, bundle IDs (`de.netcee.larchcast.app`, `.app.beta`, `.app.dev`), URL schemes (`larchcast`, `larchcast-dev`) and config paths (`~/.config/larchcast`). The Raycast URL schemes and runtime stay.
-- Tinycast, Raycast, Alfred and Pipcast data stays where it is; nothing is changed or deleted. `Larchcast/Platform/LegacyDataLocations.swift` lists the read-only source locations. Automatic first-launch migration is planned and not built yet; today a Raycast export can be imported under Backup in Settings and built Raycast extensions under Extensions in Settings. macOS permissions and Keychain items must be granted once in Larchcast because they cannot cross bundle IDs.
+- Tinycast, Raycast, Alfred and Pipcast data stays where it is; nothing is changed or deleted. `Larchcast/Platform/LegacyDataLocations.swift` lists the read-only source locations. Automatic first-launch migration brings over Tinycast, Raycast, Alfred, Pipcast and legacy backup data; a Raycast export or built extensions can still be imported under Backup or Extensions in Settings. macOS permissions and Keychain items must be granted once in Larchcast because they cannot cross bundle IDs.
 - Services that depended on the upstream author's servers are off until the fork owns them: currency conversion and crypto rates, the flight tracker, and iCloud sync/CloudKit. Weather stays on MET Norway with Larchcast's own User-Agent and MET Norway credit (CC BY 4.0).
 - Links and release metadata point to the fork's own `larchcast.netcee.de` site, GitHub repository and release feed. The upstream provisioning profiles and upstream website are not part of this repository.
 - Original Larchcast artwork replaces all upstream product art: the 1024 master app icon (Icon Composer bundle, `.iconset`/`.icns`, dark and tinted renditions), the one-colour menu-bar template, Settings window-mode previews and documentation/site images. Sources, palette, channels and generation are in [`docs/brand.md`](docs/brand.md); `./Scripts/gen-brand-assets.sh` regenerates them locally and `./Scripts/preflight.sh` checks brand assets, notices and the bilingual static site in [`website/`](website/README.md).
@@ -52,11 +52,11 @@ xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
 
 ## Migration and compatibility
 
-Larchcast never deletes Tinycast, Raycast, Alfred or Pipcast data. Automatic first-launch migration for
-those sources is planned and not built yet; launching Larchcast copies nothing today. See
-[`docs/MIGRATION.md`](docs/MIGRATION.md) for the planned sources, merge rules, conflicts, Keychain and
-permission limits, and the manual Raycast import available today. Raycast extension support and its
-known gaps are in [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
+Larchcast never deletes Tinycast, Raycast, Alfred or Pipcast data. On first launch it discovers
+those sources, shows one summary and imports what you confirm; **Settings → General → Re-run
+migration** repeats it later. See [`docs/MIGRATION.md`](docs/MIGRATION.md) for the sources, merge
+rules, conflicts, Keychain and permission limits, and manual import options. Raycast extension
+support and its known gaps are in [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
 
 ## Contributing and governance
 
