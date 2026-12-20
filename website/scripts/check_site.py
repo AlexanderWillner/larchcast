@@ -14,6 +14,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://larchcast.netcee.de"
 CURRENT_YEAR = "2026"
 LANGS = ("de", "en")
+FORK_LINKS = (
+    "https://tinycast.dev",
+    "https://www.raycast.com",
+    "https://www.alfredapp.com",
+)
 PAGE_KEYS = (
     "home", "features", "install", "compatibility", "docs", "changelog",
     "support", "contributing", "privacy", "imprint",
@@ -214,6 +219,11 @@ def main() -> int:
         if rel not in ("compatibility/index.html", "en/compatibility/index.html",
                        "changelog/index.html", "en/changelog/index.html"):
             check("v0.22.0" not in raw, f"{rel}: Tinycast version in fork branding")
+        lineage_phrase = "einer Alternative primär zu" if expected_lang == "de" else "an alternative primarily to"
+        check(lineage_phrase in raw, f"{rel}: missing Tinycast alternative wording")
+        all_hrefs = [v for tag, attr, v in p.links if tag == "a" and attr == "href"]
+        for url in FORK_LINKS:
+            check(url in all_hrefs, f"{rel}: missing lineage link {url}")
 
         metas = {m.get("name") or m.get("property"): m.get("content", "") for m in p.meta}
         check(bool(metas.get("description")), f"{rel}: missing meta description")
@@ -394,8 +404,8 @@ def main() -> int:
         ("en", "compatibility"): ("32 of 37", "114 of 147", "Larchcast measurement", "pending"),
         ("de", "privacy"): ("netcee.de/datenschutz", "localStorage", "Telemetrie"),
         ("en", "privacy"): ("netcee.de/privacy", "localStorage", "telemetry"),
-        ("de", "imprint"): ("Alexander Willner", "DE356813929"),
-        ("en", "imprint"): ("Alexander Willner", "DE356813929"),
+        ("de", "imprint"): ("Alexander Willner", "DE356813929", "Fork von Tinycast (tinycast.dev)", "Alternative primär zu Raycast (raycast.com)", "aber auch zu Alfred (alfredapp.com)"),
+        ("en", "imprint"): ("Alexander Willner", "DE356813929", "fork of Tinycast (tinycast.dev)", "alternative primarily to Raycast (raycast.com)", "but also to Alfred (alfredapp.com)"),
         ("de", "support"): ("GitHub", "Sicherheit"),
         ("en", "support"): ("GitHub", "Security"),
         ("de", "contributing"): ("DCO", "AGPL-3.0-or-later"),
@@ -406,8 +416,8 @@ def main() -> int:
         ("en", "changelog"): ("0.1.0", "Tinycast v0.22.0"),
         ("de", "features"): ("Raycast-Erweiterungen", "iCloud"),
         ("en", "features"): ("Raycast extensions", "iCloud"),
-        ("de", "home"): ("Unter 100 MB RAM", "Von Raycast umziehen", "Die Palette in zwei Größen", "Auch an Bord"),
-        ("en", "home"): ("Under 100 MB RAM", "Move over from Raycast", "The palette in two sizes", "Also included"),
+        ("de", "home"): ("Unter 100 MB RAM", "Von Raycast umziehen", "Die Palette in zwei Größen", "Auch an Bord", "Fork von Tinycast (tinycast.dev)", "Alternative primär zu Raycast (raycast.com)", "aber auch zu Alfred (alfredapp.com)"),
+        ("en", "home"): ("Under 100 MB RAM", "Move over from Raycast", "The palette in two sizes", "Also included", "fork of Tinycast (tinycast.dev)", "alternative primarily to Raycast (raycast.com)", "but also to Alfred (alfredapp.com)"),
         ("de", "docs"): ("Erste Schritte", "Ein Kürzel zuerst lernen"),
         ("en", "docs"): ("Getting started", "Learn one shortcut first"),
     }

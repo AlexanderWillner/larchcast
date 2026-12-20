@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Larchcast – Nativer macOS-Launcher mit Raycast-Erweiterungen</title>
-  <meta name="description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Konto.">
+  <meta name="description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast (tinycast.dev), einer Alternative primär zu Raycast, aber auch zu Alfred. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Konto.">
   <meta name="theme-color" content="#faf9fd" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d0b13" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Larchcast">
   <meta property="og:title" content="Larchcast – Nativer macOS-Launcher mit Raycast-Erweiterungen">
-  <meta property="og:description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Konto.">
+  <meta property="og:description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast (tinycast.dev), einer Alternative primär zu Raycast, aber auch zu Alfred. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Konto.">
   <meta property="og:url" content="https://larchcast.netcee.de/">
   <meta property="og:image" content="https://larchcast.netcee.de/og.png">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Larchcast – Nativer macOS-Launcher mit Raycast-Erweiterungen">
-  <meta name="twitter:description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Konto.">
+  <meta name="twitter:description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast (tinycast.dev), einer Alternative primär zu Raycast, aber auch zu Alfred. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Konto.">
   <meta name="twitter:image" content="https://larchcast.netcee.de/og.png">
   <meta name="twitter:image:alt" content="Larchcast – drei Äste bilden eine Lärche über einem Stamm, umgeben von Signalringen.">
   <link rel="stylesheet" href="/assets/site.css">
@@ -71,7 +71,7 @@
       <div>
         <a class="status-pill" href="/changelog/">In Vorbereitung · macOS 26+ · Apple silicon</a>
         <h1 id="hero-title">Alles auf deinem Mac. Ein Tastendruck.</h1>
-        <p class="lead">Ein nativer, freier Launcher für deinen Mac – mit Raycast-Erweiterungen. Ohne Konto, ohne Telemetrie, unabhängiger Fork von Tinycast.</p>
+        <p class="lead">Ein nativer, freier Launcher für deinen Mac – mit Raycast-Erweiterungen. Unabhängiger Fork von <a href="https://tinycast.dev">Tinycast</a>, einer Alternative primär zu <a href="https://www.raycast.com">Raycast</a>, aber auch zu <a href="https://www.alfredapp.com">Alfred</a>. Ohne Konto, ohne Telemetrie.</p>
         <div class="command-box">
           <span class="prompt" aria-hidden="true">$</span>
           <code>git clone https://github.com/AlexanderWillner/larchcast.git</code>
@@ -95,7 +95,7 @@
         <div class="section-head">
           <span class="kicker">Warum ein Fork?</span>
           <h2 id="difference-title">Was Larchcast anders macht</h2>
-          <p>Upstream hat die Raycast-Erweiterungen entfernt. Larchcast führt sie fort – als eigenständige, freie App mit eigener Identität.</p>
+          <p>Larchcast ist ein unabhängiger Fork von <a href="https://tinycast.dev">Tinycast (tinycast.dev)</a>. Tinycast ist eine Alternative primär zu <a href="https://www.raycast.com">Raycast (raycast.com)</a>, aber auch zu <a href="https://www.alfredapp.com">Alfred (alfredapp.com)</a>. Upstream hat die Raycast-Erweiterungen entfernt; Larchcast führt sie fort – als eigenständige, freie App mit eigener Identität.</p>
         </div>
         <div class="grid">
           <article class="card card-accent">
@@ -261,7 +261,7 @@ xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
           <div>
             <span class="kicker">Offen entwickelt</span>
             <h2 id="open-title">Quellcode, Herkunft und Mitwirkung</h2>
-            <p>Larchcast ist ein unabhängiger Fork von <strong>Tinycast</strong> von Abue Ammar. Die AGPL-Lizenz und die Hinweise auf Upstream bleiben erhalten; die Änderungen am Fork stehen in <a href="https://github.com/AlexanderWillner/larchcast/blob/main/MODIFICATIONS.md">MODIFICATIONS.md</a>.</p>
+            <p>Larchcast ist ein unabhängiger Fork von <a href="https://tinycast.dev"><strong>Tinycast</strong></a> von Abue Ammar. Die AGPL-Lizenz und die Hinweise auf Upstream bleiben erhalten; die Änderungen am Fork stehen in <a href="https://github.com/AlexanderWillner/larchcast/blob/main/MODIFICATIONS.md">MODIFICATIONS.md</a>.</p>
             <p>Beiträge sind willkommen, ohne vorherige Einladung oder Vouch. Jeder Commit trägt einen DCO-Sign-off; Maintainer entscheiden über Merges.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="/contributing/">Mitwirken</a>
@@ -271,7 +271,7 @@ xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
           <div class="card">
             <h3>Herkunft in einem Satz</h3>
             <p>Based on Tinycast by Abue Ammar; Larchcast modifications by Alexander Willner and contributors; AGPL-3.0-or-later.</p>
-            <p class="small muted">Tinycast und Raycast werden nur faktisch als Herkunft genannt. Es besteht keine Verbindung zu diesen Projekten und keine Unterstützung durch sie.</p>
+            <p class="small muted">Tinycast, Raycast und Alfred werden nur faktisch als Herkunft genannt. Es besteht keine Verbindung zu diesen Projekten und keine Unterstützung durch sie.</p>
           </div>
         </div>
       </div>
@@ -285,7 +285,7 @@ xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
             <img src="/assets/mark.svg" width="30" height="30" alt="">
             <span>Larchcast</span>
           </a>
-          <p>Ein freier, nativer macOS-Launcher mit Raycast-Erweiterungen. Unabhängiger Fork von Tinycast, ohne Telemetrie.</p>
+          <p>Ein freier, nativer macOS-Launcher mit Raycast-Erweiterungen, ohne Telemetrie. Unabhängiger Fork von <a href="https://tinycast.dev">Tinycast (tinycast.dev)</a>, einer Alternative primär zu <a href="https://www.raycast.com">Raycast (raycast.com)</a>, aber auch zu <a href="https://www.alfredapp.com">Alfred (alfredapp.com)</a>.</p>
         </div>
         <div class="footer-col">
           <h2>Produkt</h2>
@@ -327,7 +327,7 @@ xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
           <a href="/impressum/">Impressum</a>
         </div>
       </div>
-      <p class="attribution">Basiert auf Tinycast von Abue Ammar; Larchcast-Änderungen von Alexander Willner und Mitwirkenden. AGPL-3.0-or-later. Keine Verbindung zu Raycast; Raycast ist eine Marke ihres jeweiligen Inhabers.</p>
+      <p class="attribution">Basiert auf Tinycast von Abue Ammar; Larchcast-Änderungen von Alexander Willner und Mitwirkenden. AGPL-3.0-or-later. Keine Verbindung zu Raycast oder Alfred; Tinycast, Raycast und Alfred sind Marken ihres jeweiligen Inhabers.</p>
     </div>
   </footer>
   <script src="/assets/site.js" defer></script>
