@@ -2,7 +2,9 @@
 
 Search Files is a palette screen for opening any file or folder on the disk. It searches Larchcast's own
 filename index, built by crawling the search scopes and kept current from FSEvents. Spotlight is not
-involved. Turn on File Search in Settings to use the Search Files command or its global shortcut.
+involved. When [DigUp](https://github.com/ARahim3/DigUp) is installed, a typed query also appends
+file-content matches from DigUp's own index. Turn on File Search in Settings to use the Search Files
+command or its global shortcut.
 **Include file results in the launcher** adds the top hits to root search. The
 design follows [fsearch](https://github.com/noahdunnagan/fsearch).
 
@@ -38,6 +40,10 @@ design follows [fsearch](https://github.com/noahdunnagan/fsearch).
   paths. Disabling File Search hides those too.
 - **A superseded query never publishes.** The session runs one search at a time, keeps only the newest
   pending request, and checks its revision before publishing.
+- **Filenames come from Larchcast's index, contents only from DigUp's.** Larchcast creates no content
+  index, history, query cache or watcher. DigUp's own folders, model and exclusions govern its index;
+  Larchcast drops what its ignore list, hidden-file setting and app-bundle rule already drop, plus
+  folders, and never waits for DigUp before showing filename rows.
 - **Share is the one system popover, and the palette stays up under it.** `AGENTS.md` keeps Larchcast's
   own dialogs because a question or a report is Larchcast's to word. A share sheet is neither: it is
   AirDrop, Mail and Messages, and re-drawing it would mean re-implementing the transports and losing
@@ -148,6 +154,18 @@ the per-entry folder and parent columns dropped. With whole-module optimization,
 single-term and name-filled queries were unchanged by folder matching, and queries completed through
 folders (`lproj localizable`, `appkit resources`, `xcode plist`) took 2.2–3.5 ms: about 1–1.5 ms for
 the folder pass, the rest for building the rows it adds.
+
+## Content matches
+
+When DigUp is installed, a typed query also runs its `digup search --json` helper, found through
+Launch Services by DigUp's bundle identifier. Filename rows publish first; the helper's answer is
+appended beneath them without repeating a filename row. `FileSearchContentQuery` owns the arguments
+and the JSON, and `FileSearchContentService` owns the process.
+
+- **The filter maps onto DigUp's kinds.** Folders and Archives start no helper at all.
+- **A newer query terminates the helper.** `FileSearchSession` cancels the content task on every
+  `search` and `cancel`, and a result still checks the revision before it appends.
+- **Absence is silent.** No DigUp, no model or a failed run yields no content rows, never an error.
 
 ## Live updates
 

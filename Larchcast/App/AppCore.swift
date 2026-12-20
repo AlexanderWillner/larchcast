@@ -51,6 +51,7 @@ final class AppCore {
     let calendarStore = CalendarStore()
     let meetingClock = MeetingClock()
     let updateChecker = UpdateCheckStore()
+    let bundleReplacement = BundleReplacementMonitor(bundleURL: Bundle.main.bundleURL)
     let supportReminders: SupportReminderStore
     let emojiIndex = EmojiIndex()
     let frequentEmoji = FrequentEmojiStore()
@@ -114,7 +115,8 @@ final class AppCore {
                 symbol: "waveform", confirmTitle: String(localized: "Continue"), tone: .neutral,
                 confirmRole: .standard)
         },
-        showMessage: { [unowned self] in self.showMessage($0, tone: $1) })
+        showMessage: { [unowned self] in self.showMessage($0, tone: $1) },
+        askAI: { [unowned self] in self.quickAICoordinator.ask($0) })
     @ObservationIgnored private(set) lazy var quicklinkCoordinator = QuicklinkCoordinator(
         store: quicklinks, settings: settings,
         appIndex: appIndex, hotKeys: hotKeys, favorites: favorites,
@@ -406,6 +408,12 @@ final class AppCore {
             currencyRates.start()
             updateChecker.onUpdateAvailable = { [weak self] in self?.updateCoordinator.offer($0) }
             updateCoordinator.applyAutomaticChecking()
+            if updateChecker.channel.updatesItself {
+                bundleReplacement.onChange = { [weak self] in
+                    self?.updateCoordinator.installedCopyChanged()
+                }
+                bundleReplacement.start()
+            }
             supportReminders.onDue = { [weak self] in self?.supportCoordinator.presentIfDue() }
             supportReminders.start()
 

@@ -11,6 +11,7 @@ struct SnippetEditorView: View {
     @State private var focusedField: SnippetEditorSession.Field?
     @FocusState private var focusedControl: SnippetEditorSession.Field?
     @State private var placeholderMenuFrame: CGRect = .zero
+    @State private var viewport: CGRect = .zero
 
     var body: some View {
         ScrollView {
@@ -20,6 +21,11 @@ struct SnippetEditorView: View {
             }
             .padding(.horizontal, metrics.spacing.xxxl * 2)
             .padding(.vertical, metrics.spacing.md)
+        }
+        .onGeometryChange(for: CGRect.self) {
+            $0.frame(in: .global)
+        } action: {
+            viewport = $0
         }
         .scrollClipDisabled()
         .edgeDissolve()
@@ -124,6 +130,13 @@ struct SnippetEditorView: View {
                 label: String(localized: "Snippet keyword"), text: $editor.keyword,
                 focus: .keyword, hint: String(localized: "Optional. Type this to expand the snippet.")
             )
+            VStack(alignment: .leading, spacing: metrics.spacing.md) {
+                fieldTitle(String(localized: "Tags"))
+                SnippetTagsField(
+                    editor: editor, focused: focusBinding(.tags), catalog: coordinator.tags,
+                    viewport: viewport)
+            }
+            .zIndex(1)
             option(
                 String(localized: "Enabled"),
                 detail: String(localized: "Disabled snippets cannot be expanded."),

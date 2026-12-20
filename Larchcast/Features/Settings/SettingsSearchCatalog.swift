@@ -61,6 +61,14 @@ enum SettingsSearchCatalog {
         var isEmpty: Bool { terms.isEmpty }
     }
 
+    /// Palette `?` scope: a bare `?` browses every pane, `?text` searches rows and panes.
+    static func scopeResults(for scoped: String, limit: Int = 50) -> [SettingsSearchEntry] {
+        guard !scoped.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return entries.filter { $0.target == nil }
+        }
+        return results(for: scoped, limit: limit)
+    }
+
     static func results(for raw: String, limit: Int = 50) -> [SettingsSearchEntry] {
         let query = Query(raw)
         guard !query.isEmpty else { return [] }
@@ -384,7 +392,7 @@ enum SettingsSearchCatalog {
         .init(.dictationModel, "Language"),
         .init(.dictationMemory, "Release model from memory"),
         .init(.dictationOutput, "Microphone"),
-        .init(.dictationOutput, "When finished"),
+        .init(.dictationOutput, "When finished", keywords: ["ask ai", "destination", "paste", "copy"]),
         .init(.dictationOutput, "Adapt capitalization", keywords: ["uppercase", "lowercase", "sentence"]),
         .init(.dictationOutput, "Insert while recording", keywords: ["live", "streaming", "chunk", "pause"])
     ]

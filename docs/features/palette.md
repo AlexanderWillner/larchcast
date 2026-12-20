@@ -80,6 +80,11 @@ A chord aimed at the selected row (⌃X, ⇧⌘F, ⌘Y and the rest) follows the
 `PaletteShortcut` recognises the key and carries its compact-bar and open-menu guards, and the screen
 answers through `perform(_:at:)`, so a new chord never adds a cast to the shell.
 
+SwiftUI can retain old key-handler closures after a render. The extension shortcut resolver reads the
+current screen when a key arrives, only in extension mode with no menu open. It must never capture the
+render's cached `PaletteScreen`: that snapshot owns its rows, and every summon would retain another
+launcher list even after the palette closes.
+
 Where a reset leaves the highlight is the screen's to say too. Every reset (an open, a new query, a
 new filter) goes through `RootPaletteView.land()`, which reads `landingSelection`, so handlers that
 fire in one update agree whatever order they run in. `onAppear` lands as well: the first show builds

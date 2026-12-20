@@ -4,6 +4,7 @@ import Foundation
 @Observable
 final class FileSearchSession {
     typealias SearchOperation = @Sendable (String, FileSearchFilter) async -> [FileSearchResult]
+    typealias ContentOperation = @Sendable (String, FileSearchFilter) async -> [FileSearchResult]
 
     enum State: Equatable {
         case idle
@@ -19,6 +20,9 @@ final class FileSearchSession {
     @ObservationIgnored private var pending: (request: Request, revision: Int)?
     @ObservationIgnored private var workerTask: Task<Void, Never>?
     @ObservationIgnored private let searchOperation: SearchOperation
+    /// Slower than the filename index, so it runs after those rows publish and appends beneath them.
+    @ObservationIgnored private let contentOperation: ContentOperation?
+    @ObservationIgnored private var contentTask: Task<Void, Never>?
     /// Kept across closes, so the blank screen opens on its rows instead of on nothing.
     @ObservationIgnored private var recent: [FileSearchResult]?
     @ObservationIgnored private var recentStamp = 0
@@ -40,10 +44,15 @@ final class FileSearchSession {
                 return index.search(prepared, filter: filter)
             }.value
         }
+        contentOperation = { query, filter in
+            guard let policy = index.policy else { return [] }
+            return await FileSearchContentService.search(query: query, filter: filter, policy: policy)
+        }
     }
 
-    init(searchOperation: @escaping SearchOperation) {
+    init(searchOperation: @escaping SearchOperation, contentOperation: ContentOperation? = nil) {
         self.searchOperation = searchOperation
+        self.contentOperation = contentOperation
     }
 
     /// An empty query is a request too: the blank screen lists what changed recently.
@@ -90,6 +99,7 @@ final class FileSearchSession {
     func cancel() {
         guard request != nil else { return }
         revision &+= 1
+        contentTask?.cancel()
         pending = nil
         request = nil
         results = []
@@ -104,6 +114,7 @@ final class FileSearchSession {
 
     private func enqueue(_ request: Request) -> Task<Void, Never> {
         revision &+= 1
+        contentTask?.cancel()
         self.request = request
         state = .searching
         pending = (request, revision)
@@ -123,8 +134,21 @@ final class FileSearchSession {
             guard revision == next.revision, request == next.request else { continue }
             if results != found { results = found }
             state = .ready
+            appendContentMatches(for: next.request, revision: next.revision)
         }
         workerTask = nil
+    }
+
+    private func appendContentMatches(for request: Request, revision: Int) {
+        guard let contentOperation, !request.query.isEmpty else { return }
+        let revision = revision
+        let request = request
+        contentTask = Task { [weak self] in
+            let matches = await contentOperation(request.query, request.filter)
+            guard let self, self.revision == revision, self.request == request else { return }
+            let shown = Set(results.map(\.id))
+            results += matches.filter { !shown.contains($0.id) }
+        }
     }
 
     /// Recent's rows are kept whoever asked; stamped, so a late finisher never replaces newer rows.

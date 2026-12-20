@@ -27,6 +27,9 @@ struct PaletteFilterTests {
         Press(
             testDescription: "the dictionary switches between dictionary and thesaurus",
             mode: .dictionary, expected: .dictionaryScope),
+        Press(
+            testDescription: "the snippet browser opens its tag filter",
+            mode: .snippets, expected: .snippetTags),
         Press(testDescription: "Quick AI opens its model selector", mode: .ai, expected: .aiModel),
         Press(
             testDescription: "a running command's own dropdown answers on its own screen",
@@ -55,11 +58,10 @@ struct PaletteFilterTests {
         #expect(press.action == press.expected)
     }
 
-    /// Every other mode was untouched by ⌘P before and has to stay that way.
+    /// Every other mode stays untouched by ⌘P.
     @Test(
         arguments: [
-            PaletteMode.launcher, .aiHistory, .calculatorHistory, .quicklinks, .snippets, .schedule,
-            .uninstall
+            PaletteMode.launcher, .aiHistory, .calculatorHistory, .quicklinks, .schedule, .uninstall
         ],
         [false, true])
     func aScreenWithoutAHeaderFilterLeavesCommandPWithTheField(_ mode: PaletteMode, _ accessory: Bool) {
@@ -69,7 +71,10 @@ struct PaletteFilterTests {
     }
 
     /// Collapsed there is no header to hang a button off, so no filter may open.
-    @Test(arguments: [PaletteMode.clipboard, .fileSearch, .emoji, .ai, .extensionCommand, .launcher])
+    @Test(
+        arguments: [
+            PaletteMode.clipboard, .fileSearch, .snippets, .emoji, .ai, .extensionCommand, .launcher
+        ])
     func theCompactBarOpensNoFilter(_ mode: PaletteMode) {
         #expect(
             PaletteFilterAction.resolve(collapsed: true, mode: mode, commandHasAccessory: true)

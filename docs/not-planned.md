@@ -95,7 +95,8 @@ launchers. We accept that to keep the app simple.
   windows only. Catching menu-bar helpers needs private Apple tools, so **those copies still land in
   your history.** Delete them by hand if you need to. ([#1407](https://github.com/abue-ammar/tinycast/issues/1407))
 - **Open images in Preview.** **Instead:** use Show in Finder. ([#1328](https://github.com/abue-ammar/tinycast/issues/1328))
-- **Link previews or website icons.** ([#1330](https://github.com/abue-ammar/tinycast/issues/1330), [#747](https://github.com/abue-ammar/tinycast/issues/747))
+- **Website icons for links.** Link entries show Open Graph preview images and metadata from the page
+  itself; favicons are not fetched. ([#1330](https://github.com/abue-ammar/tinycast/issues/1330), [#747](https://github.com/abue-ammar/tinycast/issues/747))
 - **Keep a pasted item where it was.** A pasted item always moves to the top. ([#1577](https://github.com/abue-ammar/tinycast/issues/1577))
 - **Copy without closing Larchcast.** ([#1215](https://github.com/abue-ammar/tinycast/issues/1215))
 - **A global shortcut for paste as plain text.** It lives inside Clipboard History (⌃⌘↵). ([#1172](https://github.com/abue-ammar/tinycast/issues/1172))

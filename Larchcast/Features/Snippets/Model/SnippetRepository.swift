@@ -180,11 +180,13 @@ struct SnippetRepository: Sendable {
         let name: String
         let text: String
         let keyword: String?
+        let tags: Set<SnippetTag.ID>
 
         init(_ snippet: Snippet) {
             name = snippet.name
             text = snippet.text
             keyword = snippet.keyword
+            tags = Set(snippet.tags.map(\.id))
         }
     }
 

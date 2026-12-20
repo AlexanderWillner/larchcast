@@ -4,6 +4,10 @@ import AppKit
 @Observable
 final class SnippetCoordinator {
     private(set) var editor: SnippetEditorSession?
+    private(set) var tagFilter = SnippetTag.Filter()
+
+    var tags: [SnippetTag] { store.tags }
+    var selectedTags: [SnippetTag] { tags.filter { tagFilter.selectedIDs.contains($0.id) } }
     private let store: SnippetsStore
     private let listener: SnippetKeywordListener
     private let injector: TextInjector
@@ -124,7 +128,16 @@ final class SnippetCoordinator {
     /// The switch gates the browser, the way Search Files re-checks its own before opening.
     func showSnippets(query: String = "") {
         guard settings.snippetsEnabled else { return }
+        tagFilter.toggle(nil)
         paletteCoordinator.togglePalette(mode: .snippets, seeding: query.isEmpty ? nil : query)
+    }
+
+    func toggleTag(_ id: SnippetTag.ID?) {
+        tagFilter.toggle(id)
+    }
+
+    func validateTagFilter() {
+        tagFilter.retain(tags)
     }
 
     func editSnippet(_ record: StoredSnippet?) {
@@ -176,8 +189,13 @@ final class SnippetCoordinator {
 
     func requestSnippetSave() {
         guard settings.snippetsEnabled, let editor, editor.canSave else { return }
+        let catalog = tags
+        editor.commitTag(in: catalog)
+        editor.tags = editor.tags.map { tag in catalog.first { $0.id == tag.id } ?? tag }
         editor.isSaving = true
     }
+
+    func dismissTagSuggestions() -> Bool { editor?.dismissTagSuggestions(in: tags) ?? false }
 
     func saveSnippet(_ editor: SnippetEditorSession) async {
         guard settings.snippetsEnabled, !Task.isCancelled, self.editor === editor else { return }
@@ -232,7 +250,8 @@ final class SnippetCoordinator {
             return
         }
         guard palette.mode == .snippets,
-            let index = store.browserRows(matching: palette.query).firstIndex(where: { $0.id == id })
+            let index = store.browserRows(matching: palette.query, tagFilter: tagFilter)
+                .firstIndex(where: { $0.id == id })
         else { return }
         palette.selection = index
     }

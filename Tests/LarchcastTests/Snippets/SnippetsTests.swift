@@ -91,6 +91,59 @@ struct SnippetsTests {
         #expect(draft.focusedField == .confirmation)
     }
 
+    @Test func tagIdentityDedupesAndProposesUnusedColors() {
+        let work = SnippetTag(name: "Work", color: .blue)
+        let equivalent = SnippetTag(name: "  work ", color: .red)
+        #expect(work.id == equivalent.id)
+        let unique = SnippetTag.unique([work, equivalent, SnippetTag(name: " ", color: .green)])
+        #expect(unique == [work])
+        #expect(SnippetTag.proposed(name: "  ", among: [work]) == nil)
+        #expect(SnippetTag.proposed(name: "work", among: [work]) == work)
+
+        var used: [SnippetTag] = []
+        for index in 0..<8 {
+            let tag = SnippetTag.proposed(name: "Tag \(index)", among: used)
+            #expect(tag != nil)
+            if let tag { used.append(tag) }
+        }
+        #expect(Set(used.prefix(7).map(\.color)).count == 7)
+    }
+
+    @Test func tagFilterMatchesAnySelectedTagAndPrunesMissingTags() {
+        let work = SnippetTag(name: "Work", color: .blue)
+        let personal = SnippetTag(name: "Personal", color: .green)
+        var filter = SnippetTag.Filter()
+        #expect(filter.matches([]))
+        filter.toggle(work.id)
+        #expect(filter.matches([work]))
+        #expect(!filter.matches([personal]))
+        #expect(filter.matches([work, personal]))
+        filter.toggle(personal.id)
+        #expect(filter.matches([personal]))
+        filter.toggle(work.id)
+        #expect(filter.selectedIDs == [personal.id])
+        filter.retain([work])
+        #expect(filter.selectedIDs.isEmpty)
+        #expect(filter.matches([]))
+    }
+
+    @Test func editorKeepsPendingTagsUntilSavedAndDraftsSuggestions() {
+        let work = SnippetTag(name: "Work", color: .blue)
+        let draft = SnippetEditorSession(record: nil)
+        draft.focusedField = .tags
+        draft.tagQuery = "Urgent"
+        #expect(draft.tagSuggestions(in: [work]).map(\.name) == ["Urgent"])
+        draft.commitTag(in: [work])
+        #expect(draft.tags.map(\.name) == ["Urgent"])
+        #expect(draft.tagQuery.isEmpty)
+        draft.tagQuery = "Personal"
+        draft.addTag(SnippetTag(name: "Personal", color: .green))
+        draft.name = "Signed"
+        draft.text = "Body"
+        #expect(draft.snippet.tags.map(\.name) == ["Urgent", "Personal"])
+        #expect(SnippetEditorSession(record: nil).snippet.tags.isEmpty)
+    }
+
     @Test func raycastImportKeepsValidEntriesAndTheirSourceOrder() throws {
         let imported = RaycastSnippetImport.parse([
             ["title": "Email", "text": "person@example.com", "keyword": "  !email  "],

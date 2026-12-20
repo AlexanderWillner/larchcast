@@ -40,7 +40,18 @@ uninstall` and `brew list` keep working unchanged.
   verification. It also skips the swap when the installed app is no longer the version running, so
   a `brew upgrade` made meanwhile is never rolled back.
 - **Relaunching goes through `NSApp.terminate`, never `exit`.** That is what flushes a pending note
-  draft and hands back the Hyper Key's HID-level caps remap, which outlives the process.
+  draft and hands back the Hyper Key's HID-level caps remap, which outlives the process. It is
+  performed from a run-loop timer, never inside a main-actor task: `applicationShouldTerminate`
+  answers `.terminateLater` and replies from a main-actor task, which could never run while the
+  calling job still held the main queue.
+- **A copy swapped in under the running app relaunches it.** Homebrew quits a cask's app before an
+  upgrade and reopens it afterwards, unless `brew` is running inside that app (as with the Homebrew
+  extension or a custom command), in which case it neither quits nor reopens it. `BundleReplacementMonitor`
+  watches the folder holding the bundle, and when a different build of the same bundle id lands there,
+  `UpdateCoordinator` relaunches into it once no Homebrew process is still running beneath Larchcast,
+  `UpdateReadiness` reports nothing in progress, and the new bundle's seal validates through
+  `BundleSignature`, so a half-copied bundle is never launched. Our own install is excluded, since it
+  already offers Relaunch, and so is a `.development` build, which never updates.
   Relaunch schedules termination through the main run loop, outside any Swift task or dispatch
   callback, so AppKit's nested termination loop can run the main-actor cleanup. The delegate returns
   `terminateLater` and replies when cleanup finishes, preserving system logout and shutdown requests.

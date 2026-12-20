@@ -165,6 +165,7 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
         // Drop the multi-MB preview bitmaps, so idle RAM returns near baseline.
         ImageThumbnail.purgePreviews()
         FilePreviewThumbnail.purgePreviews()
+        LinkOGImageStore.shared.purgePreviews()
         IconCache.purgeFitted()
         schedulePopToRoot()
         guard restoreFocus else { return }
@@ -424,6 +425,7 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
                 return true
             }
             if core.palette.mode == .snippetEditor, !core.palette.isComposing {
+                if core.snippetCoordinator.dismissTagSuggestions() { return true }
                 core.snippetCoordinator.cancelSnippetEditing()
                 return true
             }

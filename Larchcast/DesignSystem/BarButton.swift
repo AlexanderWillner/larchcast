@@ -73,29 +73,31 @@ struct HeaderMenuButton: View {
     let symbolSize: CGFloat
     let isOpen: Bool
     let help: String
+    let iconTint: Color?
     let action: () -> Void
     @Environment(\.metrics) private var metrics
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(
         title: String, icon: PopoverMenuIcon, symbolSize: CGFloat = Theme.Typography.menuSymbolSize,
-        isOpen: Bool, help: String, action: @escaping () -> Void
+        isOpen: Bool, help: String, iconTint: Color? = nil, action: @escaping () -> Void
     ) {
         self.title = title
         self.icon = icon
         self.symbolSize = symbolSize
         self.isOpen = isOpen
         self.help = help
+        self.iconTint = iconTint
         self.action = action
     }
 
     init(
         title: String, systemImage: String, symbolSize: CGFloat = Theme.Typography.menuSymbolSize,
-        isOpen: Bool, help: String, action: @escaping () -> Void
+        isOpen: Bool, help: String, iconTint: Color? = nil, action: @escaping () -> Void
     ) {
         self.init(
             title: title, icon: .symbol(systemImage), symbolSize: symbolSize, isOpen: isOpen,
-            help: help, action: action)
+            help: help, iconTint: iconTint, action: action)
     }
 
     var body: some View {
@@ -106,6 +108,7 @@ struct HeaderMenuButton: View {
                     EmptyView()
                 case .symbol(let name):
                     HeaderMenuSymbol(name: name, size: metrics.scaled(symbolSize))
+                        .foregroundStyle(iconTint ?? Theme.Colors.textSecondary)
                 case .asset(let name):
                     Image(name)
                         .resizable()

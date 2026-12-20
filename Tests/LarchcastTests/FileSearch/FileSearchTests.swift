@@ -407,6 +407,27 @@ struct FileSearchTests {
         #expect(FileSearchPreviewKind.isText(bytes, isWholeFile: whole) == expected)
     }
 
+    @Test func contentQueryMapsFiltersAndProtectsLeadingDash() {
+        #expect(
+            FileSearchContentQuery.arguments(for: "annual report", filter: .all)
+                == ["search", "-n", "40", "--json", "annual report"])
+        #expect(
+            FileSearchContentQuery.arguments(for: "annual", filter: .documents)
+                == ["search", "-n", "40", "--json", "--kind", "pdf,doc", "annual"])
+        #expect(
+            FileSearchContentQuery.arguments(for: "-n", filter: .images)
+                == ["search", "-n", "40", "--json", "--kind", "image,screenshot", " -n"])
+        #expect(FileSearchContentQuery.arguments(for: "annual", filter: .folders) == nil)
+        #expect(FileSearchContentQuery.arguments(for: "annual", filter: .archives) == nil)
+        #expect(FileSearchContentQuery.arguments(for: "", filter: .all) == nil)
+    }
+
+    @Test func contentQueryReadsPathsOnceAndTreatsMalformedJSONAsNoHits() {
+        let json = Data(#"[{"path":"/a/one.pdf"},{"path":"/b/two.pdf"},{"path":"/a/one.pdf"}]"#.utf8)
+        #expect(FileSearchContentQuery.paths(fromJSON: json) == ["/a/one.pdf", "/b/two.pdf"])
+        #expect(FileSearchContentQuery.paths(fromJSON: Data("not json".utf8)).isEmpty)
+    }
+
     private func score(_ query: String, _ name: String, holding: UInt8? = nil, prior: Int8 = 2) throws -> Int?
     {
         let prepared = try #require(FileSearchQuery.prepare(query))
