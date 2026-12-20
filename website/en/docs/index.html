@@ -73,6 +73,30 @@
       <p class="lead">The detailed technical documents live in the source repository. Here are the paths for installation, migration, extensions, privacy and development.</p>
     </header>
     <div class="prose narrow">
+      <h2 id="getting-started">Getting started</h2>
+      <p>Larchcast lives in the menu bar. On first launch a short welcome walks you through the key steps; you can skip any of them and reopen it later under <strong>Settings → General → Welcome guide</strong>.</p>
+      <ol class="steps">
+        <li>
+          <h3>Pick a shortcut</h3>
+          <p>Larchcast does not claim a key combination on its own. Until you choose one, open the launcher from the menu bar icon or by opening Larchcast again. Later you can change it under <strong>Settings → General → Global Shortcuts → Show Launcher</strong>; many people use <kbd>⌥Space</kbd> or a double tap such as <kbd>⌘</kbd>.</p>
+        </li>
+        <li>
+          <h3>Allow permissions only when needed</h3>
+          <p>The launcher itself needs no permissions. To paste into another app Larchcast asks for Accessibility; further grants come only when you use the feature that needs them.</p>
+        </li>
+        <li>
+          <h3>Bring your Raycast setup (optional)</h3>
+          <p>Choose your <code>.rayconfig</code> export under <strong>Settings → Backup</strong> and enter the passphrase. Import built extensions under <strong>Settings → Extensions</strong>. More under <a href="#migration">Migration</a>.</p>
+        </li>
+        <li>
+          <h3>Turn features on</h3>
+          <p>Many features are off by default: enable Snippets, Quicklinks, File Search, Notes, Dictation, Apple Shortcuts, Window Management and Custom Commands in Settings. That way only what you use runs.</p>
+        </li>
+      </ol>
+      <h3>Learn one shortcut first</h3>
+      <p>Everything happens in one window: type to search, <kbd>Return</kbd> acts on the selection, <kbd>⌘K</kbd> shows every action and <kbd>Esc</kbd> goes back. <kbd>⌘K</kbd> is the one to remember, because every screen lists its actions and shortcuts there.</p>
+
+      <h2 id="topics">Topics and further documents</h2>
       <div class="link-grid">
   <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/README.md"><strong>Development and architecture</strong><span>All documents, the architecture model and contribution rules.</span></a>
   <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/extensions.md"><strong>Raycast extensions</strong><span>How the JavaScriptCore runtime executes built extensions.</span></a>
@@ -123,7 +147,7 @@
             <img src="/assets/mark.svg" width="30" height="30" alt="">
             <span>Larchcast</span>
           </a>
-          <p>A free, native macOS launcher with Raycast extensions. Independent fork of Tinycast v0.22.0, with no telemetry and no Mac App Store.</p>
+          <p>A free, native macOS launcher with Raycast extensions. Independent fork of Tinycast, with no telemetry.</p>
         </div>
         <div class="footer-col">
           <h2>Product</h2>

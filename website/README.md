@@ -10,9 +10,10 @@ no build step, no framework, no npm dependencies and no external runtime request
   `changelog/`, `support/`, `contributing/`, `datenschutz/`, `impressum/`.
 - English mirrors them under `/en/` (`privacy/` and `imprint/` are the English legal slugs).
 - `404.html` is bilingual and served for unknown paths.
-- `assets/` holds the stylesheet, two progressive-enhancement scripts, the gradient mark and the
-  system-styled app icon. `favicon.ico`, `favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png`,
-  `apple-touch-icon.png`, `og.png` and `og-en.png` sit at the root.
+- `assets/` holds the stylesheet, two progressive-enhancement scripts (theme choice and copy
+  buttons), the gradient mark, the rounded app icon and the two original palette schematics.
+  `favicon.ico`, `favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`,
+  `og.png` and `og-en.png` sit at the root.
 - `_headers` sets a self-only Content Security Policy, security headers and cache rules.
   `_redirects` redirects `/de` and `/de/*` to the German root and enforces the trailing slash for
   `/support` and `/changelog` in both languages.
@@ -37,8 +38,9 @@ python3 website/scripts/check_site.py
 `check_site.py` verifies every local link, fragment, image and stylesheet, canonical/alternate URLs,
 Open Graph required fields, sitemap parity, the self-only CSP, no inline styles or scripts, no
 external fonts/CDNs/cookies/trackers, one `h1`, skip links, image `alt`/dimensions, the current
-copyright year and the required page topics. `preflight.sh` additionally checks branding, all brand
-assets, notices and the copyright year.
+copyright year, the required page topics, the renderable mark trunk and parallel boughs, and the
+absence of store references, fork-version wording and the old icon caption. `preflight.sh`
+additionally checks branding, all brand assets, notices and the copyright year.
 
 After editing HTML/CSS, check the site in a browser at 390, 768 and 1440 px in light and dark mode,
 with keyboard navigation and with reduced motion. The header language switch, theme button and
@@ -61,5 +63,5 @@ the netcee.de zone and account access are in the fork plan and netcee.de operati
 first deploy should be verified in the browser (HTTPS certificate, `/en/`, 404 page, headers,
 favicons and Open Graph image) once the captain connects the subdomain.
 
-No App Store metadata, App Store pages, pricing or store links belong on this site. The fork has
-no Mac App Store target, no StoreKit and no payments.
+No store metadata, store pages, pricing or store links belong on this site. The fork has no store
+target, no purchase framework and no payments.

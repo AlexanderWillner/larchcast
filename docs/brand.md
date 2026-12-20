@@ -8,10 +8,13 @@ logo, bolt, icon or screenshot is reused. Tinycast and Raycast are named only as
 ## Idea and mark
 
 The name joins **larch** and **cast**. The mark is a larch spire built from three stacked boughs
-and a trunk, sitting inside two faint concentric broadcast rings. It reads as a tree at large
-sizes, as an upward stack at 16 px and as a one-colour tree in the menu bar. The lattice is
-symmetric, rounded and geometric so it stays legible in the Dock, Spotlight, Finder and the menu
-bar.
+and a trunk, sitting inside two faint concentric broadcast rings. All three boughs share one slope
+and equal spacing between them, so the lines stay parallel from the apex to the rounded ends. Each
+bough keeps its own `objectBoundingBox` gradient; the vertical trunk uses a separate
+`gradientUnits="userSpaceOnUse"` gradient because a vertical line has a zero-width bounding box and
+would otherwise lose its trunk in SVG renderers. It reads as a tree at large sizes, as an upward
+stack at 16 px and as a one-colour tree in the menu bar. The lattice is symmetric, rounded and
+geometric so it stays legible in the Dock, Spotlight, Finder and the menu bar.
 
 The app icon uses the same mark in a light-to-violet gradient on a deep ink-violet square with a
 soft radial halo and two signal rings. The square is full-bleed: the 1024 px master has an opaque
@@ -88,7 +91,8 @@ What it generates:
 | `Larchcast/Assets.xcassets/WindowModeCompact.imageset/compact.jpg`, `WindowModeExpanded.imageset/expanded.jpg` | 540 × 320 JPEG | Settings window-mode previews |
 | `website/favicon.svg`, `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` | SVG, multi-size ICO (16/32/48), PNG 16/32/180 | Website icons |
 | `website/og.png`, `website/og-en.png` | 1200 × 630 opaque RGB PNG | German/English Open Graph and Twitter cards |
-| `website/assets/mark.svg`, `website/assets/app-icon.png` | Transparent mark; 512 × 512 system-styled Icon Composer `Default` export | Website header and hero |
+| `website/assets/mark.svg`, `website/assets/app-icon.png` | Transparent gradient mark with trunk and rings; 512 × 512 rounded icon rendered from `larchcast-favicon.svg` | Website header and hero |
+| `website/assets/palette-compact.svg`, `website/assets/palette-expanded.svg` | Original 540 × 320 palette-mode schematics | Website palette preview |
 
 `Larchcast/larchcast.icon/icon.json` names `larchcast-icon.svg` as the `larch` layer with automatic
 fill, neutral shadow and translucent material. The app icon in the built bundle therefore follows

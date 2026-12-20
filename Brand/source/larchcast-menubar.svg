@@ -2,9 +2,9 @@
   <!-- Copyright (C) 2026 Alexander Willner and contributors. AGPL-3.0-or-later. -->
   <!-- Menu-bar template: one colour, alpha only; macOS applies the menu-bar tint. -->
   <g fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M5.4 5.4 L9 2.1 L12.6 5.4"/>
-    <path d="M4.2 8.8 L9 5.3 L13.8 8.8"/>
-    <path d="M3 12.3 L9 8.6 L15 12.3"/>
-    <path d="M9 11.6 L9 15.8"/>
+    <path d="M6.5 4.2 L9 2.2 L11.5 4.2"/>
+    <path d="M5 8.4 L9 5.2 L13 8.4"/>
+    <path d="M3.5 12.6 L9 8.2 L14.5 12.6"/>
+    <path d="M9 12.6 L9 15.8" stroke-width="1.5"/>
   </g>
 </svg>

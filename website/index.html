@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Larchcast – Nativer macOS-Launcher mit Raycast-Erweiterungen</title>
-  <meta name="description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast v0.22.0. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Mac App Store.">
+  <meta name="description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Konto.">
   <meta name="theme-color" content="#faf9fd" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d0b13" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Larchcast">
   <meta property="og:title" content="Larchcast – Nativer macOS-Launcher mit Raycast-Erweiterungen">
-  <meta property="og:description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast v0.22.0. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Mac App Store.">
+  <meta property="og:description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Konto.">
   <meta property="og:url" content="https://larchcast.netcee.de/">
   <meta property="og:image" content="https://larchcast.netcee.de/og.png">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Larchcast – Nativer macOS-Launcher mit Raycast-Erweiterungen">
-  <meta name="twitter:description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast v0.22.0. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Mac App Store.">
+  <meta name="twitter:description" content="Larchcast ist ein freier, nativer macOS-Launcher und unabhängiger Fork von Tinycast. Raycast-Erweiterungen bleiben, ohne Telemetrie und ohne Konto.">
   <meta name="twitter:image" content="https://larchcast.netcee.de/og.png">
   <meta name="twitter:image:alt" content="Larchcast – drei Äste bilden eine Lärche über einem Stamm, umgeben von Signalringen.">
   <link rel="stylesheet" href="/assets/site.css">
@@ -69,21 +69,24 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div>
-        <span class="eyebrow">Freier Open-Source-Launcher für macOS 26+</span>
+        <a class="status-pill" href="/changelog/">In Vorbereitung · macOS 26+ · Apple silicon</a>
         <h1 id="hero-title">Alles auf deinem Mac. Ein Tastendruck.</h1>
-        <p class="lead">Larchcast ist ein nativer macOS-Launcher und unabhängiger Fork von Tinycast v0.22.0. Er hält die Raycast-Erweiterungslaufzeit am Leben, bleibt ohne Telemetrie und erscheint nicht im Mac App Store.</p>
+        <p class="lead">Ein nativer, freier Launcher für deinen Mac – mit Raycast-Erweiterungen. Ohne Konto, ohne Telemetrie, unabhängiger Fork von Tinycast.</p>
+        <div class="command-box">
+          <span class="prompt" aria-hidden="true">$</span>
+          <code>git clone https://github.com/AlexanderWillner/larchcast.git</code>
+        </div>
+        <p class="small muted command-note">Heute aus dem Quellcode; die signierte Beta und der Homebrew-Cask folgen. <a href="/install/">Installationswege</a></p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/install/">Installationsweg ansehen</a>
+          <a class="btn btn-primary" href="/install/#source">Aus dem Quellcode bauen</a>
           <a class="btn btn-secondary" href="/features/">Funktionen entdecken</a>
         </div>
         <ul class="fact-list" aria-label="Eckdaten">
-          <li>macOS 26+</li><li>Apple silicon</li><li>AGPL-3.0-or-later</li><li>Kein Mac App Store</li>
+          <li>macOS 26+</li><li>Apple silicon</li><li>Unter 100 MB RAM</li><li>Keine Drittanbieter-Abhängigkeiten</li>
         </ul>
-        <p class="mt-2"><span class="status status-warn">In Vorbereitung · erste signierte Beta noch nicht veröffentlicht</span></p>
       </div>
       <figure class="hero-art">
         <img src="/assets/app-icon.png" width="286" height="286" alt="Larchcast-App-Icon: drei gestapelte Äste bilden eine Lärche über einem Stamm, umgeben von zwei Signalringen auf dunklem Violett.">
-        <figcaption>Original-App-Icon, 2026</figcaption>
       </figure>
     </section>
 
@@ -92,7 +95,7 @@
         <div class="section-head">
           <span class="kicker">Warum ein Fork?</span>
           <h2 id="difference-title">Was Larchcast anders macht</h2>
-          <p>Upstream hat die Raycast-Erweiterungen entfernt. Larchcast führt sie fort – als eigenständige, freie App mit eigener Identität und ohne Store-Zwang.</p>
+          <p>Upstream hat die Raycast-Erweiterungen entfernt. Larchcast führt sie fort – als eigenständige, freie App mit eigener Identität.</p>
         </div>
         <div class="grid">
           <article class="card card-accent">
@@ -104,8 +107,8 @@
             <p>Keine Konten bei uns, keine Analyse, keine Cookies. Deine Daten bleiben auf dem Mac; netzwerkabhängige Funktionen fragen vor dem Zugriff. iCloud-Synchronisierung ist in der ersten Beta aus. <a href="/datenschutz/">Zum Datenschutz</a></p>
           </article>
           <article class="card">
-            <h3>Ehrlich statt Store</h3>
-            <p>Kein Mac App Store, kein StoreKit, keine In-App-Käufe und keine Zahlungen. Der Quellcode steht unter AGPL-3.0-or-later; die Änderungen am Fork sind dokumentiert. <a href="/contributing/">So kannst du mitwirken</a></p>
+            <h3>Offen und unabhängig</h3>
+            <p>Der Quellcode steht unter AGPL-3.0-or-later; die Änderungen am Fork sind dokumentiert. Es gibt keine Zahlungen und keine Upstream-Dienste. <a href="/contributing/">So kannst du mitwirken</a></p>
           </article>
         </div>
       </div>
@@ -116,7 +119,7 @@
         <div class="section-head">
           <span class="kicker">Funktionen</span>
           <h2 id="tools-title">Ein Launcher, viele Werkzeuge</h2>
-          <p>Suche, Zwischenablage, Rechnen, Fenster und Erweiterungen in einer schnellen, tastaturfreundlichen Oberfläche.</p>
+          <p>Suche, Zwischenablage, Rechnen, Fenster und Erweiterungen in einer schnellen, tastaturfreundlichen Oberfläche. Viele Funktionen sind standardmäßig aus und lassen sich in den Einstellungen aktivieren – so läuft nur, was du nutzt.</p>
         </div>
         <div class="grid">
           <article class="card">
@@ -150,6 +153,59 @@
             <p>Gebaute Erweiterungen nativ ausführen und KI mit deinem eigenen Anbieter und Schlüssel nutzen. <a href="/features/">Mehr dazu</a></p>
           </article>
         </div>
+        <p class="also-title">Auch an Bord</p>
+        <ul class="pill-list" aria-label="Weitere Funktionen">
+          <li>Snippets</li><li>Quicklinks</li><li>Notizen</li><li>Emoji &amp; Symbole</li><li>Dateisuche</li><li>Diktieren</li><li>Kalender &amp; Meetings</li><li>Kamera</li><li>Apple Shortcuts</li><li>Menüsuche</li><li>Fensterlayouts</li><li>Rooms</li><li>Eigene Befehle &amp; MCP</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="palette-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">In Aktion</span>
+          <h2 id="palette-title">Die Palette in zwei Größen</h2>
+          <p>Die kompakte Leiste für den schnellen Einstieg und die erweiterte Palette für Ergebnisse und Aktionen. Die Bilder sind schematische Vorschauen; echte Screenshots folgen mit der ersten Beta.</p>
+        </div>
+        <div class="preview-grid">
+          <figure>
+            <img src="/assets/palette-compact.svg" width="540" height="320" alt="Schematische Vorschau der kompakten Larchcast-Leiste: eine dunkle, abgerundete Suchleiste mit Symbol, Eingabefeld und Aktion auf violettem Hintergrund.">
+            <figcaption>Kompakte Leiste: öffnen, tippen, Enter drücken.</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/palette-expanded.svg" width="540" height="320" alt="Schematische Vorschau der erweiterten Larchcast-Palette: ein dunkles Panel mit Suchfeld, Trefferliste und hervorgehobener Aktion auf violettem Hintergrund.">
+            <figcaption>Erweiterte Palette: Treffer, Vorschau und Aktionen an einem Ort.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="move-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Umziehen</span>
+          <h2 id="move-title">Von Raycast umziehen</h2>
+          <p>Dein Raycast-Export lässt sich heute schon importieren. Automatische Migration aus Tinycast, Raycast, Alfred und Pipcast ist geplant, aber noch nicht gebaut.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>In Raycast exportieren</h3>
+            <p>Exportiere deine Einstellungen und Daten in Raycast und merke dir die Passphrase. Larchcast liest <code>.rayconfig</code>-Exporte aus Raycast v2.x.</p>
+          </li>
+          <li>
+            <h3>In Larchcast importieren</h3>
+            <p>Öffne <strong>Einstellungen → Backup</strong>, wähle die <code>.rayconfig</code>-Datei und gib die Passphrase ein. Larchcast liest nie den Schlüsselbund.</p>
+          </li>
+          <li>
+            <h3>Erweiterungen ergänzen</h3>
+            <p>Gebaute Raycast-Erweiterungen importierst du unter <strong>Einstellungen → Erweiterungen</strong>. Prüfe danach die Zusammenfassung mit Konflikten und übersprungenen Einträgen.</p>
+          </li>
+          <li>
+            <h3>Berechtigungen erteilen</h3>
+            <p>macOS-Berechtigungen und Schlüsselbund-Einträge gelten pro Bundle-ID und werden in Larchcast einmal neu erteilt.</p>
+          </li>
+        </ol>
+        <p class="mt-2 small muted">Originaldaten bleiben unberührt. Details und was nicht mitwandern kann, stehen in der <a href="/docs/#migration">Dokumentation zur Migration</a>.</p>
       </div>
     </section>
 
@@ -185,7 +241,7 @@
               <a class="btn btn-secondary" href="/docs/">Dokumentation öffnen</a>
             </div>
           </div>
-          <div>
+          <div class="code-block">
             <span class="code-label">Kurzfassung</span>
             <pre><code>git clone https://github.com/AlexanderWillner/larchcast.git
 cd larchcast
@@ -205,7 +261,7 @@ xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
           <div>
             <span class="kicker">Offen entwickelt</span>
             <h2 id="open-title">Quellcode, Herkunft und Mitwirkung</h2>
-            <p>Larchcast ist ein unabhängiger Fork von <strong>Tinycast v0.22.0</strong> von Abue Ammar. Die AGPL-Lizenz und die Hinweise auf Upstream bleiben erhalten; die Änderungen am Fork stehen in <a href="https://github.com/AlexanderWillner/larchcast/blob/main/MODIFICATIONS.md">MODIFICATIONS.md</a>.</p>
+            <p>Larchcast ist ein unabhängiger Fork von <strong>Tinycast</strong> von Abue Ammar. Die AGPL-Lizenz und die Hinweise auf Upstream bleiben erhalten; die Änderungen am Fork stehen in <a href="https://github.com/AlexanderWillner/larchcast/blob/main/MODIFICATIONS.md">MODIFICATIONS.md</a>.</p>
             <p>Beiträge sind willkommen, ohne vorherige Einladung oder Vouch. Jeder Commit trägt einen DCO-Sign-off; Maintainer entscheiden über Merges.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="/contributing/">Mitwirken</a>
@@ -229,7 +285,7 @@ xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
             <img src="/assets/mark.svg" width="30" height="30" alt="">
             <span>Larchcast</span>
           </a>
-          <p>Ein freier, nativer macOS-Launcher mit Raycast-Erweiterungen. Unabhängiger Fork von Tinycast v0.22.0, ohne Telemetrie und ohne Mac App Store.</p>
+          <p>Ein freier, nativer macOS-Launcher mit Raycast-Erweiterungen. Unabhängiger Fork von Tinycast, ohne Telemetrie.</p>
         </div>
         <div class="footer-col">
           <h2>Produkt</h2>

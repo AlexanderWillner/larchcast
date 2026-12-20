@@ -16,14 +16,19 @@
       <stop offset="0.42" stop-color="#C7A4FF"/>
       <stop offset="1" stop-color="#8C55FF"/>
     </linearGradient>
+    <linearGradient id="trunk" gradientUnits="userSpaceOnUse" x1="512" y1="736" x2="512" y2="842">
+      <stop offset="0" stop-color="#F2EBFF"/>
+      <stop offset="0.48" stop-color="#C7A4FF"/>
+      <stop offset="1" stop-color="#8C55FF"/>
+    </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect width="1200" height="630" fill="url(#halo)"/>
   <g transform="translate(82 113) scale(0.395)" fill="none" stroke="url(#mark)" stroke-width="84" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M414 378 L512 244 L610 378"/>
-    <path d="M354 558 L512 388 L670 558"/>
-    <path d="M296 736 L512 574 L728 736"/>
-    <path d="M512 736 L512 842" stroke-width="76"/>
+    <path d="M412 300 L512 220 L612 300"/>
+    <path d="M352 518 L512 390 L672 518"/>
+    <path d="M292 736 L512 560 L732 736"/>
+    <path d="M512 736 L512 842" stroke="url(#trunk)" stroke-width="76"/>
   </g>
   <line x1="512" y1="126" x2="512" y2="504" stroke="#B99CFF" stroke-opacity="0.25" stroke-width="2"/>
   <text x="566" y="278" fill="#F7F3FF" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="104" font-weight="700" letter-spacing="-4">Larchcast</text>

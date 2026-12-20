@@ -17,15 +17,20 @@
       <stop offset="0.42" stop-color="#C7A4FF"/>
       <stop offset="1" stop-color="#8C55FF"/>
     </linearGradient>
+    <linearGradient id="trunk" gradientUnits="userSpaceOnUse" x1="512" y1="736" x2="512" y2="842">
+      <stop offset="0" stop-color="#F2EBFF"/>
+      <stop offset="0.48" stop-color="#C7A4FF"/>
+      <stop offset="1" stop-color="#8C55FF"/>
+    </linearGradient>
   </defs>
   <rect width="1024" height="1024" fill="url(#bg)"/>
   <circle cx="512" cy="486" r="440" fill="url(#halo)"/>
   <circle cx="512" cy="486" r="360" fill="none" stroke="#B99CFF" stroke-opacity="0.12" stroke-width="10"/>
   <circle cx="512" cy="486" r="430" fill="none" stroke="#B99CFF" stroke-opacity="0.07" stroke-width="8"/>
   <g fill="none" stroke="url(#mark)" stroke-width="84" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M414 378 L512 244 L610 378"/>
-    <path d="M354 558 L512 388 L670 558"/>
-    <path d="M296 736 L512 574 L728 736"/>
+    <path d="M412 300 L512 220 L612 300"/>
+    <path d="M352 518 L512 390 L672 518"/>
+    <path d="M292 736 L512 560 L732 736"/>
   </g>
-  <path d="M512 736 L512 842" fill="none" stroke="url(#mark)" stroke-width="76" stroke-linecap="round"/>
+  <path d="M512 736 L512 842" fill="none" stroke="url(#trunk)" stroke-width="76" stroke-linecap="round"/>
 </svg>
