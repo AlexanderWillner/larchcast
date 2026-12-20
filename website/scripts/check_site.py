@@ -370,6 +370,21 @@ def main() -> int:
     check('gradientUnits="userSpaceOnUse"' in mark_svg and 'stroke="url(#trunk)"' in mark_svg
           and "M512 736 L512 842" in mark_svg,
           "mark.svg trunk gradient would not render")
+    boughs = re.findall(
+        r'<path d="M(\d+(?:\.\d+)?) (\d+(?:\.\d+)?) L512 (\d+(?:\.\d+)?) L(\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/>',
+        mark_svg,
+    )
+    check(len(boughs) == 3, "mark.svg should contain three bough paths")
+    if len(boughs) == 3:
+        slopes = []
+        apexes = []
+        for x1, y1, apex, x2, y2 in boughs:
+            slopes.append((float(y1) - float(apex)) / (512 - float(x1)))
+            slopes.append((float(y2) - float(apex)) / (float(x2) - 512))
+            apexes.append(float(apex))
+        check(max(slopes) - min(slopes) < 1e-6, "mark.svg boughs are not parallel")
+        gaps = [round(apexes[i + 1] - apexes[i], 6) for i in range(len(apexes) - 1)]
+        check(len(set(gaps)) == 1, "mark.svg bough spacing is not equal")
 
     # Required page topics are present in both languages.
     keyword_expectations = {

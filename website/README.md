@@ -38,9 +38,9 @@ python3 website/scripts/check_site.py
 `check_site.py` verifies every local link, fragment, image and stylesheet, canonical/alternate URLs,
 Open Graph required fields, sitemap parity, the self-only CSP, no inline styles or scripts, no
 external fonts/CDNs/cookies/trackers, one `h1`, skip links, image `alt`/dimensions, the current
-copyright year, the required page topics, the renderable mark trunk, and the absence of store
-references, fork-version wording and the old icon caption. `preflight.sh` additionally checks branding, all brand
-assets, notices and the copyright year.
+copyright year, the required page topics, the renderable mark trunk and parallel boughs, and the
+absence of store references, fork-version wording and the old icon caption. `preflight.sh`
+additionally checks branding, all brand assets, notices and the copyright year.
 
 After editing HTML/CSS, check the site in a browser at 390, 768 and 1440 px in light and dark mode,
 with keyboard navigation and with reduced motion. The header language switch, theme button and

@@ -8,13 +8,13 @@ logo, bolt, icon or screenshot is reused. Tinycast and Raycast are named only as
 ## Idea and mark
 
 The name joins **larch** and **cast**. The mark is a larch spire built from three stacked boughs
-and a trunk, sitting inside two faint concentric broadcast rings. Each bough keeps its own
-`objectBoundingBox` gradient; the vertical trunk uses a separate `gradientUnits="userSpaceOnUse"`
-gradient because a vertical line has a zero-width bounding box and would otherwise lose its trunk in
-SVG renderers. It reads as a tree at large
-sizes, as an upward stack at 16 px and as a one-colour tree in the menu bar. The lattice is
-symmetric, rounded and geometric so it stays legible in the Dock, Spotlight, Finder and the menu
-bar.
+and a trunk, sitting inside two faint concentric broadcast rings. All three boughs share one slope
+and equal spacing between them, so the lines stay parallel from the apex to the rounded ends. Each
+bough keeps its own `objectBoundingBox` gradient; the vertical trunk uses a separate
+`gradientUnits="userSpaceOnUse"` gradient because a vertical line has a zero-width bounding box and
+would otherwise lose its trunk in SVG renderers. It reads as a tree at large sizes, as an upward
+stack at 16 px and as a one-colour tree in the menu bar. The lattice is symmetric, rounded and
+geometric so it stays legible in the Dock, Spotlight, Finder and the menu bar.
 
 The app icon uses the same mark in a light-to-violet gradient on a deep ink-violet square with a
 soft radial halo and two signal rings. The square is full-bleed: the 1024 px master has an opaque
