@@ -73,6 +73,30 @@
       <p class="lead">Die ausführlichen technischen Dokumente liegen im Quellcode-Repository. Hier sind die Wege für Installation, Migration, Erweiterungen, Datenschutz und Entwicklung.</p>
     </header>
     <div class="prose narrow">
+      <h2 id="getting-started">Erste Schritte</h2>
+      <p>Larchcast lebt in der Menüleiste. Beim ersten Start führt dich eine kurze Einführung durch die wichtigsten Schritte; du kannst jeden überspringen und später unter <strong>Einstellungen → Allgemein → Einführung</strong> erneut öffnen.</p>
+      <ol class="steps">
+        <li>
+          <h3>Kürzel wählen</h3>
+          <p>Larchcast belegt keine Tastenkombination von selbst. Bis du ein Kürzel wählst, öffnest du den Launcher über das Menüleisten-Symbol oder indem du Larchcast erneut öffnest. Später änderst du es unter <strong>Einstellungen → Allgemein → Globale Kurzbefehle → Launcher anzeigen</strong>; viele nutzen <kbd>⌥Space</kbd> oder ein Doppeltippen wie <kbd>⌘</kbd>.</p>
+        </li>
+        <li>
+          <h3>Berechtigungen nur bei Bedarf</h3>
+          <p>Der Launcher selbst braucht keine Berechtigungen. Für das Einfügen in andere Apps fragt Larchcast nach Bedienungshilfen; weitere Rechte kommen erst, wenn du die passende Funktion nutzt.</p>
+        </li>
+        <li>
+          <h3>Raycast-Daten übernehmen (optional)</h3>
+          <p>Wähle unter <strong>Einstellungen → Backup</strong> deinen <code>.rayconfig</code>-Export und gib die Passphrase ein. Gebaute Erweiterungen importierst du unter <strong>Einstellungen → Erweiterungen</strong>. Mehr unter <a href="#migration">Migration</a>.</p>
+        </li>
+        <li>
+          <h3>Funktionen einschalten</h3>
+          <p>Viele Funktionen sind standardmäßig aus: Snippets, Quicklinks, Dateisuche, Notizen, Diktieren, Apple Shortcuts, Fensterverwaltung und eigene Befehle aktivierst du in den Einstellungen. So läuft nur, was du nutzt.</p>
+        </li>
+      </ol>
+      <h3>Ein Kürzel zuerst lernen</h3>
+      <p>Alles passiert in einem Fenster: Tippen sucht, <kbd>Return</kbd> führt die Auswahl aus, <kbd>⌘K</kbd> zeigt alle Aktionen und <kbd>Esc</kbd> geht zurück. <kbd>⌘K</kbd> ist das wichtigste Kürzel, weil jeder Bildschirm dort seine Aktionen mit Kürzeln auflistet.</p>
+
+      <h2 id="topics">Themen und weiterführende Dokumente</h2>
       <div class="link-grid">
   <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/README.md"><strong>Entwicklung und Architektur</strong><span>Alle Dokumente, das Architekturmodell und die Regeln für Beiträge.</span></a>
   <a class="link-card" href="https://github.com/AlexanderWillner/larchcast/blob/main/docs/features/extensions.md"><strong>Raycast-Erweiterungen</strong><span>Wie die JavaScriptCore-Laufzeit gebaute Erweiterungen ausführt.</span></a>
@@ -123,7 +147,7 @@
             <img src="/assets/mark.svg" width="30" height="30" alt="">
             <span>Larchcast</span>
           </a>
-          <p>Ein freier, nativer macOS-Launcher mit Raycast-Erweiterungen. Unabhängiger Fork von Tinycast v0.22.0, ohne Telemetrie und ohne Mac App Store.</p>
+          <p>Ein freier, nativer macOS-Launcher mit Raycast-Erweiterungen. Unabhängiger Fork von Tinycast, ohne Telemetrie.</p>
         </div>
         <div class="footer-col">
           <h2>Produkt</h2>

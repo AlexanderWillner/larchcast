@@ -36,6 +36,7 @@ REQUIRED_FILES = (
     "favicon-32x32.png", "apple-touch-icon.png", "og.png", "og-en.png",
     "assets/site.css", "assets/site.js", "assets/theme-init.js",
     "assets/mark.svg", "assets/app-icon.png",
+    "assets/palette-compact.svg", "assets/palette-expanded.svg",
 )
 
 errors: list[str] = []
@@ -201,10 +202,18 @@ def main() -> int:
         check(p.script_without_src == 0, f"{rel}: inline script found (CSP script-src 'self')")
         check("iframe" not in p.tags, f"{rel}: iframe found")
         check("form" not in p.tags, f"{rel}: form found")
-        check(CURRENT_YEAR in path.read_text(encoding="utf-8"),
-              f"{rel}: current copyright year {CURRENT_YEAR} not in content")
-        check("2025" not in path.read_text(encoding="utf-8") and "© 2024" not in path.read_text(encoding="utf-8"),
-              f"{rel}: stale copyright year found")
+        raw = path.read_text(encoding="utf-8")
+        check(CURRENT_YEAR in raw, f"{rel}: current copyright year {CURRENT_YEAR} not in content")
+        check("2025" not in raw and "© 2024" not in raw, f"{rel}: stale copyright year found")
+        check(not re.search(r"app\s*store|storekit", raw, re.I),
+              f"{rel}: store reference found")
+        check(not re.search(r"fork (von|of) Tinycast v?\d", raw, re.I),
+              f"{rel}: fork wording still carries a Tinycast version")
+        check("Original-App-Icon" not in raw and "Original app icon" not in raw,
+              f"{rel}: unexplained Original-Icon caption found")
+        if rel not in ("compatibility/index.html", "en/compatibility/index.html",
+                       "changelog/index.html", "en/changelog/index.html"):
+            check("v0.22.0" not in raw, f"{rel}: Tinycast version in fork branding")
 
         metas = {m.get("name") or m.get("property"): m.get("content", "") for m in p.meta}
         check(bool(metas.get("description")), f"{rel}: missing meta description")
@@ -357,6 +366,11 @@ def main() -> int:
     check("fetch(" not in (ROOT / "assets/site.js").read_text(encoding="utf-8"), "site.js makes network requests")
     check("fetch(" not in (ROOT / "assets/theme-init.js").read_text(encoding="utf-8"), "theme-init.js makes network requests")
 
+    mark_svg = (ROOT / "assets/mark.svg").read_text(encoding="utf-8")
+    check('gradientUnits="userSpaceOnUse"' in mark_svg and 'stroke="url(#trunk)"' in mark_svg
+          and "M512 736 L512 842" in mark_svg,
+          "mark.svg trunk gradient would not render")
+
     # Required page topics are present in both languages.
     keyword_expectations = {
         ("de", "install"): ("Homebrew", "brew install --cask larchcast", "Quellcode"),
@@ -377,6 +391,10 @@ def main() -> int:
         ("en", "changelog"): ("0.1.0", "Tinycast v0.22.0"),
         ("de", "features"): ("Raycast-Erweiterungen", "iCloud"),
         ("en", "features"): ("Raycast extensions", "iCloud"),
+        ("de", "home"): ("Unter 100 MB RAM", "Von Raycast umziehen", "Die Palette in zwei Größen", "Auch an Bord"),
+        ("en", "home"): ("Under 100 MB RAM", "Move over from Raycast", "The palette in two sizes", "Also included"),
+        ("de", "docs"): ("Erste Schritte", "Ein Kürzel zuerst lernen"),
+        ("en", "docs"): ("Getting started", "Learn one shortcut first"),
     }
     for (lang, key), words in keyword_expectations.items():
         path = page_file(lang, key)

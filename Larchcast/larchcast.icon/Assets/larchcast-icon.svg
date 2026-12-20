@@ -17,6 +17,11 @@
       <stop offset="0.42" stop-color="#C7A4FF"/>
       <stop offset="1" stop-color="#8C55FF"/>
     </linearGradient>
+    <linearGradient id="trunk" gradientUnits="userSpaceOnUse" x1="512" y1="736" x2="512" y2="842">
+      <stop offset="0" stop-color="#F2EBFF"/>
+      <stop offset="0.48" stop-color="#C7A4FF"/>
+      <stop offset="1" stop-color="#8C55FF"/>
+    </linearGradient>
   </defs>
   <rect width="1024" height="1024" fill="url(#bg)"/>
   <circle cx="512" cy="486" r="440" fill="url(#halo)"/>
@@ -27,5 +32,5 @@
     <path d="M354 558 L512 388 L670 558"/>
     <path d="M296 736 L512 574 L728 736"/>
   </g>
-  <path d="M512 736 L512 842" fill="none" stroke="url(#mark)" stroke-width="76" stroke-linecap="round"/>
+  <path d="M512 736 L512 842" fill="none" stroke="url(#trunk)" stroke-width="76" stroke-linecap="round"/>
 </svg>

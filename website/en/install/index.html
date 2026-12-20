@@ -119,7 +119,7 @@ xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
       <ul>
         <li><strong>System:</strong> macOS 26 or later, Apple silicon (arm64).</li>
         <li><strong>Building:</strong> Xcode 27 and XcodeGen; Node is only used by generator and check scripts, not by the app itself.</li>
-        <li><strong>No Mac App Store:</strong> Larchcast ships directly and through Homebrew; there is no StoreKit and there are no in-app purchases.</li>
+        <li><strong>Distribution:</strong> Larchcast ships directly and through Homebrew; there are no accounts and no payments.</li>
         <li><strong>Migration:</strong> Existing Tinycast, Raycast, Alfred and Pipcast data is not changed. Automatic migration is planned but not built yet; macOS permissions and Keychain items must be granted again once because the bundle ID is new. <a href="/en/docs/">More in the documentation</a></li>
       </ul>
     </div>
@@ -132,7 +132,7 @@ xcodebuild -project Larchcast.xcodeproj -scheme Larchcast -configuration Debug \
             <img src="/assets/mark.svg" width="30" height="30" alt="">
             <span>Larchcast</span>
           </a>
-          <p>A free, native macOS launcher with Raycast extensions. Independent fork of Tinycast v0.22.0, with no telemetry and no Mac App Store.</p>
+          <p>A free, native macOS launcher with Raycast extensions. Independent fork of Tinycast, with no telemetry.</p>
         </div>
         <div class="footer-col">
           <h2>Product</h2>

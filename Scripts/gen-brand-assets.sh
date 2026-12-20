@@ -64,14 +64,11 @@ iconutil -c icns Brand/app-icon/larchcast.iconset -o Brand/app-icon/Larchcast.ic
 # The app's macOS 26 Icon Composer bundle takes the same full-bleed icon source.
 cp Brand/source/larchcast-icon.svg Larchcast/larchcast.icon/Assets/larchcast-icon.svg
 
-# System-styled app icon renditions from Icon Composer, including dark and tinted variants.
-"$ICTOOL" Larchcast/larchcast.icon --export-image --output-file "$tmp/icon-default.png" \
-    --platform macOS --rendition Default --width 1024 --height 1024 --scale 1
+# Website icon comes from the rounded favicon below; Icon Composer exports stay for dark and tinted.
 "$ICTOOL" Larchcast/larchcast.icon --export-image --output-file "$tmp/icon-dark.png" \
     --platform macOS --rendition Dark --width 1024 --height 1024 --scale 1
 "$ICTOOL" Larchcast/larchcast.icon --export-image --output-file "$tmp/icon-tinted.png" \
     --platform macOS --rendition TintedDark --width 1024 --height 1024 --scale 1
-magick "$tmp/icon-default.png" -resize 512x512 "PNG32:website/assets/app-icon.png"
 cp "$tmp/icon-dark.png" Brand/app-icon/larchcast-icon-dark-1024.png
 cp "$tmp/icon-tinted.png" Brand/app-icon/larchcast-icon-tinted-1024.png
 
@@ -84,6 +81,7 @@ rsvg-convert -w 36 -h 36 Brand/source/larchcast-menubar.svg -o Brand/menu-bar/la
 # Web mark, favicons and Apple touch icon.
 cp Brand/source/larchcast-mark.svg website/assets/mark.svg
 cp Brand/source/larchcast-favicon.svg website/favicon.svg
+render_rgba_png Brand/source/larchcast-favicon.svg 512 website/assets/app-icon.png
 render_rgba_png Brand/source/larchcast-favicon.svg 16 website/favicon-16x16.png
 render_rgba_png Brand/source/larchcast-favicon.svg 32 website/favicon-32x32.png
 render_rgba_png Brand/source/larchcast-favicon.svg 180 website/apple-touch-icon.png
@@ -103,7 +101,9 @@ for lang in de en; do
     fi
 done
 
-# Original schematic previews for the two palette window modes in Settings.
+# Original schematic previews for the two palette window modes in Settings and on the website.
+cp Brand/source/window-mode-compact.svg website/assets/palette-compact.svg
+cp Brand/source/window-mode-expanded.svg website/assets/palette-expanded.svg
 for mode in compact expanded; do
     rsvg-convert -w 540 -h 320 "Brand/source/window-mode-$mode.svg" -o "$tmp/window-$mode.png"
 done
