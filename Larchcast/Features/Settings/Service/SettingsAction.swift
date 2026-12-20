@@ -45,10 +45,11 @@ enum SettingsAction: Codable, Sendable {
     case checkForUpdates
     case showSupport
     case showOnboarding
+    case rerunMigration
 
     var presentsWindow: Bool {
         switch self {
-        case .showSupport, .showOnboarding: true
+        case .showSupport, .showOnboarding, .rerunMigration: true
         default: false
         }
     }

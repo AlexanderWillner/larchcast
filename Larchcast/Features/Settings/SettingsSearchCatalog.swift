@@ -145,6 +145,9 @@ enum SettingsSearchCatalog {
             .generalGeneral, "Welcome guide",
             keywords: ["onboarding", "welcome", "setup", "first run", "intro", "tour"]),
         .init(
+            .generalGeneral, "Re-run migration",
+            keywords: ["import", "tinycast", "raycast", "alfred", "pipcast", "backup", "switch"]),
+        .init(
             .generalAppearance, "Appearance",
             keywords: ["dark", "light", "mode", "theme"]),
         .init(

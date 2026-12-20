@@ -84,6 +84,7 @@ extension SettingsBackup {
         let hk = core.hotKeys
         var hotkeys = HotkeyBackup()
         hotkeys.togglePalette = hk.binding(for: .togglePalette)
+        hotkeys.dictation = hk.binding(for: .dictation)
         hotkeys.commands = Dictionary(
             uniqueKeysWithValues: CommandID.allCases.compactMap { id in
                 id.hotKeyAction.flatMap(hk.binding(for:)).map { (id.rawValue, $0) }
@@ -111,6 +112,25 @@ extension SettingsBackup {
         hotkeys.quicklinks = Dictionary(
             uniqueKeysWithValues: hk.boundQuicklinkIDs.compactMap { id in
                 hk.binding(for: .quicklink(id: id)).map { (id.uuidString.lowercased(), $0) }
+            })
+        hotkeys.quickActions = Dictionary(
+            uniqueKeysWithValues: hk.boundQuickActionIDs.compactMap { id in
+                hk.binding(for: .quickAction(id: id)).map { (id.uuidString.lowercased(), $0) }
+            })
+        hotkeys.snippets = Dictionary(
+            uniqueKeysWithValues: hk.boundSnippetIDs.compactMap { id in
+                guard let snippet = core.snippetsStore.snippets.first(where: { $0.id == id }),
+                    let binding = hk.binding(for: .snippet(id: id))
+                else { return nil }
+                return (snippet.fileURL.lastPathComponent, binding)
+            })
+        hotkeys.appleShortcuts = Dictionary(
+            uniqueKeysWithValues: hk.boundAppleShortcutIDs.compactMap { id in
+                hk.binding(for: .appleShortcut(id: id)).map { (id.uuidString.lowercased(), $0) }
+            })
+        hotkeys.extensionCommands = Dictionary(
+            uniqueKeysWithValues: hk.boundExtensionCommandEntryIDs.compactMap { entryID in
+                hk.binding(for: .extensionCommand(entryID: entryID)).map { (entryID, $0) }
             })
         hotkeys.windowLayouts = Dictionary(
             uniqueKeysWithValues: hk.boundWindowLayoutIDs.compactMap { id in
@@ -511,6 +531,9 @@ extension SettingsBackup {
         if let binding = hotkeys.togglePalette {
             summary.apply(binding, for: .togglePalette, using: core.hotKeys)
         }
+        if let binding = hotkeys.dictation {
+            summary.apply(binding, for: .dictation, using: core.hotKeys)
+        }
         apply(hotkeys.commands) { CommandID(rawValue: $0)?.hotKeyAction }
         apply(hotkeys.apps) { .app(bundleID: $0) }
         apply(hotkeys.panes) { .settingsPane(bundleID: $0) }
@@ -539,6 +562,23 @@ extension SettingsBackup {
         apply(hotkeys.quicklinks) {
             guard let id = UUID(uuidString: $0), core.quicklinks.quicklink(id: id) != nil else { return nil }
             return .quicklink(id: id)
+        }
+        apply(hotkeys.quickActions) {
+            guard let id = UUID(uuidString: $0) else { return nil }
+            return .quickAction(id: id)
+        }
+        apply(hotkeys.appleShortcuts) {
+            guard let id = UUID(uuidString: $0) else { return nil }
+            return .appleShortcut(id: id)
+        }
+        apply(hotkeys.extensionCommands) { .extensionCommand(entryID: $0) }
+        apply(hotkeys.snippets) { filename in
+            guard
+                let snippet = core.snippetsStore.snippets.first(where: {
+                    $0.fileURL.lastPathComponent == filename
+                })
+            else { return nil }
+            return .snippet(id: snippet.id)
         }
     }
 }

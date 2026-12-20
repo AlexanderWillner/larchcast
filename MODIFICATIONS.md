@@ -6,10 +6,46 @@ Larchcast is a modified version of **Tinycast** by Abue Ammar. The upstream sour
 preserved in [LICENSE](LICENSE); third-party notices are in [NOTICE.md](NOTICE.md).
 
 **Fork modifications Copyright (C) 2026 Alexander Willner.**
-**Modification date: 2026-12-19.**
+**Modification date: 2026-12-20.**
 
 Changes are listed newest first. Upstream names and links appear only for attribution and migration.
 The complete path list relative to `v0.22.0` is at the end of this file.
+
+## Automatic first-launch migration
+
+- Added automatic migration from Tinycast, Raycast, Alfred, Pipcast and legacy backups.
+  `MigrationDiscovery` finds read-only sources from `LegacyDataLocations`;
+  `MigrationLiveReader` reads live settings, plists, snippets, notes, learning, quicklinks, clipboard
+  and extensions, copying SQLite databases into a temporary workspace first; `RaycastMigrationReader`
+  reads the newest encrypted `.rayconfig` and extension/script folders; `AlfredMigrationReader` reads
+  Alfred preference packages; `BackupMigrationReader` reads `.larchcast` and legacy format archives.
+  `MigrationMerger` merges field by field and reports conflicts. `MigrationApplier` applies the plan,
+  gates executable commands, extensions and capability switches behind one confirmation, preserves
+  quicklink identifiers and aliases, remaps snippet and quicklink hotkeys, and reports Keychain and
+  permission items that cannot cross bundle ids. A marker in Application Support makes the automatic
+  run happen once; **Settings → General → Re-run migration** repeats it.
+- Added `Larchcast/Features/Migration/Model/` (`MigrationTypes`, `MigrationMerger`,
+  `MigrationLiveSettings`, `AlfredImport`, `AlfredSnippetImport`, `AlfredQuicklinkImport`,
+  `AlfredWorkflowImport`), `Larchcast/Features/Migration/Service/` (`MigrationDiscovery`,
+  `MigrationLiveReader`, `MigrationSourceReaders`, `MigrationApplier`, `MigrationCoordinator`,
+  `AlfredPreferencesReader`, `AlfredHotkeyImport`) and `Larchcast/Features/Migration/UI/`
+  (`MigrationView`, `MigrationWindowController`). Wired onboarding, startup, General settings and
+  Settings actions to the coordinator.
+- Extended backup hotkey coverage with dictation, quick actions, Apple Shortcuts, snippets and
+  extension commands so imported bindings stay dormant until their targets exist. Added staged,
+  untouched-checked extension store and command metadata adoption to the extension services, and
+  extension-data adoption over the same extension channel selected by the extension code.
+- Ported the Alfred reader, snippet template conversion, quicklink mapping, workflow conversion and
+  chord mapping from `AlexanderWillner/tinycast` `feat/alfred-import` (`a38dfd5`, credit
+  @AlexanderWillner), and the extension store staging, untouched checks and channel adoption model
+  from `AlexanderWillner/pipcast` `feat/tinycast-switch` (`9154061`, credit @AlexanderWillner).
+  Adapted paths, names, app types and tests to Larchcast and added `docs/features/alfred-import.md`.
+- Added `Tests/LarchcastTests/Migration/MigrationTests.swift` covering discovery, live Tinycast and
+  Pipcast reading, Raycast passphrase and in-process container fixtures, Alfred package reading,
+  format 1 backup archives, conflict reporting, marker one-shot behavior, Keychain hints without
+  secret reads, source preservation and extension data adoption. Updated `docs/MIGRATION.md`,
+  `README.md`, `PRIVACY.md`, `docs/INSTALL.md` and the in-app migration notice; updated
+  `Localizable.xcstrings` for all eight languages.
 
 ## Extension TCP client and notes numbering
 
@@ -112,8 +148,7 @@ The complete path list relative to `v0.22.0` is at the end of this file.
   this file; `LICENSE`, `NOTICE.md` and `MODIFICATIONS.md` are bundled as app resources.
 - Replaced the upstream Raycast-extension removal notice with fork migration guidance: manual
   import of Raycast exports (Settings > Backup) and built Raycast extensions (Settings > Extensions)
-  works today, automatic first-launch migration for Tinycast, Raycast, Alfred and Pipcast data is
-  planned but not built yet, `.rayconfig` imports ask once for their passphrase, and macOS
+  works and a Larchcast backup can be imported; `.rayconfig` imports ask once for their passphrase, and macOS
   permissions and Keychain secrets must be granted once in Larchcast.
 - Removed the upstream website directory and its workflows/upload script, the AI-coauthor workflow
   and the GitLab mirror workflow. Updated the release workflow for Larchcast's bundle IDs, cask
@@ -247,7 +282,7 @@ A	Larchcast.xcodeproj/project.pbxproj
 R100	Tinycast.xcodeproj/project.xcworkspace/contents.xcworkspacedata	Larchcast.xcodeproj/project.xcworkspace/contents.xcworkspacedata
 R071	Tinycast.xcodeproj/xcshareddata/xcschemes/Tinycast.xcscheme	Larchcast.xcodeproj/xcshareddata/xcschemes/Larchcast.xcscheme
 R100	Tinycast/App/AppCore+SettingsProcess.swift	Larchcast/App/AppCore+SettingsProcess.swift
-R099	Tinycast/App/AppCore.swift	Larchcast/App/AppCore.swift
+R096	Tinycast/App/AppCore.swift	Larchcast/App/AppCore.swift
 R100	Tinycast/App/AppDelegate.swift	Larchcast/App/AppDelegate.swift
 R097	Tinycast/App/TinycastApp.swift	Larchcast/App/LarchcastApp.swift
 R091	Tinycast/App/MenuBarItem.swift	Larchcast/App/MenuBarItem.swift
@@ -477,7 +512,7 @@ R100	Tinycast/Features/Backup/Model/BackupExclusion.swift	Larchcast/Features/Bac
 R091	Tinycast/Features/Backup/Model/BackupManifest.swift	Larchcast/Features/Backup/Model/BackupManifest.swift
 R100	Tinycast/Features/Backup/Model/RaycastImport.swift	Larchcast/Features/Backup/Model/RaycastImport.swift
 R100	Tinycast/Features/Backup/Model/RaycastImportError.swift	Larchcast/Features/Backup/Model/RaycastImportError.swift
-R100	Tinycast/Features/Backup/Model/SettingsBackup.swift	Larchcast/Features/Backup/Model/SettingsBackup.swift
+R095	Tinycast/Features/Backup/Model/SettingsBackup.swift	Larchcast/Features/Backup/Model/SettingsBackup.swift
 R100	Tinycast/Features/Backup/Model/SettingsBackupCoverage.swift	Larchcast/Features/Backup/Model/SettingsBackupCoverage.swift
 R097	Tinycast/Features/Backup/Service/BackupActions.swift	Larchcast/Features/Backup/Service/BackupActions.swift
 R100	Tinycast/Features/Backup/Service/BackupApplier.swift	Larchcast/Features/Backup/Service/BackupApplier.swift
@@ -486,7 +521,7 @@ R100	Tinycast/Features/Backup/Service/BackupStaging.swift	Larchcast/Features/Bac
 R100	Tinycast/Features/Backup/Service/RaycastDecoder.swift	Larchcast/Features/Backup/Service/RaycastDecoder.swift
 R100	Tinycast/Features/Backup/Service/RaycastImportReader.swift	Larchcast/Features/Backup/Service/RaycastImportReader.swift
 R100	Tinycast/Features/Backup/Service/Scrypt.swift	Larchcast/Features/Backup/Service/Scrypt.swift
-R100	Tinycast/Features/Backup/Service/SettingsBackup+Stores.swift	Larchcast/Features/Backup/Service/SettingsBackup+Stores.swift
+R092	Tinycast/Features/Backup/Service/SettingsBackup+Stores.swift	Larchcast/Features/Backup/Service/SettingsBackup+Stores.swift
 R100	Tinycast/Features/Backup/Settings/BackupCategorySelection.swift	Larchcast/Features/Backup/Settings/BackupCategorySelection.swift
 R098	Tinycast/Features/Backup/Settings/BackupSettingsView.swift	Larchcast/Features/Backup/Settings/BackupSettingsView.swift
 R100	Tinycast/Features/Backup/Settings/RaycastImportSelection.swift	Larchcast/Features/Backup/Settings/RaycastImportSelection.swift
@@ -710,14 +745,14 @@ R100	Tinycast/Features/Extensions/Model/ExtensionSearchState.swift	Larchcast/Fea
 R100	Tinycast/Features/Extensions/Model/ExtensionStoreResponse.swift	Larchcast/Features/Extensions/Model/ExtensionStoreResponse.swift
 R100	Tinycast/Features/Extensions/Model/RenderNode.swift	Larchcast/Features/Extensions/Model/RenderNode.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionAppearanceStore.swift	Larchcast/Features/Extensions/Service/ExtensionAppearanceStore.swift
-R098	Tinycast/Features/Extensions/Service/ExtensionCatalog.swift	Larchcast/Features/Extensions/Service/ExtensionCatalog.swift
+R097	Tinycast/Features/Extensions/Service/ExtensionCatalog.swift	Larchcast/Features/Extensions/Service/ExtensionCatalog.swift
 R098	Tinycast/Features/Extensions/Service/ExtensionCleanup.swift	Larchcast/Features/Extensions/Service/ExtensionCleanup.swift
-R100	Tinycast/Features/Extensions/Service/ExtensionCommandMetadataStore.swift	Larchcast/Features/Extensions/Service/ExtensionCommandMetadataStore.swift
+R067	Tinycast/Features/Extensions/Service/ExtensionCommandMetadataStore.swift	Larchcast/Features/Extensions/Service/ExtensionCommandMetadataStore.swift
 R099	Tinycast/Features/Extensions/Service/ExtensionFetcher.swift	Larchcast/Features/Extensions/Service/ExtensionFetcher.swift
 R099	Tinycast/Features/Extensions/Service/ExtensionHostBridge.swift	Larchcast/Features/Extensions/Service/ExtensionHostBridge.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionIconCache.swift	Larchcast/Features/Extensions/Service/ExtensionIconCache.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionInstaller.swift	Larchcast/Features/Extensions/Service/ExtensionInstaller.swift
-R100	Tinycast/Features/Extensions/Service/ExtensionManager.swift	Larchcast/Features/Extensions/Service/ExtensionManager.swift
+R090	Tinycast/Features/Extensions/Service/ExtensionManager.swift	Larchcast/Features/Extensions/Service/ExtensionManager.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionMenuBarHost.swift	Larchcast/Features/Extensions/Service/ExtensionMenuBarHost.swift
 R099	Tinycast/Features/Extensions/Service/ExtensionMenuBarManager.swift	Larchcast/Features/Extensions/Service/ExtensionMenuBarManager.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionNameResolver.swift	Larchcast/Features/Extensions/Service/ExtensionNameResolver.swift
@@ -725,7 +760,7 @@ R099	Tinycast/Features/Extensions/Service/ExtensionNodeShims.swift	Larchcast/Fea
 R094	Tinycast/Features/Extensions/Service/ExtensionRuntime.swift	Larchcast/Features/Extensions/Service/ExtensionRuntime.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionSignInSession.swift	Larchcast/Features/Extensions/Service/ExtensionSignInSession.swift
 A	Larchcast/Features/Extensions/Service/ExtensionSocketBridge.swift
-R100	Tinycast/Features/Extensions/Service/ExtensionStorage.swift	Larchcast/Features/Extensions/Service/ExtensionStorage.swift
+R087	Tinycast/Features/Extensions/Service/ExtensionStorage.swift	Larchcast/Features/Extensions/Service/ExtensionStorage.swift
 R098	Tinycast/Features/Extensions/Service/ExtensionStoreClient.swift	Larchcast/Features/Extensions/Service/ExtensionStoreClient.swift
 R097	Tinycast/Features/Extensions/Service/ExtensionSyncSource.swift	Larchcast/Features/Extensions/Service/ExtensionSyncSource.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionVersionStore.swift	Larchcast/Features/Extensions/Service/ExtensionVersionStore.swift
@@ -906,6 +941,22 @@ R100	Tinycast/Features/MenuSearch/Service/MenuSearchSession.swift	Larchcast/Feat
 R100	Tinycast/Features/MenuSearch/UI/MenuSearchCoordinator.swift	Larchcast/Features/MenuSearch/UI/MenuSearchCoordinator.swift
 R100	Tinycast/Features/MenuSearch/UI/MenuSearchList.swift	Larchcast/Features/MenuSearch/UI/MenuSearchList.swift
 R096	Tinycast/Features/MenuSearch/UI/MenuSearchScreen.swift	Larchcast/Features/MenuSearch/UI/MenuSearchScreen.swift
+A	Larchcast/Features/Migration/Model/AlfredImport.swift
+A	Larchcast/Features/Migration/Model/AlfredQuicklinkImport.swift
+A	Larchcast/Features/Migration/Model/AlfredSnippetImport.swift
+A	Larchcast/Features/Migration/Model/AlfredWorkflowImport.swift
+A	Larchcast/Features/Migration/Model/MigrationLiveSettings.swift
+A	Larchcast/Features/Migration/Model/MigrationMerger.swift
+A	Larchcast/Features/Migration/Model/MigrationTypes.swift
+A	Larchcast/Features/Migration/Service/AlfredHotkeyImport.swift
+A	Larchcast/Features/Migration/Service/AlfredPreferencesReader.swift
+A	Larchcast/Features/Migration/Service/MigrationApplier.swift
+A	Larchcast/Features/Migration/Service/MigrationCoordinator.swift
+A	Larchcast/Features/Migration/Service/MigrationDiscovery.swift
+A	Larchcast/Features/Migration/Service/MigrationLiveReader.swift
+A	Larchcast/Features/Migration/Service/MigrationSourceReaders.swift
+A	Larchcast/Features/Migration/UI/MigrationView.swift
+A	Larchcast/Features/Migration/UI/MigrationWindowController.swift
 R100	Tinycast/Features/Notes/Model/NoteDocument.swift	Larchcast/Features/Notes/Model/NoteDocument.swift
 R100	Tinycast/Features/Notes/Model/NoteEditAction.swift	Larchcast/Features/Notes/Model/NoteEditAction.swift
 R100	Tinycast/Features/Notes/Model/NoteEditPlan.swift	Larchcast/Features/Notes/Model/NoteEditPlan.swift
@@ -1006,16 +1057,16 @@ R100	Tinycast/Features/Settings/Model/SettingsFileJSON.swift	Larchcast/Features/
 R100	Tinycast/Features/Settings/Model/SettingsFileKey.swift	Larchcast/Features/Settings/Model/SettingsFileKey.swift
 R100	Tinycast/Features/Settings/Model/SettingsFileValue.swift	Larchcast/Features/Settings/Model/SettingsFileValue.swift
 R100	Tinycast/Features/Settings/Panes/CompactShortcutsSection.swift	Larchcast/Features/Settings/Panes/CompactShortcutsSection.swift
-R098	Tinycast/Features/Settings/Panes/GeneralSettingsView.swift	Larchcast/Features/Settings/Panes/GeneralSettingsView.swift
+R096	Tinycast/Features/Settings/Panes/GeneralSettingsView.swift	Larchcast/Features/Settings/Panes/GeneralSettingsView.swift
 R100	Tinycast/Features/Settings/Panes/NavigationSettingsView.swift	Larchcast/Features/Settings/Panes/NavigationSettingsView.swift
 R099	Tinycast/Features/Settings/Panes/PermissionsSettingsView.swift	Larchcast/Features/Settings/Panes/PermissionsSettingsView.swift
 R100	Tinycast/Features/Settings/Service/MainAppLink.swift	Larchcast/Features/Settings/Service/MainAppLink.swift
 R100	Tinycast/Features/Settings/Service/MainAppStatus.swift	Larchcast/Features/Settings/Service/MainAppStatus.swift
-R100	Tinycast/Features/Settings/Service/SettingsAction.swift	Larchcast/Features/Settings/Service/SettingsAction.swift
+R095	Tinycast/Features/Settings/Service/SettingsAction.swift	Larchcast/Features/Settings/Service/SettingsAction.swift
 R100	Tinycast/Features/Settings/Service/SettingsBindingSet.swift	Larchcast/Features/Settings/Service/SettingsBindingSet.swift
 R100	Tinycast/Features/Settings/Service/SettingsFileMonitor.swift	Larchcast/Features/Settings/Service/SettingsFileMonitor.swift
 R100	Tinycast/Features/Settings/Service/SettingsFileRepository.swift	Larchcast/Features/Settings/Service/SettingsFileRepository.swift
-R099	Tinycast/Features/Settings/Service/SettingsProcessController.swift	Larchcast/Features/Settings/Service/SettingsProcessController.swift
+R098	Tinycast/Features/Settings/Service/SettingsProcessController.swift	Larchcast/Features/Settings/Service/SettingsProcessController.swift
 R098	Tinycast/Features/Settings/Service/SettingsSyncSource.swift	Larchcast/Features/Settings/Service/SettingsSyncSource.swift
 R098	Tinycast/Features/Settings/Service/SettingsWire.swift	Larchcast/Features/Settings/Service/SettingsWire.swift
 R094	Tinycast/Features/Settings/SettingsAnchor.swift	Larchcast/Features/Settings/SettingsAnchor.swift
@@ -1285,7 +1336,7 @@ R100	Tinycast/Resources/EmojiKeywords/pt.txt	Larchcast/Resources/EmojiKeywords/p
 R100	Tinycast/Resources/EmojiKeywords/ru.txt	Larchcast/Resources/EmojiKeywords/ru.txt
 R100	Tinycast/Resources/EmojiKeywords/zh-Hans.txt	Larchcast/Resources/EmojiKeywords/zh-Hans.txt
 A	Larchcast/Resources/InfoPlist.xcstrings
-R097	Tinycast/Resources/Localizable.xcstrings	Larchcast/Resources/Localizable.xcstrings
+R096	Tinycast/Resources/Localizable.xcstrings	Larchcast/Resources/Localizable.xcstrings
 R100	Tinycast/Resources/NowPlaying.js	Larchcast/Resources/NowPlaying.js
 A	Larchcast/Resources/RaycastRuntime.generated.js
 R089	Tinycast/Windows/About/AboutView.swift	Larchcast/Windows/About/AboutView.swift
@@ -1463,6 +1514,7 @@ R099	Tests/TinycastTests/MCP/MCPOAuthTests.swift	Tests/LarchcastTests/MCP/MCPOAu
 R096	Tests/TinycastTests/MCP/MCPStdioTests.swift	Tests/LarchcastTests/MCP/MCPStdioTests.swift
 R098	Tests/TinycastTests/MCP/MCPTests.swift	Tests/LarchcastTests/MCP/MCPTests.swift
 R099	Tests/TinycastTests/MenuSearch/MenuSearchTests.swift	Tests/LarchcastTests/MenuSearch/MenuSearchTests.swift
+A	Tests/LarchcastTests/Migration/MigrationTests.swift
 R099	Tests/TinycastTests/Notes/NotesEditorTests+Commands.swift	Tests/LarchcastTests/Notes/NotesEditorTests+Commands.swift
 R099	Tests/TinycastTests/Notes/NotesEditorTests+Layout.swift	Tests/LarchcastTests/Notes/NotesEditorTests+Layout.swift
 R099	Tests/TinycastTests/Notes/NotesEditorTests+Mouse.swift	Tests/LarchcastTests/Notes/NotesEditorTests+Mouse.swift
@@ -1563,6 +1615,7 @@ M	docs/architecture.md
 A	docs/brand.md
 M	docs/development.md
 M	docs/features/ai.md
+A	docs/features/alfred-import.md
 M	docs/features/apple-shortcuts.md
 M	docs/features/backup.md
 M	docs/features/calculator.md

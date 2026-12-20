@@ -120,7 +120,11 @@ enum ExtensionCatalog {
 
     /// An unreadable or half-written directory is skipped rather than failing the whole scan.
     nonisolated static func scan() -> [InstalledExtension] {
-        let root = extensionsDirectory()
+        scan(in: extensionsDirectory())
+    }
+
+    /// The same scan over another root: a Tinycast or Pipcast install holds the same layout.
+    nonisolated static func scan(in root: URL) -> [InstalledExtension] {
         let entries =
             (try? FileManager.default.contentsOfDirectory(
                 at: root, includingPropertiesForKeys: [.isDirectoryKey, .addedToDirectoryDateKey],

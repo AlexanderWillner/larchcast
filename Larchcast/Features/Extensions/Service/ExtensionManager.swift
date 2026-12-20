@@ -266,6 +266,111 @@ final class ExtensionManager: ExtensionRuntimeDelegate, ExtensionHostContext {
         return failed
     }
 
+    /// What a legacy channel import added and which old data it adopted.
+    struct LegacyImportReport: Sendable, Equatable {
+        var installed: [String] = []
+        var dataAdopted: [String] = []
+        var failed: [String] = []
+    }
+
+    /// Tinycast and Pipcast keep the same extension layout under their support root.
+    func legacyCandidates(from roots: [URL]) async -> [InstalledExtension] {
+        let candidates = await Task.detached(priority: .userInitiated) {
+            roots.flatMap { ExtensionCatalog.scan(in: $0) }
+        }.value
+        return candidates.reduce(into: [InstalledExtension]()) { unique, candidate in
+            guard !unique.contains(where: { $0.manifest.name == candidate.manifest.name }) else {
+                return
+            }
+            unique.append(candidate)
+        }.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+    }
+
+    /// Copies each extension and, when the destination has never held its own data, adopts the
+    /// old channel's store and command metadata. An existing extension is left alone.
+    @discardableResult
+    func importAllFromLegacy(
+        _ candidates: [InstalledExtension], supportRoots: [String: URL] = [:],
+        onProgress: (Int) -> Void = { _ in }
+    ) async -> LegacyImportReport {
+        guard isEnabled else {
+            return LegacyImportReport(failed: candidates.map(\.title))
+        }
+        await refresh()
+        let have = Set(installed.map(\.manifest.name))
+        var report = LegacyImportReport()
+        for (index, candidate) in candidates.enumerated() {
+            let name = candidate.manifest.name
+            guard !have.contains(name) else {
+                onProgress(index + 1)
+                continue
+            }
+            do {
+                try Task.checkCancellation()
+                let adopted = try await importFromLegacy(
+                    candidate, supportRoot: supportRoots[name])
+                report.installed.append(candidate.title)
+                if adopted { report.dataAdopted.append(candidate.title) }
+            } catch is CancellationError {
+                break
+            } catch {
+                report.failed.append(candidate.title)
+            }
+            onProgress(index + 1)
+        }
+        await refresh()
+        return report
+    }
+
+    private func importFromLegacy(
+        _ candidate: InstalledExtension, supportRoot: URL? = nil
+    ) async throws -> Bool {
+        let name = candidate.manifest.name
+        let support =
+            supportRoot
+            ?? candidate.directory.deletingLastPathComponent().deletingLastPathComponent()
+        let untouched = storage.isUntouched(name) && commandMetadata.isUntouched(name)
+        var staged: URL?
+        defer { if let staged { try? FileManager.default.removeItem(at: staged) } }
+        var preparedMetadata: ExtensionCommandMetadataStore.PreparedImport?
+        defer {
+            if let preparedMetadata {
+                try? FileManager.default.removeItem(at: preparedMetadata.staged)
+            }
+        }
+        if untouched {
+            staged = try await ExtensionStorage.stageExternalStore(
+                from: support.appendingPathComponent(
+                    "extension-data/\(ExtensionCatalog.safeName(name)).json"),
+                in: ExtensionCatalog.storageDirectory())
+            let metadata =
+                (try? await ExtensionCommandMetadataStore.readExternal(
+                    file: support.appendingPathComponent("extension-commands.json")))?[name] ?? [:]
+            preparedMetadata = try await commandMetadata.prepareExternalMetadata(
+                metadata, for: name)
+        }
+        try Task.checkCancellation()
+        _ = try ExtensionCatalog.install(from: candidate.directory)
+        storeVersions.record(nil, for: name)
+        updates[name] = nil
+        guard untouched, storage.isUntouched(name), commandMetadata.isUntouched(name) else {
+            return false
+        }
+        if let preparedMetadata, !commandMetadata.isCurrent(preparedMetadata) {
+            throw CancellationError()
+        }
+        if let staged {
+            try storage.adoptStagedStore(staged, for: name)
+        }
+        do {
+            if let preparedMetadata { try commandMetadata.adoptPreparedMetadata(preparedMetadata) }
+        } catch {
+            if staged != nil { storage.removeAll(extension: name) }
+            throw error
+        }
+        return staged != nil || preparedMetadata != nil
+    }
+
     // MARK: - Updates
 
     /// Asked when Settings opens; a lookup that fails is skipped rather than reported.

@@ -68,6 +68,9 @@ final class AppCore {
     let notesStore: NotesStore
     /// Lazy, so Settings' own process never builds the extension runtime.
     @ObservationIgnored private(set) lazy var extensions = ExtensionManager(clipboardStore: clipboardStore)
+    @ObservationIgnored private(set) lazy var migrationCoordinator = MigrationCoordinator(core: self)
+    @ObservationIgnored private lazy var migrationWindow = MigrationWindowController(
+        coordinator: migrationCoordinator, activation: activationPolicy)
     let chatHistory: ChatHistoryStore
     let aiChats: AIChatSurfacesState
     let aiSettings = AISettingsStore(
@@ -486,12 +489,55 @@ final class AppCore {
 
             if !OnboardingState.hasOnboarded {
                 onboardingCoordinator.showOnboarding()
-            } else if launchedByUser {
-                paletteCoordinator.showPalette(mode: .launcher)
+            } else {
+                finishStartup(launchedByUser: launchedByUser)
             }
             reportInstall(updateChecker.takeInstallReport())
         }
         openPendingURLs()
+    }
+
+    /// Runs the one automatic migration after onboarding (or on an update), then shows the launcher.
+    private func finishStartup(launchedByUser: Bool) {
+        Task { [weak self] in
+            guard let self else { return }
+            let needsWindow = await migrationCoordinator.runIfNeeded()
+            if needsWindow {
+                migrationWindow.present { [weak self] in
+                    if launchedByUser { self?.paletteCoordinator.showPalette(mode: .launcher) }
+                }
+            } else if launchedByUser {
+                paletteCoordinator.showPalette(mode: .launcher)
+            }
+        }
+    }
+
+    /// Called when onboarding closes, so migration runs after the welcome wizard and before the launcher.
+    func onboardingDidFinish() {
+        Task { [weak self] in
+            guard let self else { return }
+            let needsWindow = await migrationCoordinator.runIfNeeded()
+            if needsWindow {
+                migrationWindow.present { [weak self] in
+                    self?.paletteCoordinator.showPalette(mode: .launcher)
+                }
+            } else {
+                paletteCoordinator.showPalette(mode: .launcher)
+            }
+        }
+    }
+
+    /// Settings → General → Re-run migration.
+    func rerunMigration() {
+        Task { [weak self] in
+            guard let self else { return }
+            let needsWindow = await migrationCoordinator.rerun()
+            if needsWindow {
+                migrationWindow.present()
+            } else {
+                paletteCoordinator.showPalette(mode: .launcher)
+            }
+        }
     }
 
     /// Settings' own process: the main app's state, loaded and kept in step, no engine started.

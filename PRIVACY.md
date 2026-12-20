@@ -62,9 +62,10 @@ never carry AI keys, custom headers, MCP secrets or Keychain items.
 
 ## Migration from other apps
 
-The planned first-launch migration reads Tinycast, Raycast, Alfred and Pipcast data on your Mac and
-copies or adopts it into Larchcast paths. The original data stays where it is; Larchcast does not
-change or delete it. Migration never reads another app's Keychain items and never copies macOS
+The first-launch migration reads Tinycast, Raycast, Alfred and Pipcast data on your Mac and copies or
+adopts it into Larchcast paths. It writes nothing to the original locations. The original data stays
+where it is; Larchcast does not change or delete it. Migration never reads another app's Keychain
+items and never copies macOS
 permission grants; those are listed for you to enter or grant once in Larchcast. See
 [`docs/MIGRATION.md`](docs/MIGRATION.md).
 

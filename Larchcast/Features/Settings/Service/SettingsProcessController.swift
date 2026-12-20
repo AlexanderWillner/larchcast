@@ -240,6 +240,8 @@ final class SettingsProcessController {
             core.supportCoordinator.showSupport()
         case .showOnboarding:
             core.onboardingCoordinator.showOnboarding()
+        case .rerunMigration:
+            core.rerunMigration()
         }
     }
 
