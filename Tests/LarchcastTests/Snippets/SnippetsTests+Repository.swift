@@ -7,6 +7,32 @@ import Testing
 extension SnippetsTests {
     private typealias Repository = SnippetRepository
 
+    @Test @MainActor func browserFiltersTagsAndStoreListsEnabledSnippetTags() async throws {
+        let scratch = try ScratchDirectory("snippet-tags")
+        let repository = Repository(
+            bundleIdentifier: "com.example.tags", applicationSupportRoot: scratch.url)
+        let work = SnippetTag(name: "Work", color: .blue)
+        let personal = SnippetTag(name: "Personal", color: .green)
+        _ = try repository.create(Snippet(name: "Work One", text: "A", tags: [work]))
+        _ = try repository.create(Snippet(name: "Personal One", text: "B", tags: [personal]))
+        _ = try repository.create(
+            Snippet(name: "Disabled Work", text: "C", isEnabled: false, tags: [work]))
+        _ = try repository.create(Snippet(name: "Untagged", text: "D"))
+        let store = SnippetsStore(repository: repository)
+        await store.start()
+
+        #expect(store.tags.map(\.name) == ["Personal", "Work"])
+        #expect(
+            store.browserRows(matching: "").map(\.snippet.name).sorted() == [
+                "Personal One", "Untagged", "Work One"
+            ])
+        var filter = SnippetTag.Filter()
+        filter.toggle(work.id)
+        #expect(store.browserRows(matching: "", tagFilter: filter).map(\.snippet.name) == ["Work One"])
+        #expect(store.browserRows(matching: "one", tagFilter: filter).map(\.snippet.name) == ["Work One"])
+        store.stop()
+    }
+
     @Test func channelLibrariesStartEmptyAndInitializeIndependently() throws {
         let scratch = try ScratchDirectory("snippet-channels")
         let stable = Repository(

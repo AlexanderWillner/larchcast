@@ -167,6 +167,40 @@ struct DictationFieldTests {
         #expect(recording.output.copies.isEmpty)
     }
 
+    @Test func askAIDestinationSendsTranscriptToQuickAIWithoutPastingOrCopying() async throws {
+        let recording = try Recording(destination: .askAI, aiEnabled: true)
+        defer { recording.shutdown() }
+        recording.coordinator.pressed()
+        let start = try #require(recording.coordinator.startTask)
+        await start.value
+        recording.coordinator.accept()
+        let finish = try #require(recording.coordinator.transcriptionTask)
+        try await recording.nextTranscript().finish("Open the notes")
+        await finish.value
+
+        #expect(recording.output.askedAI == ["Open the notes"])
+        #expect(recording.output.copies.isEmpty)
+        #expect(recording.output.messages.isEmpty)
+        #expect(!recording.panel.isVisible)
+    }
+
+    @Test func askAIDestinationRefusesWhenAIIsDisabled() async throws {
+        let recording = try Recording(destination: .askAI, aiEnabled: false)
+        defer { recording.shutdown() }
+        recording.coordinator.pressed()
+        let start = try #require(recording.coordinator.startTask)
+        await start.value
+        recording.coordinator.accept()
+        let finish = try #require(recording.coordinator.transcriptionTask)
+        try await recording.nextTranscript().finish("Open the notes")
+        await finish.value
+
+        #expect(recording.output.askedAI.isEmpty)
+        #expect(recording.output.copies.isEmpty)
+        #expect(recording.output.messages == ["Turn on AI to dictate questions"])
+        #expect(!recording.panel.isVisible)
+    }
+
     enum FinishAction: Sendable { case accept, cancel }
 
     @Test(arguments: [FinishAction.accept, .cancel])
@@ -313,14 +347,15 @@ struct DictationFieldTests {
         private var replies: AsyncStream<Transcript>.Iterator
         private let transcriber: Transcriber
 
-        init() throws {
+        init(destination: DictationDestination = .copy, aiEnabled: Bool = false) throws {
             prefs = try ScratchDefaults("dictation-field")
             files = try ScratchDirectory("dictation-field")
             let settings = AppSettings(defaults: prefs.defaults, domain: prefs.name)
             settings.dictationEnabled = true
             settings.dictationMode = .toggle
             settings.dictationModel = .redux
-            settings.dictationDestination = .copy
+            settings.dictationDestination = destination
+            settings.aiEnabled = aiEnabled
             settings.dictationAdaptsCapitalization = true
             settings.dictationPlaysSounds = true
             settings.dictationLiveInsertion = false
@@ -346,7 +381,8 @@ struct DictationFieldTests {
                 injector: injector, audioDucker: output, capture: capture, cues: sounds, panel: panel,
                 transcribe: { _, _, _ in await transcriber.request() },
                 currentTarget: { nil }, copyText: { output.copies.append($0) }, wait: clock.suspend,
-                confirmEnable: { false }, showMessage: { message, _ in output.messages.append(message) })
+                confirmEnable: { false }, showMessage: { message, _ in output.messages.append(message) },
+                askAI: { output.askedAI.append($0) })
         }
 
         func start(_ editor: ComposerTextView) async throws {
@@ -426,6 +462,7 @@ struct DictationFieldTests {
         var audio: [Audio] = []
         var copies: [String] = []
         var messages: [String] = []
+        var askedAI: [String] = []
 
         func begin() { audio.append(.duck) }
         func end() { audio.append(.fadeUp) }

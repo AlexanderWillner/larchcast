@@ -192,6 +192,22 @@ struct SettingsHistoryTests {
         #expect(SettingsSearchCatalog.results(for: "nothing here matches at all").isEmpty)
     }
 
+    /// A bare `?` browses every pane once, so the scope is useful before typing.
+    @Test func scopeBareQueryBrowsesPanes() {
+        let panes = SettingsSearchCatalog.scopeResults(for: "")
+        #expect(panes.count == SettingsTab.allCases.count)
+        #expect(Set(panes.map(\.tab)) == Set(SettingsTab.allCases))
+        #expect(panes.allSatisfy { $0.target == nil })
+        #expect(SettingsSearchCatalog.scopeResults(for: "   ").count == panes.count)
+    }
+
+    /// `?text` searches rows and panes through the same ranking as Settings search.
+    @Test func scopeSearchFindsRows() {
+        let found = SettingsSearchCatalog.scopeResults(for: "extensions")
+        #expect(found.first?.tab == .extensions)
+        #expect(SettingsSearchCatalog.scopeResults(for: "nothing here matches at all").isEmpty)
+    }
+
     @Test func plainPaneSelectionDoesNotRequestScroll() {
         let navigation = SettingsNavigationState(tab: .general)
         #expect(navigation.scrollRequest == nil)

@@ -69,18 +69,19 @@ queue. Where a port lands, the PR or commit credits the branch and its author, a
 | `AlexanderWillner/tinycast` `feat/alfred-import` | `a38dfd5` | Alfred reader and import step; feeds automatic migration in Part 7 |
 | `AlexanderWillner/tinycast` `feat/voice-to-ai` | `f0c9efc` | Evaluate in Part 8: localhost MCP server, voice to Quick AI, bearer auth; needs auth and privacy review |
 | `AlexanderWillner/tinycast` `feat/dictation-live-insertion` | `cabb780` | Verify in Part 8; already present in v0.22.0, skip if verified, record in `PORTING.md` |
-| `AlexanderWillner/tinycast` `rfc/address-row-by-digit` | `048c85d` | Verify in Part 8; already present in v0.22.0, skip if verified, record in `PORTING.md` |
+| `AlexanderWillner/tinycast` `rfc/address-row-by-digit` | `048c85d` | Not ported: conflicts with the pinned-and-favorites-only number-slot rule; recorded in `PORTING.md` |
 | `AlexanderWillner/tinycast` `fix/issue-1389` | `2dbc9af` | Verify in Part 8; fstat read fix present in v0.22.0, skip if verified, record in `PORTING.md` |
 | `AlexanderWillner/tinycast` `fix-homebrew-depends-on-macos` | `3209150` | Part 11 reference only (Pipcast-branded cask `depends_on` symbol form); no merge |
 | `AlexanderWillner/pipcast` `feat/palette-number-slots` | `0a14712` | Part 8 |
 | `AlexanderWillner/pipcast` `feat/settings-search-scope` | `e76e955` | Part 8 |
 | `AlexanderWillner/pipcast` `feat/tinycast-switch` | `9154061` | Part 7 (automatic Tinycast/Pipcast migration) |
-| `AlexanderWillner/pipcast` `fix/palette-memory-retention` | `8a911a6` | Verify in Part 8; already refactored in v0.22.0 |
+| `AlexanderWillner/pipcast` `fix/palette-memory-retention` | `8a911a6` | Verify in Part 8; closure fix from `b8f8fc4` ported and recorded in `PORTING.md` |
 | `AlexanderWillner/pipcast` `docs/agents-contributing` | `1444afe` | Part 3 (this governance work): AGENTS points outside contributors at CONTRIBUTING; commit-style rule simplified |
 
 The ready-to-create issue files for these items are in
 [`.github/issue-seeds/`](../.github/issue-seeds/); `Scripts/seed-issues.sh` creates them after the
-repository exists.
+repository exists. Decisions, rejected pieces and verification for Part 8 are recorded in
+[`PORTING.md`](PORTING.md).
 
 ## Porting rules
 

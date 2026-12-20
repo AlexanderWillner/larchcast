@@ -234,6 +234,66 @@ struct FileSearchSessionTests {
         #expect(await log.calls == ["report", "report [Images]"])
     }
 
+    @Test func contentMatchesAppendBeneathFilenameRowsWithoutRepeatingThem() async throws {
+        let home = URL(filePath: "/Users/test")
+        let filename = FileSearchResult(
+            url: home.appending(path: "Annual Report.txt"), isDirectory: false, homeDirectory: home)
+        let content = FileSearchResult(
+            url: home.appending(path: "notes/annual-summary.pdf"), isDirectory: false, homeDirectory: home)
+        let session = FileSearchSession(
+            searchOperation: { _, _ in [filename] },
+            contentOperation: { _, _ in [filename, content] })
+        let search = try #require(session.search("annual"))
+        await search.value
+        #expect(await eventually { session.results.map(\.id) == [filename.id, content.id] })
+    }
+
+    @Test func aNewerQueryDropsStaleContentMatches() async throws {
+        let paused = PausedSearch()
+        defer { paused.resume() }
+        let home = URL(filePath: "/Users/test")
+        let stale = FileSearchResult(
+            url: home.appending(path: "notes/first.pdf"), isDirectory: false, homeDirectory: home)
+        let fresh = FileSearchResult(
+            url: home.appending(path: "notes/second.pdf"), isDirectory: false, homeDirectory: home)
+        let finished = AsyncStream<Void>.makeStream()
+        let session = FileSearchSession(
+            searchOperation: { query, _ in
+                [
+                    FileSearchResult(
+                        url: home.appending(path: "\(query).txt"), isDirectory: false, homeDirectory: home)
+                ]
+            },
+            contentOperation: { query, _ in
+                if query == "first" {
+                    await paused.suspend()
+                    finished.continuation.yield()
+                    return [stale]
+                }
+                return [fresh]
+            })
+        let first = try #require(session.search("first"))
+        await first.value
+        await paused.waitForStart()
+        let second = try #require(session.search("second"))
+        await second.value
+        #expect(await eventually { session.results.contains(fresh) })
+        paused.resume()
+        var iterator = finished.stream.makeAsyncIterator()
+        _ = await iterator.next()
+        for _ in 0..<20 { await Task.yield() }
+        #expect(!session.results.contains(stale))
+        #expect(session.results.contains(fresh))
+    }
+
+    private func eventually(_ condition: @MainActor () -> Bool) async -> Bool {
+        for _ in 0..<10_000 {
+            if condition() { return true }
+            await Task.yield()
+        }
+        return false
+    }
+
     private actor SearchLog {
         private var pauses: [String: PausedSearch]
         private var active = 0

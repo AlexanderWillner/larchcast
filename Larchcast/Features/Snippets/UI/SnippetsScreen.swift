@@ -8,7 +8,9 @@ struct SnippetsScreen: PaletteScreen {
     private var metrics: InterfaceMetrics { core.settings.interfaceSize.metrics }
     let openActions: () -> Void
 
-    var rows: [StoredSnippet] { store.browserRows(matching: vm.query) }
+    var rows: [StoredSnippet] {
+        store.browserRows(matching: vm.query, tagFilter: core.snippetCoordinator.tagFilter)
+    }
 
     private var defaultAction: SnippetDefaultAction { core.settings.snippetDefaultAction }
 

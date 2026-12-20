@@ -18,6 +18,7 @@ contradicts the code is a defect, so fix it in the commit that made it wrong.
 | [governance.md](GOVERNANCE.md)     | Open participation rules, review and merge policy, roles, decisions, repository settings and work queue | a governance or repository rule changes          |
 | [release.md](release.md)           | How a build reaches a user: packaging, PR review, releases, the Homebrew casks                          | the pipeline changes                            |
 | [provenance.md](PROVENANCE.md)     | Upstream attribution, AGPL notices, ported PR authors and credit, captain branches and porting rules    | a port or credit changes                         |
+| [porting.md](PORTING.md)           | Feature-queue decisions: what was ported, verified or rejected, with reasons and checks              | a queue item is ported, verified or rejected    |
 | [signing.md](signing.md)           | The local self-signed identity, the release Developer ID and notary secrets                             | the signing setup changes                       |
 | [ui.md](ui.md)                     | The design system: tokens, panel chrome, row grammar, glass, dialogs and HUDs                           | a token or a presentation rule changes          |
 | [brand.md](brand.md)               | Original Larchcast mark, icon channels, palette, sources, generation and website brand assets           | icon, brand asset, palette or generation changes |

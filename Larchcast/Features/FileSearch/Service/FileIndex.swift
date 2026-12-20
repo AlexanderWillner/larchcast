@@ -76,6 +76,8 @@ final class FileIndex: Sendable {
 
     var snapshot: FileIndexSnapshot? { state.withLock { $0.snapshot } }
 
+    var policy: FileSearchPolicy? { state.withLock { $0.policy } }
+
     var itemCount: Int {
         state.withLock { state in
             guard let snapshot = state.snapshot else { return 0 }

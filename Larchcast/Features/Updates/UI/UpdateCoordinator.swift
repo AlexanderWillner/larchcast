@@ -19,7 +19,11 @@ final class UpdateCoordinator {
     /// For other features only — never for state this type owns.
     private unowned let core: AppCore
     @ObservationIgnored private var installTask: Task<Void, Never>?
+    @ObservationIgnored private var replacementTask: Task<Void, Never>?
     @ObservationIgnored private var staged: UpdateInstaller.Staged?
+    private static let replacementPollInterval = Duration.seconds(1)
+    /// A copy still being written fails its seal; one that never passes is not ours to launch.
+    private static let sealAttempts = 30
     private static let logger = Logger(subsystem: "de.netcee.larchcast.app", category: "Updates")
 
     init(store: UpdateCheckStore, core: AppCore) {
@@ -135,6 +139,15 @@ final class UpdateCoordinator {
         core.relaunch()
     }
 
+    /// Homebrew run from inside Larchcast never quits its host, so it never reopens it either.
+    func installedCopyChanged() {
+        guard replacementTask == nil else { return }
+        replacementTask = Task { [weak self] in
+            await self?.relaunchOnceReplacementSettles()
+            self?.replacementTask = nil
+        }
+    }
+
     func installStagedUpdate() {
         guard let staged else { return }
         self.staged = nil
@@ -147,6 +160,58 @@ final class UpdateCoordinator {
     }
 
     // MARK: - Private
+
+    private func relaunchOnceReplacementSettles() async {
+        var failedSeals = 0
+        while !Task.isCancelled {
+            switch replacementDecision() {
+            case .keepRunning:
+                return
+            case .wait:
+                break
+            case .relaunch:
+                guard await Self.isSealed(Bundle.main.bundleURL) else {
+                    failedSeals += 1
+                    if failedSeals >= Self.sealAttempts { return }
+                    break
+                }
+                // Re-asked: the palette may have opened while the seal was being checked.
+                guard !Task.isCancelled, replacementDecision() == .relaunch else { break }
+                relaunch()
+                return
+            }
+            do {
+                try await Task.sleep(for: Self.replacementPollInterval)
+            } catch {
+                return
+            }
+        }
+    }
+
+    private func replacementDecision() -> BundleReplacementPolicy.Decision {
+        guard let running = BundleReplacementPolicy.Identity(info: Bundle.main.infoDictionary)
+        else { return .keepRunning }
+        let installed = BundleReplacementPolicy.Identity(
+            info: UpdateInstaller.info(at: Bundle.main.bundleURL))
+        return BundleReplacementPolicy.decide(
+            running: running, installed: installed, isInstallingItself: isInstallingItself,
+            isHostingHomebrew: DescendantProcessScanner.executablePaths().contains(
+                where: BundleReplacementPolicy.isHomebrew),
+            blocker: UpdateReadiness.evaluate(core.currentActivity))
+    }
+
+    /// Our own install already offers Relaunch, and must not be pre-empted by its own swap.
+    private var isInstallingItself: Bool {
+        switch stage {
+        case .installing, .readyToRelaunch: return true
+        case .idle, .checking, .available, .failed: return false
+        }
+    }
+
+    @concurrent
+    private nonisolated static func isSealed(_ bundleURL: URL) async -> Bool {
+        BundleSignature.trustedHash(of: bundleURL, releaseSigned: true) != nil
+    }
 
     private func check() {
         stage = .checking

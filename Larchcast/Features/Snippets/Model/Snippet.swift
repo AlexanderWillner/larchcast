@@ -7,6 +7,7 @@ struct Snippet: Sendable, Hashable {
     var isEnabled: Bool
     var showsConfirmation: Bool
     var isPinned: Bool
+    var tags: [SnippetTag]
 
     init(
         name: String,
@@ -14,7 +15,8 @@ struct Snippet: Sendable, Hashable {
         keyword: String? = nil,
         isEnabled: Bool = true,
         showsConfirmation: Bool = false,
-        isPinned: Bool = false
+        isPinned: Bool = false,
+        tags: [SnippetTag] = []
     ) {
         self.name = name
         self.text = text
@@ -22,6 +24,7 @@ struct Snippet: Sendable, Hashable {
         self.isEnabled = isEnabled
         self.showsConfirmation = showsConfirmation
         self.isPinned = isPinned
+        self.tags = SnippetTag.unique(tags)
     }
 }
 

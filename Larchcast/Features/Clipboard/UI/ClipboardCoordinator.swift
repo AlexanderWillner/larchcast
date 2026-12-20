@@ -247,6 +247,48 @@ final class ClipboardCoordinator {
         core.showMessage(String(localized: "Copied path"))
     }
 
+    /// Copies the extracted Open Graph or page title for a link clip.
+    func copyLinkTitle(for item: ClipboardItem) {
+        guard let url = item.webURL else { return }
+        paletteCoordinator.hidePalette(restoreFocus: false)
+        if let title = LinkOGImageStore.shared.cachedMetadata(url)?.title, !title.isEmpty {
+            Paster.copyPlainText(title)
+            core.showMessage(String(localized: "Copied title"))
+            return
+        }
+        core.showProgress(String(localized: "Reading title…"))
+        Task {
+            let metadata = await LinkOGImageStore.shared.loadMetadataAsync(url)
+            guard let title = metadata?.title, !title.isEmpty else {
+                core.showMessage(String(localized: "No title found"), tone: .neutral)
+                return
+            }
+            Paster.copyPlainText(title)
+            core.showMessage(String(localized: "Copied title"))
+        }
+    }
+
+    /// Copies the extracted Open Graph or page description for a link clip.
+    func copyLinkDescription(for item: ClipboardItem) {
+        guard let url = item.webURL else { return }
+        paletteCoordinator.hidePalette(restoreFocus: false)
+        if let desc = LinkOGImageStore.shared.cachedMetadata(url)?.description, !desc.isEmpty {
+            Paster.copyPlainText(desc)
+            core.showMessage(String(localized: "Copied description"))
+            return
+        }
+        core.showProgress(String(localized: "Reading description…"))
+        Task {
+            let metadata = await LinkOGImageStore.shared.loadMetadataAsync(url)
+            guard let desc = metadata?.description, !desc.isEmpty else {
+                core.showMessage(String(localized: "No description found"), tone: .neutral)
+                return
+            }
+            Paster.copyPlainText(desc)
+            core.showMessage(String(localized: "Copied description"))
+        }
+    }
+
     func copyImageText(_ item: ClipboardItem) {
         guard let path = item.imagePath ?? item.filePath else { return }
         paletteCoordinator.hidePalette(restoreFocus: false)

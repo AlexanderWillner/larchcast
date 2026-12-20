@@ -244,6 +244,21 @@ enum ClipboardActionsMenu {
                     core.clipboardCoordinator.copyClipPath(item)
                 })
         }
+        if item.textForm == .link {
+            items.append(
+                PopoverMenuItem(
+                    title: String(localized: "Copy Title"), systemImage: "doc.on.clipboard",
+                    startsSection: true
+                ) {
+                    core.clipboardCoordinator.copyLinkTitle(for: item)
+                })
+            items.append(
+                PopoverMenuItem(
+                    title: String(localized: "Copy Description"), systemImage: "doc.on.clipboard"
+                ) {
+                    core.clipboardCoordinator.copyLinkDescription(for: item)
+                })
+        }
         items.append(
             PopoverMenuItem(
                 title: String(localized: "Delete Entry"), systemImage: "trash", startsSection: true,

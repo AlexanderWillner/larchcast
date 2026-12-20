@@ -59,6 +59,35 @@ extension SnippetsTests {
         #expect(try SnippetMarkdownSerializer.parse(content: source, fileURL: Self.codecFile) == pinned)
     }
 
+    @Test func tagsRoundTripInFrontmatterAndOldFilesStayUntagged() throws {
+        let tags = [
+            SnippetTag(name: " Work ", color: .blue), SnippetTag(name: "work", color: .red),
+            SnippetTag(name: "Café", color: .green)
+        ]
+        let snippet = Snippet(name: "Tagged", text: "Body", tags: tags)
+        let source = SnippetMarkdownSerializer.serialize(snippet)
+        #expect(source.contains("tags: "))
+        let decoded = try SnippetMarkdownSerializer.parse(content: source, fileURL: Self.codecFile)
+        #expect(decoded == snippet)
+        #expect(decoded.tags.map(\.name) == ["Work", "Café"])
+
+        let untagged = try SnippetMarkdownSerializer.parse(
+            content: "---\nname: \"Old\"\n---\nBody", fileURL: Self.codecFile)
+        #expect(untagged.tags.isEmpty)
+        #expect(!SnippetMarkdownSerializer.serialize(untagged).contains("tags"))
+    }
+
+    @Test func malformedTagsAreRejectedWithoutLosingTheFile() {
+        for raw in [
+            "---\ntags: nope\n---\nBody", "---\ntags: [{\"name\": \"\", \"color\": \"red\"}]\n---\nBody",
+            "---\ntags: [{\"name\": \"Work\", \"color\": \"pink\"}]\n---\nBody"
+        ] {
+            #expect(throws: SnippetMarkdownSerializer.ParseError.self) {
+                try SnippetMarkdownSerializer.parse(content: raw, fileURL: Self.codecFile)
+            }
+        }
+    }
+
     @Test func interiorDelimitersRemainInTheBody() throws {
         let snippet = try SnippetMarkdownSerializer.parse(
             content: "---\nname: \"Delimiter Body\"\nenabled: true\n---\nFirst\n---\nLast\n",

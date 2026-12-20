@@ -293,4 +293,74 @@ struct UpdatesTests {
     private func feedWithAssets(_ assets: [String]) throws -> Data {
         try JSONEncoder().encode([Release(tag: "v1.0.0", assets: assets)])
     }
+
+    // MARK: - BundleReplacementPolicy
+
+    @Test func relaunchesIntoAReplacedCopy() {
+        typealias Policy = BundleReplacementPolicy
+        let running = Policy.Identity(
+            bundleID: "de.netcee.larchcast.app", version: "0.11.12", build: "111")
+        let newer = Policy.Identity(
+            bundleID: "de.netcee.larchcast.app", version: "0.11.19", build: "118")
+        func decide(
+            _ installed: Policy.Identity?, installing: Bool = false, homebrew: Bool = false,
+            blocker: UpdateReadiness.Blocker? = nil
+        ) -> Policy.Decision {
+            Policy.decide(
+                running: running, installed: installed, isInstallingItself: installing,
+                isHostingHomebrew: homebrew, blocker: blocker)
+        }
+
+        #expect(decide(newer) == .relaunch)
+        #expect(decide(running) == .keepRunning)
+        #expect(decide(nil) == .keepRunning)
+        #expect(
+            decide(
+                Policy.Identity(
+                    bundleID: "de.netcee.larchcast.app", version: "0.11.12", build: "112"))
+                == .relaunch)
+        #expect(
+            decide(Policy.Identity(bundleID: "com.example.other", version: "1.0.0", build: "1"))
+                == .keepRunning)
+        #expect(decide(newer, installing: true) == .keepRunning)
+        #expect(decide(newer, homebrew: true) == .wait)
+        #expect(decide(newer, blocker: .paletteOpen) == .wait)
+        #expect(decide(newer, installing: true, homebrew: true) == .keepRunning)
+
+        let info: [String: Any] = [
+            "CFBundleIdentifier": "de.netcee.larchcast.app", "CFBundleShortVersionString": "0.11.19",
+            "CFBundleVersion": "118"
+        ]
+        #expect(Policy.Identity(info: info) == newer)
+        #expect(Policy.Identity(info: nil) == nil)
+        #expect(Policy.Identity(info: ["CFBundleIdentifier": "de.netcee.larchcast.app"]) == nil)
+    }
+
+    @Test func recognisesHomebrew() {
+        let isHomebrew = BundleReplacementPolicy.isHomebrew(executablePath:)
+        #expect(
+            isHomebrew("/opt/homebrew/Library/Homebrew/vendor/portable-ruby/4.0.7/bin/ruby"))
+        #expect(
+            isHomebrew("/usr/local/Homebrew/Library/Homebrew/vendor/portable-ruby/4.0.7/bin/ruby"))
+        #expect(!isHomebrew("/opt/homebrew/bin/node"))
+        #expect(!isHomebrew("/bin/sh"))
+    }
+
+    @Test func findsDescendantProcesses() async throws {
+        let child = Process()
+        child.executableURL = URL(fileURLWithPath: "/bin/sleep")
+        child.arguments = ["5"]
+        try child.run()
+        defer { if child.isRunning { child.terminate() } }
+        var found = false
+        for _ in 0..<50 {
+            if DescendantProcessScanner.executablePaths().contains("/bin/sleep") {
+                found = true
+                break
+            }
+            try? await Task.sleep(for: .milliseconds(20))
+        }
+        #expect(found)
+        #expect(DescendantProcessScanner.executablePaths(under: child.processIdentifier).isEmpty)
+    }
 }

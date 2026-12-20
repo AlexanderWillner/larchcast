@@ -45,6 +45,10 @@
   _classifier_ stays a code change rather than a database migration plus a backfill, while a new
   kind needs a new pasteboard type to justify it. `textForm` is nil for anything but `.text`, which
   is what keeps a path shaped like `apple.com/report.pdf` out of the links.
+- **Link Open Graph images are fetched on demand and never stored in the database.** `LinkOGImageStore`
+  fetches on demand over a private `.ephemeral` session with no `URLCache` and caches to
+  `~/Library/Caches/<bundle-id>/LinkOGImages/` plus an in-memory `ThumbnailCache`. Palette dismissal
+  purges decoded preview bitmaps.
 - **A `.file` entry references the file where it lies and never copies it.** Its absolute path is
   the `text` column, so the trigram index finds it by name or by folder for free, and `imagePath`
   stays nil, which is what keeps `prune`, `deleteBlob` and `owns` from ever reaching a file
@@ -391,6 +395,37 @@ result, the launcher shows the calculator result. Prefix the value with `#` to s
 `ColorCard` is built from the calculator card's own parts (`LeadCardColumn` and
 `.leadCard(selected:)`), so a lead card can't change height or hover with its kind. Its swatch is
 **stretched to the value column rather than sized**, since no notation has a fixed height.
+
+## Link previews and Open Graph images
+
+Selecting or hovering a link entry fetches its Open Graph image and page metadata on demand. They are
+never fetched at capture time, never preloaded for the whole list, and never persisted in
+`clipboard.sqlite3`. Fetching uses the private ephemeral session only; no shared `URLSession` cache
+is consulted.
+
+`LinkMetadataParser` (`Model/`, Foundation-only) extracts the preview image URL, page title and
+description from HTML without AppKit or WebKit. It prefers Open Graph tags (`og:image`, `og:title`,
+`og:description`), falls back to Twitter Cards (`twitter:image`, `twitter:title`,
+`twitter:description`) and standard HTML head tags (`<title>`, `<meta name="description">`), and
+resolves root-relative, path-relative and protocol-relative URLs against the document's base URL.
+It ignores commented-out tags and non-HTTP schemes; direct image links (`.png`, `.jpg`, `.webp`,
+`.gif`) bypass HTML parsing.
+
+`LinkOGImageStore` caches downloads and metadata to
+`~/Library/Caches/<bundle-id>/LinkOGImages/`, keyed by the SHA-256 hash of the link URL (`.img` for
+raw image bytes, `.json` for decoded `LinkMetadata`). Decoded bitmaps live in a `ThumbnailCache`, and
+`LinkOGImageStore.shared.purgePreviews()` drops large preview bitmaps when the palette closes beside
+`ImageThumbnail` and `FilePreviewThumbnail`.
+
+In the preview pane, `LinkPreviewStage` draws the Open Graph image across the preview width, capped
+at `clipboardMediaHeight` and clipped with rounded corners so it never forces the palette taller.
+The extracted URL, title and description appear in the Information section below it. The preview is
+a snapshot of the entry's value (`ClipboardPreview.item`): later list changes do not mutate what is
+on screen.
+
+Link entries offer **Copy Title** and **Copy Description** in the ⌘K Actions menu. Both copy from the
+memory cache when warm, or load metadata asynchronously with a progress HUD when cold; a missing
+field reports its message and copies nothing.
 
 ## Pinned entries
 

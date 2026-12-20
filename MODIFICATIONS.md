@@ -47,6 +47,33 @@ The complete path list relative to `v0.22.0` is at the end of this file.
   `README.md`, `PRIVACY.md`, `docs/INSTALL.md` and the in-app migration notice; updated
   `Localizable.xcstrings` for all eight languages.
 
+## Feature queue ports and verification
+
+- Ported snippet tags and tag filtering from upstream Tinycast PR #1538 by @Risengan: tag model,
+  markdown frontmatter, store inventory and matching, editor chips and suggestions, palette filter
+  menu, backup coverage, tests, localization and feature docs.
+- Ported Open Graph link previews from upstream PR #1331 by @anwarulislam: metadata parser,
+  ephemeral-session fetch and bounded disk/memory cache, thumbnail and preview stage, clipboard
+  info rows and copy actions, local stub network tests, privacy disclosure in the policy and website
+  and feature docs. Website icons stay not planned.
+- Ported DigUp content matches from upstream PR #1525 by @Livvux after confirming the MIT licence
+  and privacy posture: query mapping, helper discovery, filtering, cancellation and tests; Larchcast
+  still builds no content index.
+- Ported Homebrew upgrade relaunch from upstream PR #1534 by @Mr-Sunglasses: bundle identity policy,
+  folder replacement monitor, descendant scanner, coordinator relaunch and tests.
+- Ported the settings search scope from the captain's `feat/settings-search-scope` branch: `?`
+  launcher scope, screen, tests and docs; number-row chords stay on Favorites and pins only.
+- Ported background command HUDs from upstream PR #1486 by @gricials112 with a settled-feedback
+  rule: explicit HUDs and settled toasts surface, animated toasts and menu ticks stay silent.
+- Ported the Ask AI dictation destination from the captain's `feat/voice-to-ai` branch; rejected
+  the branch's localhost MCP server, built-in tools and bearer auth with reasons in
+  `docs/PORTING.md`.
+- Ported the palette memory-retention closure fix from `fix/palette-memory-retention`.
+- Verified already-present work without code changes: snippet dictation sounds (PR #1668),
+  x-led currency parsing (PR #1429), AI custom headers (PR #1660), extension store (PR #1396),
+  iCloud Sync disabled in the fork (PR #1255), `fix/issue-1389`, dictation live insertion and the
+  pinned-only clipboard number-slot policy. `docs/PORTING.md` records each decision and check.
+
 ## Extension TCP client and notes numbering
 
 - Ported the extension TCP client and `node:net` address helpers from Pipcast PR #53
@@ -237,6 +264,7 @@ A	.github/issue-seeds/verify-palette-memory-retention.md
 A	.github/labels.json
 A	.github/repository-settings.json
 D	.github/workflows/coauthors.yml
+A	.github/workflows/compatibility.yml
 D	.github/workflows/gitlab-mirror.yml
 M	.github/workflows/macos-fallback.yml
 M	.github/workflows/release.yml
@@ -282,7 +310,7 @@ A	Larchcast.xcodeproj/project.pbxproj
 R100	Tinycast.xcodeproj/project.xcworkspace/contents.xcworkspacedata	Larchcast.xcodeproj/project.xcworkspace/contents.xcworkspacedata
 R071	Tinycast.xcodeproj/xcshareddata/xcschemes/Tinycast.xcscheme	Larchcast.xcodeproj/xcshareddata/xcschemes/Larchcast.xcscheme
 R100	Tinycast/App/AppCore+SettingsProcess.swift	Larchcast/App/AppCore+SettingsProcess.swift
-R096	Tinycast/App/AppCore.swift	Larchcast/App/AppCore.swift
+R095	Tinycast/App/AppCore.swift	Larchcast/App/AppCore.swift
 R100	Tinycast/App/AppDelegate.swift	Larchcast/App/AppDelegate.swift
 R097	Tinycast/App/TinycastApp.swift	Larchcast/App/LarchcastApp.swift
 R091	Tinycast/App/MenuBarItem.swift	Larchcast/App/MenuBarItem.swift
@@ -337,13 +365,13 @@ R100	Tinycast/Assets.xcassets/WindowModeExpanded.imageset/Contents.json	Larchcas
 A	Larchcast/Assets.xcassets/WindowModeExpanded.imageset/expanded.jpg
 R100	Tinycast/Assets.xcassets/bluetooth.imageset/Contents.json	Larchcast/Assets.xcassets/bluetooth.imageset/Contents.json
 R100	Tinycast/Assets.xcassets/bluetooth.imageset/bluetooth.svg	Larchcast/Assets.xcassets/bluetooth.imageset/bluetooth.svg
-R100	Tinycast/DesignSystem/BarButton.swift	Larchcast/DesignSystem/BarButton.swift
+R092	Tinycast/DesignSystem/BarButton.swift	Larchcast/DesignSystem/BarButton.swift
 R100	Tinycast/DesignSystem/BrandArtwork.swift	Larchcast/DesignSystem/BrandArtwork.swift
 R100	Tinycast/DesignSystem/ColorDot.swift	Larchcast/DesignSystem/ColorDot.swift
 R100	Tinycast/DesignSystem/EntryIconView.swift	Larchcast/DesignSystem/EntryIconView.swift
 R100	Tinycast/DesignSystem/FormFieldChrome.swift	Larchcast/DesignSystem/FormFieldChrome.swift
 R100	Tinycast/DesignSystem/FormRow.swift	Larchcast/DesignSystem/FormRow.swift
-R100	Tinycast/DesignSystem/FormTextArea.swift	Larchcast/DesignSystem/FormTextArea.swift
+R078	Tinycast/DesignSystem/FormTextArea.swift	Larchcast/DesignSystem/FormTextArea.swift
 R100	Tinycast/DesignSystem/FormTextInput.swift	Larchcast/DesignSystem/FormTextInput.swift
 R100	Tinycast/DesignSystem/GlassEffectView.swift	Larchcast/DesignSystem/GlassEffectView.swift
 R100	Tinycast/DesignSystem/IconTile.swift	Larchcast/DesignSystem/IconTile.swift
@@ -357,11 +385,11 @@ R100	Tinycast/DesignSystem/Interaction/PanelTransition.swift	Larchcast/DesignSys
 R100	Tinycast/DesignSystem/Interaction/RightClick.swift	Larchcast/DesignSystem/Interaction/RightClick.swift
 R100	Tinycast/DesignSystem/Interaction/RowClick.swift	Larchcast/DesignSystem/Interaction/RowClick.swift
 R100	Tinycast/DesignSystem/Interaction/WindowDragHandle.swift	Larchcast/DesignSystem/Interaction/WindowDragHandle.swift
-R100	Tinycast/DesignSystem/InterfaceMetrics.swift	Larchcast/DesignSystem/InterfaceMetrics.swift
+R099	Tinycast/DesignSystem/InterfaceMetrics.swift	Larchcast/DesignSystem/InterfaceMetrics.swift
 R100	Tinycast/DesignSystem/KeyCapChip.swift	Larchcast/DesignSystem/KeyCapChip.swift
 R100	Tinycast/DesignSystem/ModalActionButtonStyle.swift	Larchcast/DesignSystem/ModalActionButtonStyle.swift
 R100	Tinycast/DesignSystem/PlaceholderMenuButton.swift	Larchcast/DesignSystem/PlaceholderMenuButton.swift
-R100	Tinycast/DesignSystem/PopoverMenu.swift	Larchcast/DesignSystem/PopoverMenu.swift
+R097	Tinycast/DesignSystem/PopoverMenu.swift	Larchcast/DesignSystem/PopoverMenu.swift
 R100	Tinycast/DesignSystem/RedactedPlaceholder.swift	Larchcast/DesignSystem/RedactedPlaceholder.swift
 R100	Tinycast/DesignSystem/RedactedText.swift	Larchcast/DesignSystem/RedactedText.swift
 R100	Tinycast/DesignSystem/ResultRowSymbol.swift	Larchcast/DesignSystem/ResultRowSymbol.swift
@@ -609,13 +637,14 @@ R100	Tinycast/Features/Camera/UI/CameraCoordinator.swift	Larchcast/Features/Came
 R100	Tinycast/Features/Camera/UI/CameraPanel.swift	Larchcast/Features/Camera/UI/CameraPanel.swift
 R096	Tinycast/Features/Camera/UI/CameraStage.swift	Larchcast/Features/Camera/UI/CameraStage.swift
 R100	Tinycast/Features/Camera/UI/CameraView.swift	Larchcast/Features/Camera/UI/CameraView.swift
-R100	Tinycast/Features/Clipboard/Model/ClipDragPayload.swift	Larchcast/Features/Clipboard/Model/ClipDragPayload.swift
+R068	Tinycast/Features/Clipboard/Model/ClipDragPayload.swift	Larchcast/Features/Clipboard/Model/ClipDragPayload.swift
 R100	Tinycast/Features/Clipboard/Model/ClipboardFileKind.swift	Larchcast/Features/Clipboard/Model/ClipboardFileKind.swift
 R100	Tinycast/Features/Clipboard/Model/ClipboardFilter.swift	Larchcast/Features/Clipboard/Model/ClipboardFilter.swift
 R099	Tinycast/Features/Clipboard/Model/ClipboardStore.swift	Larchcast/Features/Clipboard/Model/ClipboardStore.swift
 R100	Tinycast/Features/Clipboard/Model/ColorFormat.swift	Larchcast/Features/Clipboard/Model/ColorFormat.swift
 R100	Tinycast/Features/Clipboard/Model/ColorSpaces.swift	Larchcast/Features/Clipboard/Model/ColorSpaces.swift
 R100	Tinycast/Features/Clipboard/Model/ColorValue.swift	Larchcast/Features/Clipboard/Model/ColorValue.swift
+A	Larchcast/Features/Clipboard/Model/LinkMetadataParser.swift
 R100	Tinycast/Features/Clipboard/Model/PasteSequence.swift	Larchcast/Features/Clipboard/Model/PasteSequence.swift
 R100	Tinycast/Features/Clipboard/Model/RaycastClipboardImport.swift	Larchcast/Features/Clipboard/Model/RaycastClipboardImport.swift
 R095	Tinycast/Features/Clipboard/Service/ClipboardManager.swift	Larchcast/Features/Clipboard/Service/ClipboardManager.swift
@@ -624,18 +653,20 @@ R100	Tinycast/Features/Clipboard/Service/ClipboardTextExtractor.swift	Larchcast/
 R100	Tinycast/Features/Clipboard/Service/ClipboardTextHelper.swift	Larchcast/Features/Clipboard/Service/ClipboardTextHelper.swift
 R097	Tinycast/Features/Clipboard/Service/ClipboardTextIndexer.swift	Larchcast/Features/Clipboard/Service/ClipboardTextIndexer.swift
 R097	Tinycast/Features/Clipboard/Service/ClipboardTextWorker.swift	Larchcast/Features/Clipboard/Service/ClipboardTextWorker.swift
+A	Larchcast/Features/Clipboard/Service/LinkOGImageStore.swift
 R095	Tinycast/Features/Clipboard/Service/Paster.swift	Larchcast/Features/Clipboard/Service/Paster.swift
 R100	Tinycast/Features/Clipboard/Settings/ClipboardSettingsView.swift	Larchcast/Features/Clipboard/Settings/ClipboardSettingsView.swift
 R100	Tinycast/Features/Clipboard/UI/ClipDrag.swift	Larchcast/Features/Clipboard/UI/ClipDrag.swift
-R099	Tinycast/Features/Clipboard/UI/ClipboardCoordinator.swift	Larchcast/Features/Clipboard/UI/ClipboardCoordinator.swift
+R086	Tinycast/Features/Clipboard/UI/ClipboardCoordinator.swift	Larchcast/Features/Clipboard/UI/ClipboardCoordinator.swift
 R100	Tinycast/Features/Clipboard/UI/ClipboardEditField.swift	Larchcast/Features/Clipboard/UI/ClipboardEditField.swift
 R100	Tinycast/Features/Clipboard/UI/ClipboardEditRunner.swift	Larchcast/Features/Clipboard/UI/ClipboardEditRunner.swift
 R100	Tinycast/Features/Clipboard/UI/ClipboardFilterButton.swift	Larchcast/Features/Clipboard/UI/ClipboardFilterButton.swift
-R100	Tinycast/Features/Clipboard/UI/ClipboardScreen.swift	Larchcast/Features/Clipboard/UI/ClipboardScreen.swift
-R100	Tinycast/Features/Clipboard/UI/ClipboardView.swift	Larchcast/Features/Clipboard/UI/ClipboardView.swift
+R095	Tinycast/Features/Clipboard/UI/ClipboardScreen.swift	Larchcast/Features/Clipboard/UI/ClipboardScreen.swift
+R078	Tinycast/Features/Clipboard/UI/ClipboardView.swift	Larchcast/Features/Clipboard/UI/ClipboardView.swift
 R100	Tinycast/Features/Clipboard/UI/ColorPreview.swift	Larchcast/Features/Clipboard/UI/ColorPreview.swift
 R100	Tinycast/Features/Clipboard/UI/ColorSwatch.swift	Larchcast/Features/Clipboard/UI/ColorSwatch.swift
 R100	Tinycast/Features/Clipboard/UI/FilePreviewStage.swift	Larchcast/Features/Clipboard/UI/FilePreviewStage.swift
+A	Larchcast/Features/Clipboard/UI/LinkPreviewStage.swift
 R099	Tinycast/Features/CloudSync/Model/CloudSyncStatus.swift	Larchcast/Features/CloudSync/Model/CloudSyncStatus.swift
 R100	Tinycast/Features/CloudSync/Model/SyncCategory.swift	Larchcast/Features/CloudSync/Model/SyncCategory.swift
 R100	Tinycast/Features/CloudSync/Model/SyncDevice.swift	Larchcast/Features/CloudSync/Model/SyncDevice.swift
@@ -683,7 +714,7 @@ R100	Tinycast/Features/Dictation/Helper/Info.plist	Larchcast/Features/Dictation/
 R100	Tinycast/Features/Dictation/Helper/ParakeetRecognizer.swift	Larchcast/Features/Dictation/Helper/ParakeetRecognizer.swift
 R100	Tinycast/Features/Dictation/Helper/QwenRecognizer.swift	Larchcast/Features/Dictation/Helper/QwenRecognizer.swift
 R100	Tinycast/Features/Dictation/Model/DictationAudioChunks.swift	Larchcast/Features/Dictation/Model/DictationAudioChunks.swift
-R100	Tinycast/Features/Dictation/Model/DictationDestination.swift	Larchcast/Features/Dictation/Model/DictationDestination.swift
+R069	Tinycast/Features/Dictation/Model/DictationDestination.swift	Larchcast/Features/Dictation/Model/DictationDestination.swift
 R100	Tinycast/Features/Dictation/Model/DictationIdleRelease.swift	Larchcast/Features/Dictation/Model/DictationIdleRelease.swift
 R100	Tinycast/Features/Dictation/Model/DictationLanguage.swift	Larchcast/Features/Dictation/Model/DictationLanguage.swift
 R100	Tinycast/Features/Dictation/Model/DictationMode.swift	Larchcast/Features/Dictation/Model/DictationMode.swift
@@ -692,7 +723,7 @@ R100	Tinycast/Features/Dictation/Model/DictationTextFormatter.swift	Larchcast/Fe
 R100	Tinycast/Features/Dictation/Model/DictationVolumeSnapshot.swift	Larchcast/Features/Dictation/Model/DictationVolumeSnapshot.swift
 R098	Tinycast/Features/Dictation/Service/DictationAudioDucker.swift	Larchcast/Features/Dictation/Service/DictationAudioDucker.swift
 R097	Tinycast/Features/Dictation/Service/DictationCapture.swift	Larchcast/Features/Dictation/Service/DictationCapture.swift
-R099	Tinycast/Features/Dictation/Service/DictationCoordinator.swift	Larchcast/Features/Dictation/Service/DictationCoordinator.swift
+R095	Tinycast/Features/Dictation/Service/DictationCoordinator.swift	Larchcast/Features/Dictation/Service/DictationCoordinator.swift
 R100	Tinycast/Features/Dictation/Service/DictationCueRunner.swift	Larchcast/Features/Dictation/Service/DictationCueRunner.swift
 R100	Tinycast/Features/Dictation/Service/DictationInsertionContext.swift	Larchcast/Features/Dictation/Service/DictationInsertionContext.swift
 R100	Tinycast/Features/Dictation/Service/DictationModelDownloader.swift	Larchcast/Features/Dictation/Service/DictationModelDownloader.swift
@@ -700,7 +731,7 @@ R100	Tinycast/Features/Dictation/Service/DictationModelStore.swift	Larchcast/Fea
 R100	Tinycast/Features/Dictation/Service/DictationSpectrum.swift	Larchcast/Features/Dictation/Service/DictationSpectrum.swift
 R100	Tinycast/Features/Dictation/Service/DictationWire.swift	Larchcast/Features/Dictation/Service/DictationWire.swift
 R096	Tinycast/Features/Dictation/Service/DictationWorker.swift	Larchcast/Features/Dictation/Service/DictationWorker.swift
-R100	Tinycast/Features/Dictation/Settings/DictationSettingsView.swift	Larchcast/Features/Dictation/Settings/DictationSettingsView.swift
+R096	Tinycast/Features/Dictation/Settings/DictationSettingsView.swift	Larchcast/Features/Dictation/Settings/DictationSettingsView.swift
 R100	Tinycast/Features/Dictation/UI/DictationPanel.swift	Larchcast/Features/Dictation/UI/DictationPanel.swift
 R100	Tinycast/Features/Dictionary/Model/DictionaryEntry.swift	Larchcast/Features/Dictionary/Model/DictionaryEntry.swift
 R100	Tinycast/Features/Dictionary/Model/DictionaryMarkup.swift	Larchcast/Features/Dictionary/Model/DictionaryMarkup.swift
@@ -738,7 +769,7 @@ R098	Tinycast/Features/Extensions/Model/ExtensionManifest.swift	Larchcast/Featur
 R100	Tinycast/Features/Extensions/Model/ExtensionMenuBarSnapshot.swift	Larchcast/Features/Extensions/Model/ExtensionMenuBarSnapshot.swift
 R100	Tinycast/Features/Extensions/Model/ExtensionPackageManager.swift	Larchcast/Features/Extensions/Model/ExtensionPackageManager.swift
 R100	Tinycast/Features/Extensions/Model/ExtensionPickerItem.swift	Larchcast/Features/Extensions/Model/ExtensionPickerItem.swift
-R100	Tinycast/Features/Extensions/Model/ExtensionRefreshPolicy.swift	Larchcast/Features/Extensions/Model/ExtensionRefreshPolicy.swift
+R085	Tinycast/Features/Extensions/Model/ExtensionRefreshPolicy.swift	Larchcast/Features/Extensions/Model/ExtensionRefreshPolicy.swift
 R100	Tinycast/Features/Extensions/Model/ExtensionRefreshState.swift	Larchcast/Features/Extensions/Model/ExtensionRefreshState.swift
 R100	Tinycast/Features/Extensions/Model/ExtensionSearchAccessory.swift	Larchcast/Features/Extensions/Model/ExtensionSearchAccessory.swift
 R100	Tinycast/Features/Extensions/Model/ExtensionSearchState.swift	Larchcast/Features/Extensions/Model/ExtensionSearchState.swift
@@ -749,11 +780,11 @@ R097	Tinycast/Features/Extensions/Service/ExtensionCatalog.swift	Larchcast/Featu
 R098	Tinycast/Features/Extensions/Service/ExtensionCleanup.swift	Larchcast/Features/Extensions/Service/ExtensionCleanup.swift
 R067	Tinycast/Features/Extensions/Service/ExtensionCommandMetadataStore.swift	Larchcast/Features/Extensions/Service/ExtensionCommandMetadataStore.swift
 R099	Tinycast/Features/Extensions/Service/ExtensionFetcher.swift	Larchcast/Features/Extensions/Service/ExtensionFetcher.swift
-R099	Tinycast/Features/Extensions/Service/ExtensionHostBridge.swift	Larchcast/Features/Extensions/Service/ExtensionHostBridge.swift
+R095	Tinycast/Features/Extensions/Service/ExtensionHostBridge.swift	Larchcast/Features/Extensions/Service/ExtensionHostBridge.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionIconCache.swift	Larchcast/Features/Extensions/Service/ExtensionIconCache.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionInstaller.swift	Larchcast/Features/Extensions/Service/ExtensionInstaller.swift
 R090	Tinycast/Features/Extensions/Service/ExtensionManager.swift	Larchcast/Features/Extensions/Service/ExtensionManager.swift
-R100	Tinycast/Features/Extensions/Service/ExtensionMenuBarHost.swift	Larchcast/Features/Extensions/Service/ExtensionMenuBarHost.swift
+R090	Tinycast/Features/Extensions/Service/ExtensionMenuBarHost.swift	Larchcast/Features/Extensions/Service/ExtensionMenuBarHost.swift
 R099	Tinycast/Features/Extensions/Service/ExtensionMenuBarManager.swift	Larchcast/Features/Extensions/Service/ExtensionMenuBarManager.swift
 R100	Tinycast/Features/Extensions/Service/ExtensionNameResolver.swift	Larchcast/Features/Extensions/Service/ExtensionNameResolver.swift
 R099	Tinycast/Features/Extensions/Service/ExtensionNodeShims.swift	Larchcast/Features/Extensions/Service/ExtensionNodeShims.swift
@@ -802,6 +833,7 @@ R100	Tinycast/Features/Extensions/UI/ExtensionSearchAccessoryButton.swift	Larchc
 R093	Tinycast/Features/Extensions/UI/ExtensionSelectionForwarder.swift	Larchcast/Features/Extensions/UI/ExtensionSelectionForwarder.swift
 R080	Tinycast/Features/Extensions/UI/RaycastBackupNotice.swift	Larchcast/Features/Extensions/UI/RaycastBackupNotice.swift
 R100	Tinycast/Features/FileSearch/Helper/FileIndexHelper.swift	Larchcast/Features/FileSearch/Helper/FileIndexHelper.swift
+A	Larchcast/Features/FileSearch/Model/FileSearchContentQuery.swift
 R100	Tinycast/Features/FileSearch/Model/FileSearchFilter.swift	Larchcast/Features/FileSearch/Model/FileSearchFilter.swift
 R100	Tinycast/Features/FileSearch/Model/FileSearchIgnoreList.swift	Larchcast/Features/FileSearch/Model/FileSearchIgnoreList.swift
 R100	Tinycast/Features/FileSearch/Model/FileSearchPolicy.swift	Larchcast/Features/FileSearch/Model/FileSearchPolicy.swift
@@ -809,14 +841,15 @@ R100	Tinycast/Features/FileSearch/Model/FileSearchPreviewKind.swift	Larchcast/Fe
 R100	Tinycast/Features/FileSearch/Model/FileSearchQuery.swift	Larchcast/Features/FileSearch/Model/FileSearchQuery.swift
 R100	Tinycast/Features/FileSearch/Model/FileSearchResult.swift	Larchcast/Features/FileSearch/Model/FileSearchResult.swift
 R100	Tinycast/Features/FileSearch/Model/FileSearchScope.swift	Larchcast/Features/FileSearch/Model/FileSearchScope.swift
-R100	Tinycast/Features/FileSearch/Service/FileIndex.swift	Larchcast/Features/FileSearch/Service/FileIndex.swift
+R099	Tinycast/Features/FileSearch/Service/FileIndex.swift	Larchcast/Features/FileSearch/Service/FileIndex.swift
 R100	Tinycast/Features/FileSearch/Service/FileIndexCrawler.swift	Larchcast/Features/FileSearch/Service/FileIndexCrawler.swift
 R100	Tinycast/Features/FileSearch/Service/FileIndexSnapshot.swift	Larchcast/Features/FileSearch/Service/FileIndexSnapshot.swift
 R098	Tinycast/Features/FileSearch/Service/FileIndexer.swift	Larchcast/Features/FileSearch/Service/FileIndexer.swift
-R100	Tinycast/Features/FileSearch/Service/FileSearchSession.swift	Larchcast/Features/FileSearch/Service/FileSearchSession.swift
+A	Larchcast/Features/FileSearch/Service/FileSearchContentService.swift
+R077	Tinycast/Features/FileSearch/Service/FileSearchSession.swift	Larchcast/Features/FileSearch/Service/FileSearchSession.swift
 R100	Tinycast/Features/FileSearch/Service/FileSystemWatcher.swift	Larchcast/Features/FileSearch/Service/FileSystemWatcher.swift
 R098	Tinycast/Features/FileSearch/Settings/FileSearchSettingsView.swift	Larchcast/Features/FileSearch/Settings/FileSearchSettingsView.swift
-R100	Tinycast/Features/FileSearch/UI/FileSearchCoordinator.swift	Larchcast/Features/FileSearch/UI/FileSearchCoordinator.swift
+R098	Tinycast/Features/FileSearch/UI/FileSearchCoordinator.swift	Larchcast/Features/FileSearch/UI/FileSearchCoordinator.swift
 R099	Tinycast/Features/FileSearch/UI/FileSearchList.swift	Larchcast/Features/FileSearch/UI/FileSearchList.swift
 R100	Tinycast/Features/FileSearch/UI/FileSearchMediaPlayer.swift	Larchcast/Features/FileSearch/UI/FileSearchMediaPlayer.swift
 R100	Tinycast/Features/FileSearch/UI/FileSearchPreview.swift	Larchcast/Features/FileSearch/UI/FileSearchPreview.swift
@@ -1079,29 +1112,36 @@ R100	Tinycast/Features/Settings/SettingsNavigationState.swift	Larchcast/Features
 R100	Tinycast/Features/Settings/SettingsRequest.swift	Larchcast/Features/Settings/SettingsRequest.swift
 R100	Tinycast/Features/Settings/SettingsRootView.swift	Larchcast/Features/Settings/SettingsRootView.swift
 R100	Tinycast/Features/Settings/SettingsScrollTarget.swift	Larchcast/Features/Settings/SettingsScrollTarget.swift
-R096	Tinycast/Features/Settings/SettingsSearchCatalog.swift	Larchcast/Features/Settings/SettingsSearchCatalog.swift
+R095	Tinycast/Features/Settings/SettingsSearchCatalog.swift	Larchcast/Features/Settings/SettingsSearchCatalog.swift
+A	Larchcast/Features/Settings/SettingsSearchScreen.swift
 R100	Tinycast/Features/Settings/SettingsSidebarView.swift	Larchcast/Features/Settings/SettingsSidebarView.swift
 R093	Tinycast/Features/Settings/SettingsTab.swift	Larchcast/Features/Settings/SettingsTab.swift
 R100	Tinycast/Features/Settings/SettingsWindowChrome.swift	Larchcast/Features/Settings/SettingsWindowChrome.swift
 R100	Tinycast/Features/Settings/SettingsWindowController.swift	Larchcast/Features/Settings/SettingsWindowController.swift
 R100	Tinycast/Features/Snippets/Model/RaycastSnippetImport.swift	Larchcast/Features/Snippets/Model/RaycastSnippetImport.swift
-R100	Tinycast/Features/Snippets/Model/Snippet.swift	Larchcast/Features/Snippets/Model/Snippet.swift
+R093	Tinycast/Features/Snippets/Model/Snippet.swift	Larchcast/Features/Snippets/Model/Snippet.swift
 R100	Tinycast/Features/Snippets/Model/SnippetKeywordPolicy.swift	Larchcast/Features/Snippets/Model/SnippetKeywordPolicy.swift
-R100	Tinycast/Features/Snippets/Model/SnippetMarkdownSerializer.swift	Larchcast/Features/Snippets/Model/SnippetMarkdownSerializer.swift
+R088	Tinycast/Features/Snippets/Model/SnippetMarkdownSerializer.swift	Larchcast/Features/Snippets/Model/SnippetMarkdownSerializer.swift
 R099	Tinycast/Features/Snippets/Model/SnippetRepository.swift	Larchcast/Features/Snippets/Model/SnippetRepository.swift
+A	Larchcast/Features/Snippets/Model/SnippetTag.swift
 R099	Tinycast/Features/Snippets/Model/SnippetTemplateEngine.swift	Larchcast/Features/Snippets/Model/SnippetTemplateEngine.swift
-R100	Tinycast/Features/Snippets/Model/SnippetsStore.swift	Larchcast/Features/Snippets/Model/SnippetsStore.swift
+R097	Tinycast/Features/Snippets/Model/SnippetsStore.swift	Larchcast/Features/Snippets/Model/SnippetsStore.swift
 R097	Tinycast/Features/Snippets/Service/SnippetKeywordListener.swift	Larchcast/Features/Snippets/Service/SnippetKeywordListener.swift
 R100	Tinycast/Features/Snippets/Service/SnippetSyncSource.swift	Larchcast/Features/Snippets/Service/SnippetSyncSource.swift
 R100	Tinycast/Features/Snippets/Settings/SnippetsSettingsView.swift	Larchcast/Features/Snippets/Settings/SnippetsSettingsView.swift
 R100	Tinycast/Features/Snippets/UI/SnippetArgumentFields.swift	Larchcast/Features/Snippets/UI/SnippetArgumentFields.swift
 R100	Tinycast/Features/Snippets/UI/SnippetArgumentsState.swift	Larchcast/Features/Snippets/UI/SnippetArgumentsState.swift
-R100	Tinycast/Features/Snippets/UI/SnippetCoordinator.swift	Larchcast/Features/Snippets/UI/SnippetCoordinator.swift
+R096	Tinycast/Features/Snippets/UI/SnippetCoordinator.swift	Larchcast/Features/Snippets/UI/SnippetCoordinator.swift
 R100	Tinycast/Features/Snippets/UI/SnippetEditorScreen.swift	Larchcast/Features/Snippets/UI/SnippetEditorScreen.swift
-R100	Tinycast/Features/Snippets/UI/SnippetEditorSession.swift	Larchcast/Features/Snippets/UI/SnippetEditorSession.swift
-R099	Tinycast/Features/Snippets/UI/SnippetEditorView.swift	Larchcast/Features/Snippets/UI/SnippetEditorView.swift
-R100	Tinycast/Features/Snippets/UI/SnippetsListView.swift	Larchcast/Features/Snippets/UI/SnippetsListView.swift
-R100	Tinycast/Features/Snippets/UI/SnippetsScreen.swift	Larchcast/Features/Snippets/UI/SnippetsScreen.swift
+R059	Tinycast/Features/Snippets/UI/SnippetEditorSession.swift	Larchcast/Features/Snippets/UI/SnippetEditorSession.swift
+R093	Tinycast/Features/Snippets/UI/SnippetEditorView.swift	Larchcast/Features/Snippets/UI/SnippetEditorView.swift
+A	Larchcast/Features/Snippets/UI/SnippetTagChip.swift
+A	Larchcast/Features/Snippets/UI/SnippetTagColor.swift
+A	Larchcast/Features/Snippets/UI/SnippetTagLayout.swift
+A	Larchcast/Features/Snippets/UI/SnippetTagMenu.swift
+A	Larchcast/Features/Snippets/UI/SnippetTagsField.swift
+R087	Tinycast/Features/Snippets/UI/SnippetsListView.swift	Larchcast/Features/Snippets/UI/SnippetsListView.swift
+R097	Tinycast/Features/Snippets/UI/SnippetsScreen.swift	Larchcast/Features/Snippets/UI/SnippetsScreen.swift
 R100	Tinycast/Features/Support/Model/SupportReminderSchedule.swift	Larchcast/Features/Support/Model/SupportReminderSchedule.swift
 R100	Tinycast/Features/Support/Service/SupportReminderStore.swift	Larchcast/Features/Support/Service/SupportReminderStore.swift
 R077	Tinycast/Features/Support/UI/SupportCoordinator.swift	Larchcast/Features/Support/UI/SupportCoordinator.swift
@@ -1131,18 +1171,21 @@ R100	Tinycast/Features/Uninstall/UI/UninstallOperation.swift	Larchcast/Features/
 R100	Tinycast/Features/Uninstall/UI/UninstallScreen.swift	Larchcast/Features/Uninstall/UI/UninstallScreen.swift
 R100	Tinycast/Features/Uninstall/UI/UninstallView.swift	Larchcast/Features/Uninstall/UI/UninstallView.swift
 R100	Tinycast/Features/Updates/Model/AppVersion.swift	Larchcast/Features/Updates/Model/AppVersion.swift
+A	Larchcast/Features/Updates/Model/BundleReplacementPolicy.swift
 R086	Tinycast/Features/Updates/Model/ReleaseChannel.swift	Larchcast/Features/Updates/Model/ReleaseChannel.swift
 R096	Tinycast/Features/Updates/Model/ReleaseFeed.swift	Larchcast/Features/Updates/Model/ReleaseFeed.swift
 R100	Tinycast/Features/Updates/Model/UpdateReadiness.swift	Larchcast/Features/Updates/Model/UpdateReadiness.swift
+A	Larchcast/Features/Updates/Service/BundleReplacementMonitor.swift
 R100	Tinycast/Features/Updates/Service/BundleSignature.swift	Larchcast/Features/Updates/Service/BundleSignature.swift
+A	Larchcast/Features/Updates/Service/DescendantProcessScanner.swift
 R091	Tinycast/Features/Updates/Service/Quarantine.swift	Larchcast/Features/Updates/Service/Quarantine.swift
 R100	Tinycast/Features/Updates/Service/ToolRunner.swift	Larchcast/Features/Updates/Service/ToolRunner.swift
 R098	Tinycast/Features/Updates/Service/UpdateCheckStore.swift	Larchcast/Features/Updates/Service/UpdateCheckStore.swift
 R098	Tinycast/Features/Updates/Service/UpdateDownloader.swift	Larchcast/Features/Updates/Service/UpdateDownloader.swift
 R091	Tinycast/Features/Updates/Service/UpdateFailure.swift	Larchcast/Features/Updates/Service/UpdateFailure.swift
-R097	Tinycast/Features/Updates/Service/UpdateInstaller.swift	Larchcast/Features/Updates/Service/UpdateInstaller.swift
+R096	Tinycast/Features/Updates/Service/UpdateInstaller.swift	Larchcast/Features/Updates/Service/UpdateInstaller.swift
 R086	Tinycast/Features/Updates/Service/UpdateSignature.swift	Larchcast/Features/Updates/Service/UpdateSignature.swift
-R097	Tinycast/Features/Updates/UI/UpdateCoordinator.swift	Larchcast/Features/Updates/UI/UpdateCoordinator.swift
+R068	Tinycast/Features/Updates/UI/UpdateCoordinator.swift	Larchcast/Features/Updates/UI/UpdateCoordinator.swift
 R100	Tinycast/Features/Updates/UI/UpdatePill.swift	Larchcast/Features/Updates/UI/UpdatePill.swift
 R100	Tinycast/Features/Widgets/Model/FlightNumber.swift	Larchcast/Features/Widgets/Model/FlightNumber.swift
 R100	Tinycast/Features/Widgets/Model/FlightPath.swift	Larchcast/Features/Widgets/Model/FlightPath.swift
@@ -1264,7 +1307,7 @@ R100	Tinycast/Palette/PaletteDropGuideController.swift	Larchcast/Palette/Palette
 R100	Tinycast/Palette/PaletteDropGuideView.swift	Larchcast/Palette/PaletteDropGuideView.swift
 R100	Tinycast/Palette/PaletteEnvironment.swift	Larchcast/Palette/PaletteEnvironment.swift
 R100	Tinycast/Palette/PaletteEscapeAction.swift	Larchcast/Palette/PaletteEscapeAction.swift
-R100	Tinycast/Palette/PaletteFilterAction.swift	Larchcast/Palette/PaletteFilterAction.swift
+R094	Tinycast/Palette/PaletteFilterAction.swift	Larchcast/Palette/PaletteFilterAction.swift
 R100	Tinycast/Palette/PaletteMode.swift	Larchcast/Palette/PaletteMode.swift
 R100	Tinycast/Palette/PalettePanel.swift	Larchcast/Palette/PalettePanel.swift
 R100	Tinycast/Palette/PalettePlacement.swift	Larchcast/Palette/PalettePlacement.swift
@@ -1273,8 +1316,8 @@ R100	Tinycast/Palette/PaletteScreen.swift	Larchcast/Palette/PaletteScreen.swift
 R100	Tinycast/Palette/PaletteShortcut.swift	Larchcast/Palette/PaletteShortcut.swift
 R100	Tinycast/Palette/PaletteState.swift	Larchcast/Palette/PaletteState.swift
 R100	Tinycast/Palette/PaletteTabAction.swift	Larchcast/Palette/PaletteTabAction.swift
-R100	Tinycast/Palette/PaletteWindowController.swift	Larchcast/Palette/PaletteWindowController.swift
-R099	Tinycast/Palette/RootPaletteView.swift	Larchcast/Palette/RootPaletteView.swift
+R099	Tinycast/Palette/PaletteWindowController.swift	Larchcast/Palette/PaletteWindowController.swift
+R096	Tinycast/Palette/RootPaletteView.swift	Larchcast/Palette/RootPaletteView.swift
 R100	Tinycast/Palette/SlotChordReveal.swift	Larchcast/Palette/SlotChordReveal.swift
 R100	Tinycast/Palette/WindowReader.swift	Larchcast/Palette/WindowReader.swift
 R100	Tinycast/Platform/ASCIIKeyboardLayout.swift	Larchcast/Platform/ASCIIKeyboardLayout.swift
@@ -1336,7 +1379,7 @@ R100	Tinycast/Resources/EmojiKeywords/pt.txt	Larchcast/Resources/EmojiKeywords/p
 R100	Tinycast/Resources/EmojiKeywords/ru.txt	Larchcast/Resources/EmojiKeywords/ru.txt
 R100	Tinycast/Resources/EmojiKeywords/zh-Hans.txt	Larchcast/Resources/EmojiKeywords/zh-Hans.txt
 A	Larchcast/Resources/InfoPlist.xcstrings
-R096	Tinycast/Resources/Localizable.xcstrings	Larchcast/Resources/Localizable.xcstrings
+R095	Tinycast/Resources/Localizable.xcstrings	Larchcast/Resources/Localizable.xcstrings
 R100	Tinycast/Resources/NowPlaying.js	Larchcast/Resources/NowPlaying.js
 A	Larchcast/Resources/RaycastRuntime.generated.js
 R089	Tinycast/Windows/About/AboutView.swift	Larchcast/Windows/About/AboutView.swift
@@ -1372,6 +1415,10 @@ M	Scripts/check-migrations.sh
 M	Scripts/check-settings-search.js
 M	Scripts/check-update-path.sh
 A	Scripts/check_brand_assets.py
+A	Scripts/compat/build.mjs
+A	Scripts/compat/matrix.mjs
+A	Scripts/compat/run.mjs
+A	Scripts/compat/run.sh
 M	Scripts/deploy-cloudkit-schema.sh
 M	Scripts/format.sh
 A	Scripts/gen-brand-assets.sh
@@ -1428,7 +1475,7 @@ R099	Tests/TinycastTests/AI/PlanUsageTests.swift	Tests/LarchcastTests/AI/PlanUsa
 R099	Tests/TinycastTests/AI/SyntaxHighlightTests.swift	Tests/LarchcastTests/AI/SyntaxHighlightTests.swift
 R099	Tests/TinycastTests/App/SharedStateMirrorTests.swift	Tests/LarchcastTests/App/SharedStateMirrorTests.swift
 R099	Tests/TinycastTests/AppleShortcuts/AppleShortcutTests.swift	Tests/LarchcastTests/AppleShortcuts/AppleShortcutTests.swift
-R097	Tests/TinycastTests/Backup/BackupArchiveTests.swift	Tests/LarchcastTests/Backup/BackupArchiveTests.swift
+R086	Tests/TinycastTests/Backup/BackupArchiveTests.swift	Tests/LarchcastTests/Backup/BackupArchiveTests.swift
 R099	Tests/TinycastTests/Backup/RaycastTests+Clipboard.swift	Tests/LarchcastTests/Backup/RaycastTests+Clipboard.swift
 R099	Tests/TinycastTests/Backup/RaycastTests.swift	Tests/LarchcastTests/Backup/RaycastTests.swift
 R099	Tests/TinycastTests/Backup/SettingsBackupTests.swift	Tests/LarchcastTests/Backup/SettingsBackupTests.swift
@@ -1451,6 +1498,8 @@ R099	Tests/TinycastTests/Clipboard/ClipboardTextTests+Indexer.swift	Tests/Larchc
 R099	Tests/TinycastTests/Clipboard/ClipboardTextTests+Store.swift	Tests/LarchcastTests/Clipboard/ClipboardTextTests+Store.swift
 R099	Tests/TinycastTests/Clipboard/ClipboardTextTests.swift	Tests/LarchcastTests/Clipboard/ClipboardTextTests.swift
 R099	Tests/TinycastTests/Clipboard/ClipboardThumbnailTests.swift	Tests/LarchcastTests/Clipboard/ClipboardThumbnailTests.swift
+A	Tests/LarchcastTests/Clipboard/LinkMetadataTests.swift
+A	Tests/LarchcastTests/Clipboard/LinkOGImageStoreTests.swift
 R099	Tests/TinycastTests/Clipboard/PasteSequenceTests.swift	Tests/LarchcastTests/Clipboard/PasteSequenceTests.swift
 R098	Tests/TinycastTests/Clipboard/PasteboardTests.swift	Tests/LarchcastTests/Clipboard/PasteboardTests.swift
 R099	Tests/TinycastTests/CloudSync/CloudSyncTests.swift	Tests/LarchcastTests/CloudSync/CloudSyncTests.swift
@@ -1466,7 +1515,7 @@ R097	Tests/TinycastTests/DesignSystem/KeyboardFocusTests.swift	Tests/LarchcastTe
 R098	Tests/TinycastTests/DesignSystem/RedactionTests.swift	Tests/LarchcastTests/DesignSystem/RedactionTests.swift
 R098	Tests/TinycastTests/DesignSystem/ScrollRevealTests.swift	Tests/LarchcastTests/DesignSystem/ScrollRevealTests.swift
 R098	Tests/TinycastTests/Dictation/DictationCueTests.swift	Tests/LarchcastTests/Dictation/DictationCueTests.swift
-R099	Tests/TinycastTests/Dictation/DictationFieldTests.swift	Tests/LarchcastTests/Dictation/DictationFieldTests.swift
+R091	Tests/TinycastTests/Dictation/DictationFieldTests.swift	Tests/LarchcastTests/Dictation/DictationFieldTests.swift
 R098	Tests/TinycastTests/Dictation/DictationInferenceTests.swift	Tests/LarchcastTests/Dictation/DictationInferenceTests.swift
 R097	Tests/TinycastTests/Dictation/DictationTests.swift	Tests/LarchcastTests/Dictation/DictationTests.swift
 R099	Tests/TinycastTests/Dictation/DictationVolumeTests.swift	Tests/LarchcastTests/Dictation/DictationVolumeTests.swift
@@ -1475,11 +1524,12 @@ R099	Tests/TinycastTests/Dictionary/DictionaryTests.swift	Tests/LarchcastTests/D
 R099	Tests/TinycastTests/Emoji/EmojiSearchTests.swift	Tests/LarchcastTests/Emoji/EmojiSearchTests.swift
 R099	Tests/TinycastTests/Emoji/EmojiTests+Grid.swift	Tests/LarchcastTests/Emoji/EmojiTests+Grid.swift
 R099	Tests/TinycastTests/Emoji/EmojiTests.swift	Tests/LarchcastTests/Emoji/EmojiTests.swift
+A	Tests/LarchcastTests/Extensions/ExtensionRefreshTests.swift
 A	Tests/LarchcastTests/Extensions/ExtensionSocketBridgeTests.swift
 R099	Tests/TinycastTests/Extensions/RaycastBackupNoticeTests.swift	Tests/LarchcastTests/Extensions/RaycastBackupNoticeTests.swift
 R099	Tests/TinycastTests/FileSearch/FileIndexTests.swift	Tests/LarchcastTests/FileSearch/FileIndexTests.swift
-R099	Tests/TinycastTests/FileSearch/FileSearchSessionTests.swift	Tests/LarchcastTests/FileSearch/FileSearchSessionTests.swift
-R098	Tests/TinycastTests/FileSearch/FileSearchTests.swift	Tests/LarchcastTests/FileSearch/FileSearchTests.swift
+R079	Tests/TinycastTests/FileSearch/FileSearchSessionTests.swift	Tests/LarchcastTests/FileSearch/FileSearchSessionTests.swift
+R093	Tests/TinycastTests/FileSearch/FileSearchTests.swift	Tests/LarchcastTests/FileSearch/FileSearchTests.swift
 R100	Tests/TinycastTests/Fixtures/AI/codex-app-server-stub.js	Tests/LarchcastTests/Fixtures/AI/codex-app-server-stub.js
 R100	Tests/TinycastTests/Fixtures/AI/openai-think-tags.txt	Tests/LarchcastTests/Fixtures/AI/openai-think-tags.txt
 R095	Tests/TinycastTests/Fixtures/AI/opencode-server-stub.js	Tests/LarchcastTests/Fixtures/AI/opencode-server-stub.js
@@ -1488,6 +1538,8 @@ R100	Tests/TinycastTests/Fixtures/AI/openrouter-cohere-reasoning.txt	Tests/Larch
 R100	Tests/TinycastTests/Fixtures/AI/openrouter-gemma.txt	Tests/LarchcastTests/Fixtures/AI/openrouter-gemma.txt
 R100	Tests/TinycastTests/Fixtures/AI/openrouter-nemotron-reasoning.txt	Tests/LarchcastTests/Fixtures/AI/openrouter-nemotron-reasoning.txt
 R100	Tests/TinycastTests/Fixtures/AI/openrouter-plain.txt	Tests/LarchcastTests/Fixtures/AI/openrouter-plain.txt
+A	Tests/LarchcastTests/Fixtures/Clipboard/og-image.png
+A	Tests/LarchcastTests/Fixtures/Clipboard/og-stub.js
 R100	Tests/TinycastTests/Fixtures/Clipboard/thumbnail-helper.sh	Tests/LarchcastTests/Fixtures/Clipboard/thumbnail-helper.sh
 R100	Tests/TinycastTests/Fixtures/Dictation/dictation-worker-stub.js	Tests/LarchcastTests/Fixtures/Dictation/dictation-worker-stub.js
 R100	Tests/TinycastTests/Fixtures/MCP/mcp-oauth-stub.js	Tests/LarchcastTests/Fixtures/MCP/mcp-oauth-stub.js
@@ -1529,7 +1581,7 @@ R097	Tests/TinycastTests/Notes/NotesTests.swift	Tests/LarchcastTests/Notes/Notes
 R097	Tests/TinycastTests/Palette/ActionMenuSearchTests.swift	Tests/LarchcastTests/Palette/ActionMenuSearchTests.swift
 R099	Tests/TinycastTests/Palette/CommandEscapeTapTests.swift	Tests/LarchcastTests/Palette/CommandEscapeTapTests.swift
 R099	Tests/TinycastTests/Palette/PaletteEscapeTests.swift	Tests/LarchcastTests/Palette/PaletteEscapeTests.swift
-R099	Tests/TinycastTests/Palette/PaletteFilterTests.swift	Tests/LarchcastTests/Palette/PaletteFilterTests.swift
+R088	Tests/TinycastTests/Palette/PaletteFilterTests.swift	Tests/LarchcastTests/Palette/PaletteFilterTests.swift
 R099	Tests/TinycastTests/Palette/PaletteMenuClickTests.swift	Tests/LarchcastTests/Palette/PaletteMenuClickTests.swift
 R099	Tests/TinycastTests/Palette/PaletteNavigationTests.swift	Tests/LarchcastTests/Palette/PaletteNavigationTests.swift
 R099	Tests/TinycastTests/Palette/PalettePlacementTests.swift	Tests/LarchcastTests/Palette/PalettePlacementTests.swift
@@ -1550,14 +1602,14 @@ R099	Tests/TinycastTests/Quicklinks/QuicklinkCoordinatorTests.swift	Tests/Larchc
 R099	Tests/TinycastTests/Quicklinks/QuicklinkTests.swift	Tests/LarchcastTests/Quicklinks/QuicklinkTests.swift
 R099	Tests/TinycastTests/Settings/LanguageTests.swift	Tests/LarchcastTests/Settings/LanguageTests.swift
 R098	Tests/TinycastTests/Settings/SettingsFileTests.swift	Tests/LarchcastTests/Settings/SettingsFileTests.swift
-R099	Tests/TinycastTests/Settings/SettingsHistoryTests.swift	Tests/LarchcastTests/Settings/SettingsHistoryTests.swift
+R091	Tests/TinycastTests/Settings/SettingsHistoryTests.swift	Tests/LarchcastTests/Settings/SettingsHistoryTests.swift
 R099	Tests/TinycastTests/Snippets/SnippetsTests+Delivery.swift	Tests/LarchcastTests/Snippets/SnippetsTests+Delivery.swift
 R099	Tests/TinycastTests/Snippets/SnippetsTests+Keywords.swift	Tests/LarchcastTests/Snippets/SnippetsTests+Keywords.swift
-R099	Tests/TinycastTests/Snippets/SnippetsTests+Markdown.swift	Tests/LarchcastTests/Snippets/SnippetsTests+Markdown.swift
-R097	Tests/TinycastTests/Snippets/SnippetsTests+Repository.swift	Tests/LarchcastTests/Snippets/SnippetsTests+Repository.swift
+R077	Tests/TinycastTests/Snippets/SnippetsTests+Markdown.swift	Tests/LarchcastTests/Snippets/SnippetsTests+Markdown.swift
+R089	Tests/TinycastTests/Snippets/SnippetsTests+Repository.swift	Tests/LarchcastTests/Snippets/SnippetsTests+Repository.swift
 R099	Tests/TinycastTests/Snippets/SnippetsTests+Templates.swift	Tests/LarchcastTests/Snippets/SnippetsTests+Templates.swift
 R099	Tests/TinycastTests/Snippets/SnippetsTests+Watching.swift	Tests/LarchcastTests/Snippets/SnippetsTests+Watching.swift
-R099	Tests/TinycastTests/Snippets/SnippetsTests.swift	Tests/LarchcastTests/Snippets/SnippetsTests.swift
+R076	Tests/TinycastTests/Snippets/SnippetsTests.swift	Tests/LarchcastTests/Snippets/SnippetsTests.swift
 R096	Tests/TinycastTests/Support/ClipboardIO.swift	Tests/LarchcastTests/Support/ClipboardIO.swift
 R100	Tests/TinycastTests/Support/ControlledWaits.swift	Tests/LarchcastTests/Support/ControlledWaits.swift
 R100	Tests/TinycastTests/Support/Fixture.swift	Tests/LarchcastTests/Support/Fixture.swift
@@ -1571,7 +1623,7 @@ R099	Tests/TinycastTests/SystemActions/VolumeTests.swift	Tests/LarchcastTests/Sy
 R096	Tests/TinycastTests/Uninstall/UninstallCoordinatorTests.swift	Tests/LarchcastTests/Uninstall/UninstallCoordinatorTests.swift
 R097	Tests/TinycastTests/Uninstall/UninstallTests.swift	Tests/LarchcastTests/Uninstall/UninstallTests.swift
 R099	Tests/TinycastTests/Updates/UpdateCheckTests.swift	Tests/LarchcastTests/Updates/UpdateCheckTests.swift
-R090	Tests/TinycastTests/Updates/UpdatesTests.swift	Tests/LarchcastTests/Updates/UpdatesTests.swift
+R072	Tests/TinycastTests/Updates/UpdatesTests.swift	Tests/LarchcastTests/Updates/UpdatesTests.swift
 R098	Tests/TinycastTests/Widgets/FlightTests.swift	Tests/LarchcastTests/Widgets/FlightTests.swift
 R099	Tests/TinycastTests/Widgets/WidgetTests.swift	Tests/LarchcastTests/Widgets/WidgetTests.swift
 R099	Tests/TinycastTests/WindowManagement/SpaceGestureTests.swift	Tests/LarchcastTests/WindowManagement/SpaceGestureTests.swift
@@ -1605,10 +1657,14 @@ D	Tinycast/Resources/InfoPlist.xcstrings
 D	Tinycast/Resources/RaycastRuntime.generated.js
 D	Tinycast/TinycastCloud.entitlements
 D	Tinycast/tinycast.icon/Assets/thunder.svg
+A	compat/README.md
+A	compat/corpus.json
+A	compat/results.json
 A	docs/COMPATIBILITY.md
 A	docs/GOVERNANCE.md
 A	docs/INSTALL.md
 A	docs/MIGRATION.md
+A	docs/PORTING.md
 A	docs/PROVENANCE.md
 M	docs/README.md
 M	docs/architecture.md
@@ -1663,6 +1719,8 @@ A	website/_redirects
 A	website/apple-touch-icon.png
 A	website/assets/app-icon.png
 A	website/assets/mark.svg
+A	website/assets/palette-compact.svg
+A	website/assets/palette-expanded.svg
 A	website/assets/site.css
 A	website/assets/site.js
 A	website/assets/theme-init.js
@@ -1719,25 +1777,14 @@ D	website/content/docs/reference/settings.md
 D	website/content/docs/reference/shortcuts.md
 D	website/content/docs/reference/updates.md
 A	website/contributing/index.html
-A	website/datenschutz/index.html
 A	website/docs/index.html
-A	website/en/changelog/index.html
-A	website/en/compatibility/index.html
-A	website/en/contributing/index.html
-A	website/en/docs/index.html
-A	website/en/features/index.html
-A	website/en/imprint/index.html
-A	website/en/index.html
-A	website/en/install/index.html
-A	website/en/privacy/index.html
-A	website/en/support/index.html
 D	website/eslint.config.mjs
 A	website/favicon-16x16.png
 A	website/favicon-32x32.png
 A	website/favicon.ico
 A	website/favicon.svg
 A	website/features/index.html
-A	website/impressum/index.html
+A	website/imprint/index.html
 A	website/index.html
 A	website/install/index.html
 D	website/next.config.mjs
@@ -1746,6 +1793,7 @@ A	website/og.png
 D	website/package-lock.json
 D	website/package.json
 D	website/postcss.config.mjs
+A	website/privacy/index.html
 D	website/public/_headers
 D	website/public/activity-monitor.jpg
 D	website/public/badges/trending-dark.svg

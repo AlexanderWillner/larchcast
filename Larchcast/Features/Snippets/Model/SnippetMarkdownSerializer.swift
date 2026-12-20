@@ -27,6 +27,7 @@ struct SnippetMarkdownSerializer {
         var isEnabled = true
         var showsConfirmation = false
         var isPinned = false
+        var tags: [SnippetTag] = []
         var seenKeys = Set<String>()
 
         for lineIndex in 1..<closingIndex {
@@ -63,6 +64,14 @@ struct SnippetMarkdownSerializer {
                 showsConfirmation = try decodeBoolean(rawValue, fileURL: fileURL, line: lineNumber)
             case "pinned":
                 isPinned = try decodeBoolean(rawValue, fileURL: fileURL, line: lineNumber)
+            case "tags":
+                do {
+                    tags = try JSONDecoder().decode([SnippetTag].self, from: Data(rawValue.utf8))
+                } catch {
+                    throw parseError(fileURL, line: lineNumber, "Expected tags with a name and macOS color")
+                }
+                guard tags.allSatisfy({ !$0.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
+                else { throw parseError(fileURL, line: lineNumber, "Tag names must not be empty") }
             default:
                 preconditionFailure("Canonical keys are exhaustively handled")
             }
@@ -75,7 +84,8 @@ struct SnippetMarkdownSerializer {
             keyword: keyword,
             isEnabled: isEnabled,
             showsConfirmation: showsConfirmation,
-            isPinned: isPinned
+            isPinned: isPinned,
+            tags: tags
         )
     }
 
@@ -91,6 +101,19 @@ struct SnippetMarkdownSerializer {
         lines.append("show_confirmation: \(snippet.showsConfirmation)")
         // Only when set, so an unpinned snippet's file stays byte-identical.
         if snippet.isPinned { lines.append("pinned: true") }
+        if !snippet.tags.isEmpty {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+            do {
+                let data = try encoder.encode(snippet.tags)
+                guard let json = String(bytes: data, encoding: .utf8) else {
+                    preconditionFailure("JSON tag data is UTF-8")
+                }
+                lines.append("tags: \(json)")
+            } catch {
+                preconditionFailure("Snippet tags contain only JSON-encodable values")
+            }
+        }
         lines.append("---")
         return lines.joined(separator: "\n") + "\n" + snippet.text
     }
@@ -140,7 +163,7 @@ struct SnippetMarkdownSerializer {
     private static func canonicalKey(for rawKey: String) -> String? {
         let key = rawKey.lowercased()
         switch key {
-        case "name", "keyword", "enabled", "show_confirmation", "pinned":
+        case "name", "keyword", "enabled", "show_confirmation", "pinned", "tags":
             return key
         default:
             return nil

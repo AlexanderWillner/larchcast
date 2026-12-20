@@ -51,6 +51,31 @@ struct BackupArchiveTests {
         #expect(owner.uint32Value == getuid())
     }
 
+    @Test func backupArchivePreservesSnippetTagsAndExistingUntaggedFiles() throws {
+        let bundle = BackupBundle(root: root.appending(path: "seal-tags"))
+        try bundle.prepare([.snippets])
+        let tagged = Snippet(
+            name: "Tagged", text: "Body",
+            tags: [
+                SnippetTag(name: "Work", color: .blue), SnippetTag(name: "Café", color: .green)
+            ])
+        let source = SnippetMarkdownSerializer.serialize(tagged)
+        try bundle.write(
+            Data(source.utf8), to: bundle.snippetsDirectory.appending(path: "tagged.md"))
+        let archive = root.appending(path: "tags.larchcast")
+        let reopened = BackupBundle(root: root.appending(path: "open-tags"))
+        try BackupArchive.seal(directory: bundle.root, into: archive)
+        try BackupArchive.open(file: archive, into: reopened.root)
+
+        let document = try #require(
+            reopened.documents(in: reopened.snippetsDirectory, extension: "md")
+                .first { $0.name == "tagged.md" })
+        let parsed = try SnippetMarkdownSerializer.parse(
+            content: document.contents, fileURL: URL(filePath: document.name))
+        #expect(parsed.tags == tagged.tags)
+        #expect(parsed.tags.map(\.name) == ["Work", "Café"])
+    }
+
     @Test(arguments: [
         "", ".", "..", "../outside.md", "notes/inside.md", "notes:inside.md", "notes\\inside.md", "a\0b"
     ])

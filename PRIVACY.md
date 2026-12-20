@@ -20,7 +20,7 @@ Larchcast stores what it needs to work locally:
 - **Secrets in the login Keychain**, never in settings files or backups: AI provider API keys,
   custom AI request headers, MCP server secrets, OAuth tokens, and the installed-AI environment key.
 - **Caches**, in `~/Library/Caches/de.netcee.larchcast*`, for refetchable data such as staged
-  updates, icon renders and the dormant exchange-rate cache.
+  updates, icon renders, link preview images and metadata, and the dormant exchange-rate cache.
 - **Permissions**, granted by you in macOS System Settings: Accessibility, Input Monitoring, Screen
   Recording, Microphone, Camera, Contacts, Calendars, Reminders, Full Disk Access and Automation are
   requested only when a feature needs them. Larchcast never widens a permission on its own.
@@ -46,6 +46,11 @@ features:
 - **OAuth sign-in** for AI or MCP providers you connect: the provider's own page and policies apply.
 - **Updates**: Larchcast checks the GitHub Releases feed for `AlexanderWillner/larchcast` and
   downloads a release only after you ask it to update. GitHub's policies apply to that request.
+- **Link previews**: when you select or hover a link in Clipboard History, Larchcast requests that
+  page and its Open Graph image directly from the website to show its title, description and
+  preview. The website and its image host see your IP address and the app's `User-Agent`. Results
+  are cached in `~/Library/Caches/<bundle-id>/LinkOGImages/`. Previews are fetched only on demand,
+  never at copy time or for the whole history; favicons are never fetched.
 - **Links you open**, such as the changelog, About, support and privacy links in the app.
 
 Disabled in this fork: iCloud sync/CloudKit and the fork-dependent currency-rate and flight-tracker
@@ -77,6 +82,7 @@ services you configure or use above:
 - GitHub, for releases, source, issues and discussions;
 - MET Norway, for weather forecasts;
 - the AI and MCP providers you configure;
+- websites whose links you preview in Clipboard History, and their image hosts;
 - Raycast extension sources and endpoints you choose.
 
 Each service handles data under its own privacy policy.
@@ -100,4 +106,4 @@ Tinycast, Raycast, Alfred and Pipcast data is untouched.
 This policy is versioned in the repository at [`PRIVACY.md`](PRIVACY.md). Material changes are made
 by pull request and noted in the release changes. Questions can go to <info@netcee.de>.
 
-Last updated: 2026-12-19.
+Last updated: 2026-12-20.

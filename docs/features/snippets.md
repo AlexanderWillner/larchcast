@@ -26,6 +26,10 @@ another app.
   Settings form) resolves to no target at all, so a keyword typed there expands nowhere.
 - The on-disk Markdown format is user-authored and user-editable: an interchange format, not an internal
   one.
+- **Tags belong to the snippet file.** Each tag is a name and a macOS colour stored under the
+  `tags` frontmatter key as JSON; tag identity folds case and Unicode normalization, and the store
+  derives its tag list from enabled snippet records rather than a separate catalog. The editor
+  keeps pending tags in the draft until Save; the browser filters by tags from its ⌘P filter menu.
 
 ## Storage and identity
 
@@ -101,7 +105,9 @@ Template body
 
 `name` is optional when reading and defaults from the filename, and `keyword` is optional. `enabled`
 defaults to `true`; `show_confirmation` defaults to `false`. `pinned` defaults to `false` and is
-written, last, only when `true`, so an unpinned snippet serializes exactly as before.
+written only when `true`, so an unpinned snippet serializes exactly as before. `tags` holds a JSON
+array of `{ "name": "...", "color": "..." }` objects and is written last only when non-empty; older
+files without it load with no tags.
 
 String values must use double quotes. The codec escapes and decodes `\\`, `\"`, `\n`, `\r`, and
 `\t`; unsupported escapes, unquoted strings, duplicate or unknown keys, non-exact delimiters, and
@@ -229,11 +235,13 @@ global shortcut recorded in **Settings → Snippets**. Like Search Quicklinks it
 cycle and exits with Escape or a bare backspace, and like the clipboard it splits into a list and a
 preview.
 
-The list is `SnippetsStore.browserRows(matching:)`: every **enabled** snippet (a disabled one is
-absent here exactly as it is absent from the launcher), filtered by name _or_ keyword, pinned ones
-first, each block in the store's name order under a **Pinned** or **Snippets** header, as Quicklinks
-does. Substring matching, not the launcher's fuzzy scorer: this is a library being browsed rather
-than a query racing apps and commands for a rank. Launcher search ignores pins.
+The list is `SnippetsStore.browserRows(matching:tagFilter:)`: every **enabled** snippet (a disabled
+one is absent here exactly as it is absent from the launcher), filtered by name _or_ keyword and by
+the active tag filter, pinned ones first, each block in the store's name order under a **Pinned** or
+**Snippets** header, as Quicklinks does. ⌘P opens the tag filter menu, backed by
+`SnippetCoordinator.tagFilter`; the filter applies to the browser only and clears on reset. Substring
+matching, not the launcher's fuzzy scorer: this is a library being browsed rather than a query racing
+apps and commands for a rank. Launcher search ignores pins.
 
 A pin is the `pinned` frontmatter key, so it lives in the file and follows it across a folder change.
 `toggleSnippetPinned` (⌘.) is an ordinary revision-checked save; afterwards the selection follows the
@@ -277,7 +285,9 @@ by sending ⌘C; the browser's ⌘N and Settings start empty. The fields stay in
 
 The template is on the left, with its own **Insert Placeholder** placeholder menu, separate from Actions.
 It uses the palette's searchable popup, keeping its existing placeholder groups.
-**Name**, **Keyword**, **Enabled** and **Show confirmation** are on the right. The draft keeps the
+**Name**, **Keyword**, **Tags**, **Enabled** and **Show confirmation** are on the right. Tags are
+edited as colour chips with a completion field; a new name and colour are proposed from the
+snippet's existing tags, and Enter adds the chip to the draft. The draft keeps the
 loaded record and its source revision; no file is created or changed before **Save Snippet**.
 The template grows with its text; only the whole form scrolls, never an individual field or column.
 A blank name disables Save. A successful save confirms with a HUD: "Snippet created", or

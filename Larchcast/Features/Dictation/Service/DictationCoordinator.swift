@@ -22,6 +22,7 @@ final class DictationCoordinator {
     private let wait: @MainActor (Duration) async throws -> Void
     private let showMessage: (String, DialogTone) -> Void
     private let confirmEnable: () async -> Bool
+    private let askAI: (String) -> Void
     @ObservationIgnored private var phase: Phase = .idle
     @ObservationIgnored private var token = UUID()
     @ObservationIgnored private var enableTask: Task<Void, Never>?
@@ -50,7 +51,8 @@ final class DictationCoordinator {
         copyText: @escaping @MainActor (String) -> Void = { _ = Paster.copyPlainText($0) },
         wait: @escaping @MainActor (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
         confirmEnable: @escaping () async -> Bool,
-        showMessage: @escaping (String, DialogTone) -> Void
+        showMessage: @escaping (String, DialogTone) -> Void,
+        askAI: @escaping (String) -> Void = { _ in }
     ) {
         self.settings = settings
         self.hotKeys = hotKeys
@@ -66,6 +68,7 @@ final class DictationCoordinator {
         self.wait = wait
         self.confirmEnable = confirmEnable
         self.showMessage = showMessage
+        self.askAI = askAI
         panel.onAccept = { [weak self] in self?.accept() }
         panel.onCancel = { [weak self] in self?.cancel() }
         capture.onLevels = { [weak self] in
@@ -266,6 +269,17 @@ final class DictationCoordinator {
                 let target = self.target
                 let assembled = liveText + text
                 guard !text.isEmpty else { finishWithoutRemainder(destination); return }
+                if destination == .askAI {
+                    guard settings.aiEnabled else {
+                        reset(cancelTranscription: false)
+                        showMessage(String(localized: "Turn on AI to dictate questions"), .danger)
+                        return
+                    }
+                    panel.close()
+                    askAI(assembled)
+                    reset(cancelTranscription: false)
+                    return
+                }
                 panel.close()
                 if destination.pastes {
                     injector.deliver(

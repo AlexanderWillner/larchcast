@@ -16,6 +16,11 @@ final class SnippetsStore {
     private(set) var issues: [SnippetRepository.Issue] = []
     private(set) var operationError: String?
 
+    var tags: [SnippetTag] {
+        SnippetTag.unique(snippets.flatMap { $0.snippet.tags })
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
     private(set) var snippetsDirectory: URL
     var onSnapshot: ((SnippetRepository.Snapshot) -> Void)?
 
@@ -175,10 +180,12 @@ final class SnippetsStore {
     }
 
     /// A disabled snippet is off everywhere, so the browser lists exactly what the launcher does.
-    func browserRows(matching query: String) -> [StoredSnippet] {
+    func browserRows(
+        matching query: String, tagFilter: SnippetTag.Filter = SnippetTag.Filter()
+    ) -> [StoredSnippet] {
         let query = query.trimmingCharacters(in: .whitespaces)
         let matches = snippets.filter { record in
-            record.snippet.isEnabled
+            record.snippet.isEnabled && tagFilter.matches(record.snippet.tags)
                 && (query.isEmpty
                     || record.snippet.name.localizedCaseInsensitiveContains(query)
                     || record.snippet.keyword?.localizedCaseInsensitiveContains(query) == true)

@@ -53,6 +53,10 @@ struct RootPaletteView: View {
     private var screen: any PaletteScreen {
         switch vm.mode {
         case .launcher:
+            // A leading `?` scopes root search to settings; the mode stays launcher.
+            if SettingsSearchScreen.scope(of: vm.query) != nil {
+                return SettingsSearchScreen(core: core, vm: vm, openActions: openActions)
+            }
             return LauncherScreen(
                 appIndex: appIndex, favorites: favorites, visibility: visibility,
                 currencyRates: currencyRates, core: core, vm: vm, running: selectionIsRunning,
@@ -284,6 +288,10 @@ struct RootPaletteView: View {
                 clipboardFilterContent, width: metrics.size.clipboardFilterMenuWidth)
         case .fileSearchFilter:
             return headerMenu(fileSearchFilterContent, width: metrics.size.fileSearchFilterMenuWidth)
+        case .snippetTags:
+            return headerMenu(
+                SnippetTagMenu.content(coordinator: core.snippetCoordinator),
+                width: metrics.size.snippetTagMenuWidth)
         case .emojiCategory:
             return headerMenu(emojiCategoryContent, width: metrics.size.emojiCategoryMenuWidth)
         case .dictionaryScope:
@@ -487,6 +495,15 @@ struct RootPaletteView: View {
             .modifier(ExtensionSelectionForwarder(screen: extensionScreen, selection: vm.selection))
             // A narrower list means the old index points at a different row, or at none.
             .onChange(of: vm.clipboardFilter) { land(restoringSelection: true) }
+            .onChange(of: core.snippetCoordinator.tagFilter) {
+                guard vm.mode == .snippets else { return }
+                land()
+                if openMenu == .snippetTags { syncMenuPanel(presenting: false) }
+            }
+            .onChange(of: snippets.tags) {
+                core.snippetCoordinator.validateTagFilter()
+                if openMenu == .snippetTags { menuQueryChanged() }
+            }
             // The filter is part of the query, so narrowing re-runs it rather than thinning rows.
             .onChange(of: vm.fileSearchFilter) {
                 land()
@@ -716,7 +733,10 @@ struct RootPaletteView: View {
             }
             .modifier(
                 ExtensionShortcutKeys(
-                    screen: { menuOpen ? nil : screen as? ExtensionCommandScreen }, selection: sel)
+                    screen: {
+                        guard !menuOpen, vm.mode == .extensionCommand else { return nil }
+                        return screen as? ExtensionCommandScreen
+                    }, selection: sel)
             )
             .onKeyPress(phases: .down) { press in
                 guard press.modifiers.contains(.command),
@@ -885,6 +905,19 @@ struct RootPaletteView: View {
                     isOpen: openMenu == .fileSearchFilter,
                     help: String(localized: "Filter by type  ⌘P"),
                     action: toggleFileSearchFilter)
+            }
+            if !isCollapsed, vm.mode == .snippets {
+                headerGutter(width: metrics.spacing.md)
+                let tags = core.snippetCoordinator.selectedTags
+                let tag = tags.count == 1 ? tags.first : nil
+                HeaderMenuButton(
+                    title: tag?.name
+                        ?? (tags.isEmpty
+                            ? String(localized: "All Tags") : String(localized: "\(tags.count) Tags")),
+                    systemImage: tag == nil ? "tag" : "circle.fill",
+                    isOpen: openMenu == .snippetTags,
+                    help: String(localized: "Filter by tag  ⌘P"),
+                    iconTint: tag?.color.tint, action: toggleSnippetTags)
             }
             if !isCollapsed, vm.mode == .emoji {
                 headerGutter(width: metrics.spacing.md)
@@ -1186,12 +1219,23 @@ struct RootPaletteView: View {
         case .extensionAccessory: toggleExtensionSearchAccessory()
         case .clipboardFilter: toggleClipboardFilter()
         case .fileSearchFilter: toggleFileSearchFilter()
+        case .snippetTags: toggleSnippetTags()
         case .emojiCategory: toggleEmojiCategory()
         case .dictionaryScope: toggleDictionaryScope()
         case .aiModel: toggleAIModel()
         case .ignored: return false
         }
         return true
+    }
+
+    private func toggleSnippetTags() {
+        if openMenu == .snippetTags {
+            closeMenus()
+            return
+        }
+        let coordinator = core.snippetCoordinator
+        let active = coordinator.tags.firstIndex { coordinator.tagFilter.selectedIDs.contains($0.id) }
+        open(.snippetTags, highlighting: active.map { $0 + 1 } ?? 0)
     }
 
     private func toggleEmojiCategory() {
@@ -1439,8 +1483,8 @@ struct RootPaletteView: View {
         case .actions: .bottomTrailing
         case .argumentOptions: .belowHeaderTrailing
         case .inputOptions(let corner): corner
-        case .clipboardFilter, .fileSearchFilter, .emojiCategory, .dictionaryScope, .aiModel,
-            .aiReasoning,
+        case .clipboardFilter, .fileSearchFilter, .snippetTags, .emojiCategory, .dictionaryScope,
+            .aiModel, .aiReasoning,
             .aiAttachments, .extensionAccessory:
             .belowHeaderTrailing
         case nil: nil
@@ -1531,6 +1575,10 @@ struct RootPaletteView: View {
     private func activateMenuItem(_ index: Int) {
         guard let content = menuContent, (0..<content.rowCount).contains(index) else { return }
         guard content.isSelectable(index) else { return }
+        if openMenu == .snippetTags {
+            content.activate(index)
+            return
+        }
         // Close first: an action opening a window must find the palette key, or nothing hides it.
         closeMenus()
         // A mouse click on a row takes the caret with it; menus close back into the field.
@@ -1687,6 +1735,7 @@ private enum OpenMenu: Equatable {
     case app
     case clipboardFilter
     case fileSearchFilter
+    case snippetTags
     case emojiCategory
     case dictionaryScope
     case aiModel
